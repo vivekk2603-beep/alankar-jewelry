@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALANKAR — Fashion Jewelry | Adorning the grace you already carry.</title>
+  <meta name="description" content="ALANKAR Fashion Jewelry — Adorning the grace you already carry. Explore waterproof Champagne Gold vermeil, 925 Sterling Silver, and 9KT BIS Hallmarked Gold & Lab-Grown Diamonds." />
+  <meta property="og:title" content="ALANKAR — Fashion Jewelry" />
+  <meta property="og:description" content="Adorning the grace you already carry." />
+  <meta property="og:type" content="website" />
+  <!-- Inline SVG Brand Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1818'/%3E%3Cpath d='M32 6L34 11L39 13L34 15L32 20L30 15L25 13L30 11Z' fill='%23D4AF37'/%3E%3Cpath d='M16 54L32 18L48 54' stroke='%23D4AF37' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 34L36 41L32 48L28 41Z' fill='%23D4AF37'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Official ALANKAR Typography: Cinzel & Cormorant Garamond (Primary Serif) + Montserrat (Secondary Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Official ALANKAR Brand Palette
+            ivory: '#F9F7F2',       // Warm Ivory — Primary background & packaging texture
+            charcoal: '#1A1818',    // Deep Charcoal — Primary typography & grounding contrast
+            gold: '#D4AF37',        // Champagne Gold — Metallic gold, main brand accent
+            brass: '#B38E46',       // Antique Brass — Secondary metal & foil detailing
+            linen: '#E8E2D5',       // Soft Linen — Subtle neutral & interior packaging
+            taupe: '#686157',       // Muted editorial copy
+            line: '#E2DACB'         // Refined hairline border
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F9F7F2;
+      color: #1A1818;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-slide { transition: opacity 0.7s ease-in-out; }
+    .drawer-panel { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease-out;
+    }
+    .accordion-item.open .accordion-content { max-height: 400px; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+
+    /* Champagne Gold to Antique Brass metallic foil gradient */
+    .gold-foil {
+      background: linear-gradient(135deg, #EAD17C 0%, #D4AF37 48%, #B38E46 100%);
+    }
+    .luxury-card-shadow {
+      box-shadow: 0 10px 30px -14px rgba(26, 24, 24, 0.09);
+    }
+
+    /* Signature Seamless Filigree Brand Pattern */
+    .filigree-pattern {
+      background-color: #F9F7F2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='112' viewBox='0 0 96 112'%3E%3Cg fill='none' stroke='%23B38E46' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M48 14L49.5 19L54.5 20.5L49.5 22L48 27L46.5 22L41.5 20.5L46.5 19Z'/%3E%3Cpath d='M26 78L48 32L70 78'/%3E%3Cpath d='M32 78L48 44L64 78'/%3E%3Cpath d='M36 52C28 57 29 68 40 71C45 73 51 73 56 71C67 68 68 57 60 52'/%3E%3Cpath d='M48 58L52 65L48 72L44 65Z'/%3E%3Cpath d='M48 75L51.5 82L48 88L44.5 82Z'/%3E%3Cpath d='M0 56L2.5 58.5L0 61M96 56L93.5 58.5L96 61'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 112px;
+    }
+
+    /* Reversed Foil Stamp texture */
+    .foil-stamp-bg {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(212,175,55,0.09) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(212,175,55,0.025) 0px, rgba(212,175,55,0.025) 2px, transparent 2px, transparent 6px),
+        #1A1818;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
+      #invoicePrintArea { position: fixed; inset: 0; background: #fff; padding: 24px; }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal pb-16 lg:pb-0">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal text-ivory text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center border-b border-gold/20">
+    <span>Festive Atelier Sale: <strong class="text-gold font-semibold">Buy 1 Get 1 is LIVE!</strong> Use code <span class="border border-gold/60 text-gold px-1.5 py-0.5 rounded font-mono text-[10px] mx-1">ALANKAR1</span> • Free Insured Express Shipping Across India</span>
+    <button onclick="openCatalogView('Bestsellers')" class="ml-2 underline underline-offset-4 hover:text-gold transition-colors font-medium">Shop Now</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Mobile Hamburger + Brand Logo -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileMenu(true)" aria-label="Open menu" class="xl:hidden p-2 -ml-2 hover:text-gold transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12"/>
+            </svg>
+          </button>
+
+          <!-- Official ALANKAR Fashion Jewelry Primary Monogram Lockup -->
+          <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 group text-left">
+            <svg class="w-10 h-11 sm:w-12 sm:h-13 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="alankarGoldHeader" x1="18" y1="8" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F0DA8A"/>
+                  <stop offset="40%" stop-color="#D4AF37"/>
+                  <stop offset="75%" stop-color="#B38E46"/>
+                  <stop offset="100%" stop-color="#E5C86B"/>
+                </linearGradient>
+              </defs>
+              <!-- Top 4-point starlight finial -->
+              <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#alankarGoldHeader)" stroke-width="1.35" fill="#F9F7F2"/>
+              <path d="M60 7.5L61.2 12L60 16.5L58.8 12L60 7.5Z" fill="url(#alankarGoldHeader)"/>
+              <!-- Interwoven upper filigree loop -->
+              <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Symmetrical lower filigree flourishes -->
+              <path d="M35 76C23 79 19 94 28 104" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M85 76C97 79 101 94 92 104" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M37 77C46 74 52 79 56 85C52 89 45 92 38 90" stroke="url(#alankarGoldHeader)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M83 77C74 74 68 79 64 85C68 89 75 92 82 90" stroke="url(#alankarGoldHeader)" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Double-ribbon ascending calligraphic A legs -->
+              <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#alankarGoldHeader)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M25 116C34 114 39 106 43 97L68 35C70 29 71 25 74 23" stroke="url(#alankarGoldHeader)" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#alankarGoldHeader)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M95 116C86 114 81 106 77 97L52 35C50 29 49 25 46 23" stroke="url(#alankarGoldHeader)" stroke-width="1.9" stroke-linecap="round"/>
+              <!-- Flared split serif feet -->
+              <path d="M15 116.5C23 117.5 34 112 36 105C37 112 41 116.5 47 116.5" stroke="url(#alankarGoldHeader)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M105 116.5C97 117.5 86 112 84 105C83 112 79 116.5 73 116.5" stroke="url(#alankarGoldHeader)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Center faceted marquise gemstone -->
+              <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.5"/>
+              <path d="M60 64V84M55.6 74H64.4M57.5 68.5L62.5 79.5M62.5 68.5L57.5 79.5" stroke="url(#alankarGoldHeader)" stroke-width="0.75" opacity="0.85"/>
+              <!-- Suspended faceted teardrop gemstone -->
+              <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.5"/>
+              <path d="M60 89V110.8M55 103H65M56.8 96.5L63.5 107.5M63.2 96.5L56.5 107.5" stroke="url(#alankarGoldHeader)" stroke-width="0.75" opacity="0.85"/>
+            </svg>
+            <div class="leading-none">
+              <span class="block font-display text-lg sm:text-2xl font-medium tracking-[0.26em] text-charcoal group-hover:text-brass transition-colors">ALANKAR</span>
+              <span class="hidden sm:flex items-center gap-1.5 text-[8px] font-medium tracking-[0.26em] uppercase text-taupe mt-1">
+                <span class="text-gold text-[9px]">✦</span> Fashion Jewelry <span class="text-gold text-[9px]">✦</span>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center gap-5 text-[10.5px] uppercase tracking-[0.16em] font-medium">
+          <button onclick="navigateTo('home')" class="nav-link hover:text-brass transition-colors text-brass" data-nav="home">Home</button>
+          <button onclick="openCatalogView('New Arrivals')" class="nav-link hover:text-brass transition-colors" data-nav="New Arrivals">New</button>
+          <button onclick="openCatalogView('Bestsellers')" class="nav-link hover:text-brass transition-colors" data-nav="Bestsellers">Bestsellers</button>
+          <button onclick="openCatalogView('9KT Gold')" class="nav-link hover:text-brass transition-colors" data-nav="9KT Gold">9KT Gold</button>
+          <button onclick="openCatalogView('925 Silver')" class="nav-link hover:text-brass transition-colors" data-nav="925 Silver">Silver</button>
+          <button onclick="navigateTo('about')" class="nav-link hover:text-brass transition-colors" data-nav="about">Brand Identity</button>
+          <button onclick="navigateTo('orders')" class="nav-link hover:text-brass transition-colors" data-nav="orders">Orders</button>
+          <button onclick="navigateTo('admin')" class="nav-link hover:text-brass transition-colors flex items-center gap-1" data-nav="admin">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></span>Admin
+          </button>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Search (Desktop) -->
+          <div class="hidden md:flex relative w-40 lg:w-48">
+            <svg class="w-3.5 h-3.5 text-taupe absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+            </svg>
+            <input
+              id="searchInputDesktop"
+              type="text"
+              placeholder="Search jewelry..."
+              oninput="handleSearch(this.value)"
+              class="w-full bg-white border border-line rounded-full py-1.5 pl-9 pr-3 text-xs focus:outline-none focus:border-gold transition-colors"
+            />
+          </div>
+
+          <!-- Database Status Pill -->
+          <div id="dbStatusPill" class="hidden sm:flex items-center gap-1.5 text-[10px] font-medium border border-line bg-white rounded-full px-2.5 py-1.5 text-taupe" title="Storefront storage status">
+            <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-gold"></span>
+            <span id="dbStatusText">Ready</span>
+          </div>
+
+          <!-- Pincode Button -->
+          <button onclick="openPincodeModal()" class="hidden sm:flex items-center gap-1 text-[11px] font-medium border border-line bg-white hover:border-gold rounded-full px-3 py-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            <span id="pincodeLabel">Pincode</span>
+          </button>
+
+          <!-- Wishlist -->
+          <button onclick="toggleWishlistDrawer(true)" aria-label="Wishlist" class="relative p-2 hover:text-brass transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-9-9a5.25 5.25 0 019-5.1A5.25 5.25 0 0121 12c-2 4.5-9 9-9 9z"/>
+            </svg>
+            <span id="wishlistBadge" class="hidden absolute top-0.5 right-0.5 bg-brass text-white text-[10px] font-semibold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart -->
+          <button onclick="toggleCartDrawer(true)" aria-label="Cart" class="relative p-2 hover:text-brass transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h2l2.4 9.5a1 1 0 001 .75h8.8a1 1 0 001-.75L20 8H6.5"/>
+              <circle cx="9.5" cy="19" r="1.2"/>
+              <circle cx="17" cy="19" r="1.2"/>
+            </svg>
+            <span id="cartBadge" class="hidden absolute top-0.5 right-0.5 bg-charcoal text-gold text-[10px] font-semibold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+          </svg>
+          <input
+            id="searchInputMobile"
+            type="text"
+            placeholder="Search necklaces, 9KT gold, silver..."
+            oninput="handleSearch(this.value)"
+            class="w-full bg-white border border-line rounded-full py-2 pl-10 pr-4 text-xs focus:outline-none focus:border-gold transition-colors"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-out Menu -->
+  <div id="mobileMenuOverlay" onclick="toggleMobileMenu(false)" class="hidden fixed inset-0 z-50 bg-black/55"></div>
+  <aside id="mobileMenu" class="drawer-panel -translate-x-full fixed top-0 left-0 z-50 h-full w-72 bg-ivory shadow-2xl p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-line">
+        <div>
+          <span class="block font-display text-lg tracking-[0.24em] font-medium">ALANKAR</span>
+          <span class="block text-[8px] tracking-[0.24em] uppercase text-brass">✦ Fashion Jewelry ✦</span>
+        </div>
+        <button onclick="toggleMobileMenu(false)" class="text-lg hover:text-brass">✕</button>
+      </div>
+      <nav class="mt-6 flex flex-col gap-4 text-xs uppercase tracking-[0.16em] font-medium">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="text-left hover:text-brass">Home</button>
+        <button onclick="openCatalogView('New Arrivals'); toggleMobileMenu(false)" class="text-left hover:text-brass">New Arrivals</button>
+        <button onclick="openCatalogView('Bestsellers'); toggleMobileMenu(false)" class="text-left hover:text-brass">Bestsellers</button>
+        <button onclick="openCatalogView('9KT Gold'); toggleMobileMenu(false)" class="text-left hover:text-brass">9KT Gold & Diamonds</button>
+        <button onclick="openCatalogView('925 Silver'); toggleMobileMenu(false)" class="text-left hover:text-brass">Fine 925 Silver</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false)" class="text-left hover:text-brass">Brand Identity & Guide</button>
+        <button onclick="navigateTo('orders'); toggleMobileMenu(false)" class="text-left hover:text-brass">My Orders & Tracking</button>
+        <button onclick="navigateTo('admin'); toggleMobileMenu(false)" class="text-left text-brass font-semibold">Store Admin Dashboard</button>
+        <button onclick="navigateTo('faqs'); toggleMobileMenu(false)" class="text-left hover:text-brass">FAQs & Policies</button>
+      </nav>
+    </div>
+    <p class="text-[11px] font-serif italic text-taupe border-t border-line pt-4">Adorning the grace you already carry.</p>
+  </aside>
+
+  <!-- Live Search Results Overlay -->
+  <section id="searchResultsSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl">Search Results</h2>
+        <p id="searchResultCount" class="text-xs text-taupe mt-1"></p>
+      </div>
+      <button onclick="clearSearch()" class="text-xs underline underline-offset-4 hover:text-brass">Clear</button>
+    </div>
+    <div id="searchResultsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContent">
+
+    <!-- ================= VIEW: HOME ================= -->
+    <div id="view-home" class="fade-in">
+      <!-- Hero Carousel -->
+      <section class="relative w-full h-[480px] sm:h-[530px] lg:h-[570px] overflow-hidden bg-charcoal text-ivory">
+        <!-- Slide 1: Demifine & Official Brand Tagline -->
+        <div class="hero-slide absolute inset-0 opacity-100" style="background: radial-gradient(circle at 75% 40%, #382E18 0%, #1A1818 65%);" data-slide="0">
+          <div class="max-w-7xl mx-auto h-full px-6 sm:px-10 grid md:grid-cols-2 items-center gap-8">
+            <div class="z-10">
+              <div class="inline-flex items-center gap-2 border border-gold/45 bg-gold/10 rounded-full px-3.5 py-1 mb-5">
+                <span class="text-gold text-[10px]">✦</span>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-gold font-medium">Alankar Fashion Jewelry</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-medium leading-[1.12] mb-4 tracking-wide">
+                Adorning the grace<br/><span class="font-serif italic text-gold font-normal">you already carry.</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-ivory/75 max-w-md mb-7 leading-relaxed">
+                Sculptural Champagne Gold vermeil over surgical-grade steel. Waterproof, hypoallergenic, and crafted for everyday elegance.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openCatalogView('Demifine Gold')" class="gold-foil text-charcoal text-xs uppercase tracking-[0.2em] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition-opacity">
+                  Shop Demifine
+                </button>
+                <button onclick="navigateTo('about')" class="border border-ivory/35 hover:border-gold hover:text-gold text-xs uppercase tracking-[0.2em] px-6 py-3.5 rounded-full transition-colors">
+                  Brand Story
+                </button>
+              </div>
+            </div>
+            <!-- Editorial Monogram Crest -->
+            <div class="hidden md:flex justify-center items-center">
+              <div class="relative w-72 h-72 lg:w-80 lg:h-80 rounded-full border border-gold/30 flex items-center justify-center">
+                <div class="absolute inset-4 rounded-full border border-brass/30 border-dashed"></div>
+                <svg class="w-48 h-52" viewBox="0 0 120 130" fill="none">
+                  <defs>
+                    <linearGradient id="heroFoilGrad" x1="15" y1="5" x2="105" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F6E299"/>
+                      <stop offset="45%" stop-color="#D4AF37"/>
+                      <stop offset="100%" stop-color="#B38E46"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#heroFoilGrad)" stroke-width="1.35" fill="#1A1818"/>
+                  <path d="M60 7.5L61.2 12L60 16.5L58.8 12L60 7.5Z" fill="url(#heroFoilGrad)"/>
+                  <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#heroFoilGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M35 76C23 79 19 94 28 104" stroke="url(#heroFoilGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M85 76C97 79 101 94 92 104" stroke="url(#heroFoilGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M37 77C46 74 52 79 56 85C52 89 45 92 38 90" stroke="url(#heroFoilGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M83 77C74 74 68 79 64 85C68 89 75 92 82 90" stroke="url(#heroFoilGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#heroFoilGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M25 116C34 114 39 106 43 97L68 35C70 29 71 25 74 23" stroke="url(#heroFoilGrad)" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#heroFoilGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M95 116C86 114 81 106 77 97L52 35C50 29 49 25 46 23" stroke="url(#heroFoilGrad)" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M15 116.5C23 117.5 34 112 36 105C37 112 41 116.5 47 116.5" stroke="url(#heroFoilGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M105 116.5C97 117.5 86 112 84 105C83 112 79 116.5 73 116.5" stroke="url(#heroFoilGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#1A1818" stroke="url(#heroFoilGrad)" stroke-width="1.5"/>
+                  <path d="M60 64V84M55.6 74H64.4M57.5 68.5L62.5 79.5M62.5 68.5L57.5 79.5" stroke="url(#heroFoilGrad)" stroke-width="0.75"/>
+                  <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#1A1818" stroke="url(#heroFoilGrad)" stroke-width="1.5"/>
+                  <path d="M60 89V110.8M55 103H65M56.8 96.5L63.5 107.5M63.2 96.5L56.5 107.5" stroke="url(#heroFoilGrad)" stroke-width="0.75"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Fine 925 Silver -->
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" style="background: radial-gradient(circle at 75% 40%, #2C2B29 0%, #1A1818 65%);" data-slide="1">
+          <div class="max-w-7xl mx-auto h-full px-6 sm:px-10 grid md:grid-cols-2 items-center gap-8">
+            <div class="z-10">
+              <div class="inline-flex items-center gap-2 border border-linen/40 bg-white/5 rounded-full px-3.5 py-1 mb-5">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-linen font-medium">Fine 925 Sterling Silver</span>
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.1] mb-4 tracking-wide">
+                Quiet Luster.<br/><span class="font-serif italic text-linen font-normal">Modern Form.</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-ivory/75 max-w-md mb-7 leading-relaxed">
+                Anti-tarnish rhodium-finished 925 sterling silver essentials designed to layer effortlessly from dawn to dinner.
+              </p>
+              <button onclick="openCatalogView('925 Silver')" class="bg-ivory text-charcoal hover:bg-linen text-xs uppercase tracking-[0.2em] px-7 py-3.5 rounded-full font-semibold transition-colors">
+                Explore Silver
+              </button>
+            </div>
+            <div class="hidden md:flex justify-center items-center">
+              <svg class="w-72 h-72 opacity-90" viewBox="0 0 280 280" fill="none">
+                <circle cx="140" cy="140" r="105" stroke="#E8E2D5" stroke-width="0.8" stroke-dasharray="3 5"/>
+                <circle cx="140" cy="140" r="64" stroke="#F9F7F2" stroke-width="2.5"/>
+                <circle cx="140" cy="76" r="10" fill="#D4AF37"/>
+                <text x="140" y="145" text-anchor="middle" fill="#E8E2D5" font-family="Cinzel, serif" font-size="15" letter-spacing="5">925 SILVER</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: 9KT Lab-Grown Diamonds -->
+        <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" style="background: radial-gradient(circle at 75% 40%, #3E2F16 0%, #1A1818 68%);" data-slide="2">
+          <div class="max-w-7xl mx-auto h-full px-6 sm:px-10 grid md:grid-cols-2 items-center gap-8">
+            <div class="z-10">
+              <div class="inline-flex items-center gap-2 border border-gold/50 bg-gold/10 rounded-full px-3.5 py-1 mb-5">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-gold font-medium">Signature Fine Collection</span>
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.1] mb-4 tracking-wide">
+                9KT Gold &<br/><span class="font-serif italic text-gold font-normal">Lab-Grown Diamonds</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-ivory/75 max-w-md mb-7 leading-relaxed">
+                Minimalist mangalsutras and wrist bracelets crafted for modern vows. Certified brilliance with lifetime buy-back.
+              </p>
+              <button onclick="openCatalogView('9KT Gold')" class="gold-foil text-charcoal text-xs uppercase tracking-[0.2em] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition-opacity">
+                Shop 9KT Gold
+              </button>
+            </div>
+            <div class="hidden md:flex justify-center items-center">
+              <svg class="w-72 h-72 opacity-90" viewBox="0 0 280 280" fill="none">
+                <path d="M140 50L215 140L140 230L65 140L140 50Z" stroke="#D4AF37" stroke-width="1.5"/>
+                <path d="M140 80L185 140L140 200L95 140L140 80Z" stroke="#E8E2D5" stroke-width="0.9" opacity="0.6"/>
+                <circle cx="140" cy="140" r="14" fill="#B38E46"/>
+                <circle cx="140" cy="140" r="6" fill="#F9F7F2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button onclick="prevSlide()" aria-label="Previous" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-ivory/25 bg-black/25 hover:bg-gold hover:border-gold hover:text-charcoal text-ivory items-center justify-center transition-colors">‹</button>
+        <button onclick="nextSlide()" aria-label="Next" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-ivory/25 bg-black/25 hover:bg-gold hover:border-gold hover:text-charcoal text-ivory items-center justify-center transition-colors">›</button>
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
+          <button onclick="goToSlide(0)" class="hero-dot w-8 h-1.5 rounded-full bg-gold transition-all"></button>
+          <button onclick="goToSlide(1)" class="hero-dot w-2.5 h-1.5 rounded-full bg-ivory/40 transition-all"></button>
+          <button onclick="goToSlide(2)" class="hero-dot w-2.5 h-1.5 rounded-full bg-ivory/40 transition-all"></button>
+        </div>
+      </section>
+
+      <!-- Metal Filter Switcher -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4 text-center">
+        <p class="font-serif italic text-base sm:text-lg text-brass mb-1">✦ Adorning the grace you already carry. ✦</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-medium mb-6 tracking-wide">Crafted in Every Metal</h2>
+        <div class="inline-flex flex-wrap justify-center gap-1.5 bg-white border border-line p-1.5 rounded-full luxury-card-shadow">
+          <button onclick="setMetalFilter('All')" data-metal="All" class="metal-pill px-5 py-2 rounded-full text-xs font-medium bg-charcoal text-ivory transition-all">All</button>
+          <button onclick="setMetalFilter('Demifine Gold')" data-metal="Demifine Gold" class="metal-pill px-5 py-2 rounded-full text-xs font-medium text-charcoal hover:text-brass transition-all">Demifine Gold</button>
+          <button onclick="setMetalFilter('925 Silver')" data-metal="925 Silver" class="metal-pill px-5 py-2 rounded-full text-xs font-medium text-charcoal hover:text-brass transition-all">925 Silver</button>
+          <button onclick="setMetalFilter('9KT Gold')" data-metal="9KT Gold" class="metal-pill px-5 py-2 rounded-full text-xs font-medium text-charcoal hover:text-brass transition-all">9KT Gold</button>
+        </div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.24em] text-taupe mb-1">Fresh From The Atelier</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-wide">New Arrivals</h2>
+          </div>
+          <button onclick="openCatalogView('New Arrivals')" class="text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-brass self-start sm:self-auto">View All New</button>
+        </div>
+        <div id="newArrivalsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </section>
+
+      <!-- Curated Bestsellers (Filigree Pattern Backdrop) -->
+      <section class="filigree-pattern border-y border-line py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-1">Most Loved Icons</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-wide">Alankar's Curated Bestsellers</h2>
+            </div>
+            <button onclick="openCatalogView('Bestsellers')" class="text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-brass self-start sm:self-auto">Shop Bestsellers</button>
+          </div>
+          <div id="bestsellersGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Signature 9KT Gold & Lab-Grown Diamond Mangalsutras -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-1">Certified Solid Gold & Diamonds</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-wide">Signature 9KT Gold Mangalsutras</h2>
+          </div>
+          <button onclick="openCatalogView('9KT Gold')" class="text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-brass self-start sm:self-auto">Explore 9KT Gold</button>
+        </div>
+        <div id="mangalsutraGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </section>
+
+      <!-- Shop by Category -->
+      <section class="bg-linen/45 border-t border-line py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-brass font-semibold mb-1.5">Explore Silhouettes</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-wide mb-2">Shop by Category</h2>
+            <p class="text-xs sm:text-sm text-taupe">Minimalist staples engineered for effortless layering and everyday wear.</p>
+          </div>
+          <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW: SHOP / COLLECTION ================= -->
+    <div id="view-catalog" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-6 mb-8">
+        <div>
+          <button onclick="navigateTo('home')" class="text-xs text-taupe hover:text-brass mb-1 inline-block">← Back to Home</button>
+          <h1 id="catalogTitle" class="font-display text-3xl sm:text-4xl font-medium tracking-wide">Collection</h1>
+          <p id="catalogSubtitle" class="text-xs text-taupe mt-1"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="catalogMetalFilter" onchange="renderCatalogGrid()" class="bg-white border border-line rounded-full px-4 py-2 text-xs focus:outline-none focus:border-gold">
+            <option value="All">All Metals</option>
+            <option value="Demifine Gold">Demifine Gold</option>
+            <option value="925 Silver">925 Silver</option>
+            <option value="9KT Gold">9KT Gold</option>
+          </select>
+          <select id="catalogSort" onchange="renderCatalogGrid()" class="bg-white border border-line rounded-full px-4 py-2 text-xs focus:outline-none focus:border-gold">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <div id="catalogGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    </div>
+
+    <!-- ================= VIEW: BRAND IDENTITY & ABOUT ================= -->
+    <div id="view-about" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 fade-in">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-brass font-semibold mb-2">Brand Visual Identity & Style Guide</p>
+        <h1 class="font-display text-3xl sm:text-5xl font-medium tracking-[0.14em] mb-2">ALANKAR</h1>
+        <p class="text-xs uppercase tracking-[0.3em] text-taupe mb-3"><span class="text-gold">✦</span> Fashion Jewelry <span class="text-gold">✦</span></p>
+        <p class="font-serif italic text-xl sm:text-2xl text-brass mb-5">“Adorning the grace you already carry.”</p>
+        <p class="text-sm text-taupe leading-relaxed">
+          The cornerstone of the ALANKAR identity symbolizes adornment, elegance, and artisanal craft — expressed through natural, prestigious tones inspired by precious metals and heritage materials.
+        </p>
+      </div>
+
+      <!-- Three Official Logo Lockups -->
+      <div class="grid md:grid-cols-3 gap-6 mb-14">
+        <!-- 1. Reversed / Foil Stamp -->
+        <div class="foil-stamp-bg rounded-2xl p-8 border border-gold/40 flex flex-col items-center justify-center text-center">
+          <svg class="w-24 h-26 mb-3" viewBox="0 0 120 130" fill="none">
+            <defs>
+              <linearGradient id="guideFoil" x1="18" y1="8" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5E199"/>
+                <stop offset="45%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#B38E46"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#guideFoil)" stroke-width="1.35" fill="#1A1818"/>
+            <path d="M60 7.5L61.2 12L60 16.5L58.8 12L60 7.5Z" fill="url(#guideFoil)"/>
+            <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#guideFoil)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M35 76C23 79 19 94 28 104" stroke="url(#guideFoil)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M85 76C97 79 101 94 92 104" stroke="url(#guideFoil)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M37 77C46 74 52 79 56 85C52 89 45 92 38 90" stroke="url(#guideFoil)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M83 77C74 74 68 79 64 85C68 89 75 92 82 90" stroke="url(#guideFoil)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#guideFoil)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M25 116C34 114 39 106 43 97L68 35C70 29 71 25 74 23" stroke="url(#guideFoil)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#guideFoil)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M95 116C86 114 81 106 77 97L52 35C50 29 49 25 46 23" stroke="url(#guideFoil)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M15 116.5C23 117.5 34 112 36 105C37 112 41 116.5 47 116.5" stroke="url(#guideFoil)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M105 116.5C97 117.5 86 112 84 105C83 112 79 116.5 73 116.5" stroke="url(#guideFoil)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#1A1818" stroke="url(#guideFoil)" stroke-width="1.5"/>
+            <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#1A1818" stroke="url(#guideFoil)" stroke-width="1.5"/>
+          </svg>
+          <p class="font-display text-2xl tracking-[0.26em] text-gold">ALANKAR</p>
+          <p class="text-[8.5px] tracking-[0.26em] uppercase text-gold/80 mt-1">✦ Fashion Jewelry ✦</p>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-ivory/50">Reversed / Foil Stamp</span>
+        </div>
+
+        <!-- 2. Primary Logo on Warm Ivory -->
+        <div class="bg-ivory rounded-2xl p-8 border border-line flex flex-col items-center justify-center text-center luxury-card-shadow">
+          <svg class="w-24 h-26 mb-3" viewBox="0 0 120 130" fill="none">
+            <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#alankarGoldHeader)" stroke-width="1.35" fill="#F9F7F2"/>
+            <path d="M60 7.5L61.2 12L60 16.5L58.8 12L60 7.5Z" fill="url(#alankarGoldHeader)"/>
+            <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M35 76C23 79 19 94 28 104" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M85 76C97 79 101 94 92 104" stroke="url(#alankarGoldHeader)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#alankarGoldHeader)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M25 116C34 114 39 106 43 97L68 35C70 29 71 25 74 23" stroke="url(#alankarGoldHeader)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#alankarGoldHeader)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M95 116C86 114 81 106 77 97L52 35C50 29 49 25 46 23" stroke="url(#alankarGoldHeader)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.5"/>
+            <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.5"/>
+          </svg>
+          <p class="font-display text-2xl tracking-[0.26em] text-charcoal">ALANKAR</p>
+          <p class="text-[8.5px] tracking-[0.26em] uppercase text-taupe mt-1"><span class="text-gold">✦</span> Fashion Jewelry <span class="text-gold">✦</span></p>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass font-medium">Primary Brand Logo</span>
+        </div>
+
+        <!-- 3. Circular Icon / Packaging Stamp -->
+        <div class="bg-linen/50 rounded-2xl p-8 border border-line flex flex-col items-center justify-center text-center">
+          <div class="w-36 h-36 rounded-full border-2 border-brass flex items-center justify-center p-1.5 bg-ivory">
+            <div class="w-full h-full rounded-full border border-gold/60 flex items-center justify-center">
+              <svg class="w-20 h-22" viewBox="0 0 120 130" fill="none">
+                <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#alankarGoldHeader)" stroke-width="1.5" fill="#F9F7F2"/>
+                <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#alankarGoldHeader)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#alankarGoldHeader)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#alankarGoldHeader)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.6"/>
+                <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#F9F7F2" stroke="url(#alankarGoldHeader)" stroke-width="1.6"/>
+              </svg>
+            </div>
+          </div>
+          <span class="mt-6 text-[10px] uppercase tracking-[0.2em] text-taupe font-medium">Icon / Packaging Stamp</span>
+        </div>
+      </div>
+
+      <!-- Official Color Palette Swatches -->
+      <div class="bg-white border border-line rounded-2xl p-6 sm:p-8 mb-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold">Official Color System</p>
+            <h2 class="font-display text-2xl">Brand Palette</h2>
+          </div>
+          <p class="text-xs text-taupe">Precious metals & heritage material tones</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div class="border border-line rounded-xl overflow-hidden">
+            <div class="h-20 gold-foil"></div>
+            <div class="p-3 bg-ivory">
+              <p class="text-xs font-semibold">Champagne Gold</p>
+              <p class="text-[10px] font-mono text-brass">#D4AF37</p>
+              <p class="text-[10px] text-taupe mt-0.5">Main brand accent</p>
+            </div>
+          </div>
+          <div class="border border-line rounded-xl overflow-hidden">
+            <div class="h-20 bg-charcoal"></div>
+            <div class="p-3 bg-ivory">
+              <p class="text-xs font-semibold">Deep Charcoal</p>
+              <p class="text-[10px] font-mono text-taupe">#1A1818</p>
+              <p class="text-[10px] text-taupe mt-0.5">Primary typography</p>
+            </div>
+          </div>
+          <div class="border border-line rounded-xl overflow-hidden">
+            <div class="h-20 bg-ivory border-b border-line"></div>
+            <div class="p-3 bg-white">
+              <p class="text-xs font-semibold">Warm Ivory</p>
+              <p class="text-[10px] font-mono text-taupe">#F9F7F2</p>
+              <p class="text-[10px] text-taupe mt-0.5">Primary background</p>
+            </div>
+          </div>
+          <div class="border border-line rounded-xl overflow-hidden">
+            <div class="h-20 bg-brass"></div>
+            <div class="p-3 bg-ivory">
+              <p class="text-xs font-semibold">Antique Brass</p>
+              <p class="text-[10px] font-mono text-brass">#B38E46</p>
+              <p class="text-[10px] text-taupe mt-0.5">Foil detailing</p>
+            </div>
+          </div>
+          <div class="border border-line rounded-xl overflow-hidden col-span-2 sm:col-span-1">
+            <div class="h-20 bg-linen"></div>
+            <div class="p-3 bg-ivory">
+              <p class="text-xs font-semibold">Soft Linen</p>
+              <p class="text-[10px] font-mono text-taupe">#E8E2D5</p>
+              <p class="text-[10px] text-taupe mt-0.5">Interior packaging</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Craftsmanship Pillars -->
+      <h2 class="font-display text-2xl sm:text-3xl text-center mb-8">Six Pillars of Alankar Craftsmanship</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">01 • Waterproof</p><p class="text-xs text-taupe leading-relaxed">PVD & thick gold vermeil bonding designed to withstand showers, rain, and humidity.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">02 • Hypoallergenic</p><p class="text-xs text-taupe leading-relaxed">Tested for sensitive skin so you can wear Alankar comfortably from morning to midnight.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">03 • Nickel-Free</p><p class="text-xs text-taupe leading-relaxed">Zero nickel, lead, or brass base — eliminating green marks and irritation.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">04 • Anti-Tarnish</p><p class="text-xs text-taupe leading-relaxed">Protective rhodium and gold barrier coats preserve lasting mirror-like gleam.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">05 • 18K Gold Vermeil</p><p class="text-xs text-taupe leading-relaxed">Rich Champagne Gold layered generously over surgical-grade steel and 925 silver.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><p class="text-brass text-xs uppercase tracking-[0.2em] font-semibold mb-2">06 • Lab-Grown Diamonds</p><p class="text-xs text-taupe leading-relaxed">Optically and chemically identical to mined diamonds, ethically crafted for modern heirlooms.</p></div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: MY ORDERS & TRACKING ================= -->
+    <div id="view-orders" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-6 mb-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-brass font-semibold mb-1">Client Concierge</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium">My Orders & Tracking</h1>
+        </div>
+        <div class="flex gap-2">
+          <input id="trackOrderInput" type="text" placeholder="Search Order ID (e.g. ALK-...)" oninput="renderOrdersView()" class="bg-white border border-line rounded-full px-4 py-2 text-xs focus:outline-none focus:border-gold w-56" />
+          <button onclick="openCatalogView('All')" class="bg-charcoal text-ivory hover:bg-brass text-xs px-4 py-2 rounded-full transition-colors">Shop More</button>
+        </div>
+      </div>
+      <div id="ordersListContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- ================= VIEW: STORE ADMIN DASHBOARD ================= -->
+    <div id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-6 mb-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-brass font-semibold mb-1">ALANKAR Atelier Backoffice</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium">Store Admin Dashboard</h1>
+          <p class="text-xs text-taupe mt-1">Manage live orders, inventory, pricing, and newsletter subscribers in real time.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="resetLocalDemoData()" class="border border-line bg-white hover:border-charcoal text-taupe hover:text-charcoal text-xs px-4 py-2.5 rounded-full transition-colors">Reset Demo Data</button>
+          <button onclick="openAddProductModal()" class="gold-foil text-charcoal text-xs uppercase tracking-[0.18em] px-5 py-2.5 rounded-full font-semibold">+ Add New Jewelry</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white border border-line rounded-2xl p-5">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe mb-1">Total Revenue</p>
+          <p id="adminRevenue" class="font-display text-2xl sm:text-3xl text-charcoal">₹0</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-5">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe mb-1">Total Orders</p>
+          <p id="adminOrderCount" class="font-display text-2xl sm:text-3xl text-charcoal">0</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-5">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe mb-1">Active Catalog SKUs</p>
+          <p id="adminSkuCount" class="font-display text-2xl sm:text-3xl text-charcoal">0</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-5">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe mb-1">Newsletter Circle</p>
+          <p id="adminSubCount" class="font-display text-2xl sm:text-3xl text-charcoal">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex gap-2 mb-6">
+        <button onclick="switchAdminTab('orders')" id="adminTabOrders" class="px-5 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory">Live Orders</button>
+        <button onclick="switchAdminTab('inventory')" id="adminTabInventory" class="px-5 py-2 rounded-full text-xs font-semibold bg-white border border-line text-charcoal hover:border-gold">Inventory Manager</button>
+      </div>
+
+      <!-- Admin Orders Table -->
+      <div id="adminOrdersPanel" class="bg-white border border-line rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-linen/60 text-[10px] uppercase tracking-[0.16em] text-taupe border-b border-line">
+              <tr>
+                <th class="px-5 py-3.5">Order ID</th>
+                <th class="px-5 py-3.5">Customer</th>
+                <th class="px-5 py-3.5">Payment</th>
+                <th class="px-5 py-3.5">Total</th>
+                <th class="px-5 py-3.5">Status</th>
+                <th class="px-5 py-3.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody" class="divide-y divide-line"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Inventory Panel -->
+      <div id="adminInventoryPanel" class="hidden bg-white border border-line rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-linen/60 text-[10px] uppercase tracking-[0.16em] text-taupe border-b border-line">
+              <tr>
+                <th class="px-5 py-3.5">Jewelry Piece</th>
+                <th class="px-5 py-3.5">Metal</th>
+                <th class="px-5 py-3.5">Category</th>
+                <th class="px-5 py-3.5">Price</th>
+                <th class="px-5 py-3.5">Stock</th>
+                <th class="px-5 py-3.5 text-right">Restock</th>
+              </tr>
+            </thead>
+            <tbody id="adminInventoryTableBody" class="divide-y divide-line"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: FAQs & POLICIES ================= -->
+    <div id="view-faqs" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 fade-in">
+      <div class="text-center mb-10">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-brass font-semibold mb-2">Help Center</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-medium mb-2">FAQs & Atelier Policies</h1>
+        <p class="text-sm text-taupe">Answers about ALANKAR materials, payment security, warranties, and shipping.</p>
+      </div>
+      <div id="faqAccordion" class="space-y-3 mb-12"></div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white border border-line rounded-2xl p-6"><h3 class="font-display text-lg mb-2">Return & Exchange</h3><p class="text-xs text-taupe leading-relaxed">7-day hassle-free return and exchange window for unworn items in original ALANKAR packaging.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><h3 class="font-display text-lg mb-2">Lifetime Warranty</h3><p class="text-xs text-taupe leading-relaxed">Every Demifine piece carries our lifetime warranty against manufacturing defects and tarnishing.</p></div>
+        <div class="bg-white border border-line rounded-2xl p-6"><h3 class="font-display text-lg mb-2">Lifetime Buy-Back</h3><p class="text-xs text-taupe leading-relaxed">All 9KT BIS Hallmarked Gold and lab-grown diamond jewelry qualifies for transparent lifetime buy-back.</p></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-ivory mt-14 pt-14 pb-8 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand & Newsletter -->
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <svg class="w-10 h-11 flex-shrink-0" viewBox="0 0 120 130" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="alankarGoldFooter" x1="18" y1="8" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F5E199"/>
+                  <stop offset="45%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#B38E46"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 4Q61.6 10.4 68 12Q61.6 13.6 60 20Q58.4 13.6 52 12Q58.4 10.4 60 4Z" stroke="url(#alankarGoldFooter)" stroke-width="1.35" fill="#1A1818"/>
+              <path d="M60 7.5L61.2 12L60 16.5L58.8 12L60 7.5Z" fill="url(#alankarGoldFooter)"/>
+              <path d="M44 46C33 53 33 70 46 77C53 81 67 81 74 77C87 70 87 53 76 46" stroke="url(#alankarGoldFooter)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M35 76C23 79 19 94 28 104" stroke="url(#alankarGoldFooter)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M85 76C97 79 101 94 92 104" stroke="url(#alankarGoldFooter)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 116C26 115 31 107 35 97L64 29C66 24 69 22 73 22" stroke="url(#alankarGoldFooter)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M25 116C34 114 39 106 43 97L68 35C70 29 71 25 74 23" stroke="url(#alankarGoldFooter)" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M104 116C94 115 89 107 85 97L56 29C54 24 51 22 47 22" stroke="url(#alankarGoldFooter)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M95 116C86 114 81 106 77 97L52 35C50 29 49 25 46 23" stroke="url(#alankarGoldFooter)" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M60 64C64.8 68.5 65.5 78.5 60 84C54.5 78.5 55.2 68.5 60 64Z" fill="#1A1818" stroke="url(#alankarGoldFooter)" stroke-width="1.5"/>
+              <path d="M60 89C64.2 94.5 66.5 100.5 65 105.5C63.8 109.2 62 110.8 60 110.8C58 110.8 56.2 109.2 55 105.5C53.5 100.5 55.8 94.5 60 89Z" fill="#1A1818" stroke="url(#alankarGoldFooter)" stroke-width="1.5"/>
+            </svg>
+            <div>
+              <span class="block font-display text-xl tracking-[0.26em] font-medium leading-none text-gold">ALANKAR</span>
+              <span class="block text-[8px] tracking-[0.26em] uppercase text-ivory/75 mt-1">✦ Fashion Jewelry ✦</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-gold text-sm mb-2">Adorning the grace you already carry.</p>
+          <p class="text-xs text-ivory/65 leading-relaxed mb-4">
+            Join our inner circle for early access to festive drops, bespoke styling edits, and private atelier offers.
+          </p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input id="newsletterEmail" type="email" required placeholder="Your email" class="flex-1 bg-white/10 border border-white/20 rounded-full px-4 py-2 text-xs text-white placeholder:text-white/45 focus:outline-none focus:border-gold" />
+            <button type="submit" class="gold-foil text-charcoal text-xs px-4 py-2 rounded-full font-semibold">Join</button>
+          </form>
+        </div>
+
+        <!-- Shop -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-xs text-ivory/70">
+            <li><button onclick="openCatalogView('New Arrivals')" class="hover:text-gold">New Arrivals</button></li>
+            <li><button onclick="openCatalogView('Bestsellers')" class="hover:text-gold">Curated Bestsellers</button></li>
+            <li><button onclick="openCatalogView('9KT Gold')" class="hover:text-gold">9KT Gold & Diamonds</button></li>
+            <li><button onclick="openCatalogView('925 Silver')" class="hover:text-gold">Fine 925 Silver</button></li>
+          </ul>
+        </div>
+
+        <!-- Client Care -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-4">Atelier & Care</h4>
+          <ul class="space-y-2.5 text-xs text-ivory/70">
+            <li><button onclick="navigateTo('about')" class="hover:text-gold">Brand Visual Identity</button></li>
+            <li><button onclick="navigateTo('orders')" class="hover:text-gold">Track My Orders</button></li>
+            <li><button onclick="navigateTo('admin')" class="hover:text-gold">Store Admin Dashboard</button></li>
+            <li><button onclick="navigateTo('faqs')" class="hover:text-gold">FAQs & Policies</button></li>
+          </ul>
+        </div>
+
+        <!-- Payments -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-3">100% Secure Payments</h4>
+          <div class="flex flex-wrap gap-2 text-[10px] mb-4">
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">UPI / QR</span>
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">Visa</span>
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">Mastercard</span>
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">RuPay</span>
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">NetBanking</span>
+            <span class="bg-white/10 border border-gold/25 rounded px-2.5 py-1">COD</span>
+          </div>
+          <p class="text-[11px] text-ivory/55">256-bit SSL encrypted checkout gateway.</p>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-ivory/50">
+        <p>© 2026 ALANKAR Fashion Jewelry Pvt Ltd, Mumbai, India. All rights reserved.</p>
+        <p>support@alankaratelier.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory/95 backdrop-blur border-t border-line flex items-center justify-around h-14 text-[10px] font-medium">
+    <button onclick="navigateTo('home')" class="flex flex-col items-center gap-0.5 text-charcoal"><span>⌂</span><span>Home</span></button>
+    <button onclick="openCatalogView('All')" class="flex flex-col items-center gap-0.5 text-charcoal"><span>◆</span><span>Shop</span></button>
+    <button onclick="navigateTo('orders')" class="flex flex-col items-center gap-0.5 text-brass"><span>✦</span><span>Orders</span></button>
+    <button onclick="toggleWishlistDrawer(true)" class="flex flex-col items-center gap-0.5 text-charcoal"><span>♡</span><span>Saved</span></button>
+    <button onclick="toggleCartDrawer(true)" class="flex flex-col items-center gap-0.5 text-charcoal"><span>🛍</span><span>Bag</span></button>
+  </nav>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid md:grid-cols-2 relative fade-in max-h-[90vh] overflow-y-auto border border-line">
+      <button onclick="closeProductModal()" aria-label="Close" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white hover:bg-charcoal hover:text-ivory flex items-center justify-center text-sm shadow transition-colors">✕</button>
+      <div id="modalVisual" class="min-h-[260px] flex items-center justify-center p-8"></div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p id="modalMetal" class="text-[10px] uppercase tracking-[0.22em] text-brass font-semibold"></p>
+            <span id="modalStockBadge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-linen text-charcoal"></span>
+          </div>
+          <h2 id="modalTitle" class="font-display text-xl sm:text-2xl leading-snug mb-2"></h2>
+          <p id="modalRating" class="text-xs text-taupe mb-4"></p>
+          <div class="flex items-baseline gap-2.5 mb-2">
+            <span id="modalPrice" class="text-xl font-semibold"></span>
+            <span id="modalMrp" class="text-sm text-taupe line-through"></span>
+            <span id="modalDiscount" class="text-xs font-semibold text-brass"></span>
+          </div>
+          <div id="modalOffer" class="hidden inline-block bg-linen text-charcoal text-[11px] font-medium px-3 py-1 rounded-full mb-4"></div>
+
+          <div class="mb-4">
+            <p class="text-[10px] uppercase tracking-[0.16em] font-semibold mb-2">Select Size / Length</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectSize(this)" class="size-btn px-3.5 py-1.5 rounded-full text-xs border border-charcoal bg-charcoal text-ivory">16 in / S</button>
+              <button onclick="selectSize(this)" class="size-btn px-3.5 py-1.5 rounded-full text-xs border border-line hover:border-gold">18 in / M</button>
+              <button onclick="selectSize(this)" class="size-btn px-3.5 py-1.5 rounded-full text-xs border border-line hover:border-gold">Adjustable</button>
+            </div>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5 text-xs text-taupe">
+            <p><strong class="text-charcoal">Material:</strong> <span id="modalSpecs"></span></p>
+            <p><strong class="text-charcoal">Care:</strong> Waterproof, sweat-resistant & anti-tarnish.</p>
+            <p><strong class="text-charcoal">Promise:</strong> Hypoallergenic • Nickel-Free • Lifetime Warranty.</p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-2.5">
+          <div class="flex gap-2.5">
+            <button id="modalAddBtn" class="flex-1 bg-charcoal hover:bg-brass text-ivory text-xs uppercase tracking-[0.18em] py-3.5 rounded-full font-semibold transition-colors">Add to Bag</button>
+            <button id="modalWishBtn" class="w-12 h-12 rounded-full border border-line hover:border-gold flex items-center justify-center text-lg transition-colors">♡</button>
+          </div>
+          <button id="modalBuyNowBtn" class="w-full gold-foil text-charcoal text-xs uppercase tracking-[0.18em] py-3 rounded-full font-semibold hover:opacity-90 transition-opacity">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/55"></div>
+  <aside id="cartDrawer" class="drawer-panel translate-x-full fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-white">
+      <h3 class="font-display text-xl tracking-wide">Your Bag (<span id="cartDrawerCount">0</span>)</h3>
+      <button onclick="toggleCartDrawer(false)" class="text-lg hover:text-brass">✕</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+    <div class="border-t border-line px-6 py-5 bg-white space-y-3">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (ALANKAR1 or B1G1)" class="flex-1 bg-ivory border border-line rounded-full px-4 py-2 text-xs uppercase focus:outline-none focus:border-gold" />
+        <button onclick="applyPromoCode()" class="bg-charcoal hover:bg-brass text-ivory text-xs px-4 py-2 rounded-full font-medium transition-colors">Apply</button>
+      </div>
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between"><span class="text-taupe">Subtotal</span><span id="cartSubtotal" class="font-medium">₹0</span></div>
+        <div class="flex justify-between text-brass"><span id="discountLabel">Discount</span><span id="cartDiscount">-₹0</span></div>
+        <div class="flex justify-between text-taupe"><span>Insured Shipping</span><span class="text-emerald-700 font-medium">FREE</span></div>
+        <div class="flex justify-between text-sm font-semibold border-t border-line pt-2 mt-1"><span>Total Payable</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <button onclick="openCheckoutModal()" class="w-full gold-foil text-charcoal text-xs uppercase tracking-[0.2em] py-3.5 rounded-full font-semibold hover:opacity-90 transition-opacity">Proceed to Payment Gateway</button>
+    </div>
+  </aside>
+
+  <!-- SECURE MULTI-METHOD PAYMENT GATEWAY MODAL -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory border border-line rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl fade-in relative">
+      <!-- Gateway Header -->
+      <div class="bg-charcoal text-ivory px-6 py-4 flex items-center justify-between border-b border-gold/30">
+        <div>
+          <p class="font-display text-lg tracking-[0.22em] text-gold">ALANKAR PAY</p>
+          <p class="text-[10px] text-ivory/65 tracking-wider uppercase">256-Bit Encrypted Secure Checkout</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <p class="text-[10px] text-ivory/60 uppercase">Payable</p>
+            <p id="gwTotalDisplay" class="text-sm font-semibold text-gold">₹0</p>
+          </div>
+          <button onclick="closeCheckoutModal()" class="text-ivory/70 hover:text-gold text-lg">✕</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Shipping & Payment Form -->
+      <form id="checkoutForm" onsubmit="processGatewayPayment(event)" class="p-6 space-y-6">
+        <!-- Customer Shipping Info -->
+        <div>
+          <h4 class="font-display text-sm uppercase tracking-[0.16em] text-charcoal mb-3 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-charcoal text-gold text-[10px] flex items-center justify-center">1</span>
+            Shipping Details
+          </h4>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="chkName" type="text" required placeholder="Full Name *" class="bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <input id="chkEmail" type="email" required placeholder="Email Address *" class="bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <input id="chkPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-Digit Mobile Number *" class="bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <input id="chkPincode" type="text" required pattern="[0-9]{6}" placeholder="6-Digit Pincode *" class="bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <input id="chkAddress" type="text" required placeholder="Flat / Street Address *" class="sm:col-span-2 bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <input id="chkCity" type="text" required placeholder="City & State *" class="sm:col-span-2 bg-white border border-line rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <!-- Payment Method Tabs -->
+        <div>
+          <h4 class="font-display text-sm uppercase tracking-[0.16em] text-charcoal mb-3 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-charcoal text-gold text-[10px] flex items-center justify-center">2</span>
+            Select Payment Method
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+            <button type="button" onclick="selectPayMethod('UPI')" data-pay="UPI" class="pay-tab border border-charcoal bg-charcoal text-ivory rounded-xl py-2.5 text-xs font-medium">UPI / QR</button>
+            <button type="button" onclick="selectPayMethod('CARD')" data-pay="CARD" class="pay-tab border border-line bg-white text-charcoal rounded-xl py-2.5 text-xs font-medium hover:border-gold">Card</button>
+            <button type="button" onclick="selectPayMethod('NETBANKING')" data-pay="NETBANKING" class="pay-tab border border-line bg-white text-charcoal rounded-xl py-2.5 text-xs font-medium hover:border-gold">NetBanking</button>
+            <button type="button" onclick="selectPayMethod('COD')" data-pay="COD" class="pay-tab border border-line bg-white text-charcoal rounded-xl py-2.5 text-xs font-medium hover:border-gold">Cash on Delivery</button>
+          </div>
+
+          <!-- UPI Panel -->
+          <div id="payPanel-UPI" class="pay-panel bg-white border border-line rounded-xl p-4 space-y-3">
+            <p class="text-xs font-medium">Pay via GPay, PhonePe, Paytm or any UPI ID</p>
+            <div class="flex flex-col sm:flex-row gap-3 items-center">
+              <input id="upiIdInput" type="text" placeholder="yourname@okaxis or 9876543210@upi" class="flex-1 w-full bg-ivory border border-line rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+              <div class="text-[10px] text-taupe border border-line rounded-lg px-3 py-2 bg-ivory text-center">
+                <span class="block font-mono text-charcoal font-semibold">alankar@hdfcbank</span>
+                <span>Instant Verification</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Panel -->
+          <div id="payPanel-CARD" class="pay-panel hidden bg-white border border-line rounded-xl p-4 space-y-3">
+            <p class="text-xs font-medium">Credit / Debit Card (Visa, Mastercard, RuPay)</p>
+            <input id="cardNumberInput" type="text" maxlength="19" placeholder="Card Number (e.g. 4242 4242 4242 4242)" class="w-full bg-ivory border border-line rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="cardExpiryInput" type="text" maxlength="5" placeholder="MM/YY" class="bg-ivory border border-line rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+              <input id="cardCvvInput" type="password" maxlength="4" placeholder="CVV" class="bg-ivory border border-line rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <!-- NetBanking Panel -->
+          <div id="payPanel-NETBANKING" class="pay-panel hidden bg-white border border-line rounded-xl p-4 space-y-3">
+            <p class="text-xs font-medium">Select Your Bank</p>
+            <select id="bankSelect" class="w-full bg-ivory border border-line rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold">
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>State Bank of India (SBI)</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra Bank</option>
+            </select>
+          </div>
+
+          <!-- COD Panel -->
+          <div id="payPanel-COD" class="pay-panel hidden bg-white border border-line rounded-xl p-4">
+            <p class="text-xs font-medium text-charcoal">Pay in cash or UPI upon delivery.</p>
+            <p class="text-[11px] text-taupe mt-1">Available on all eligible pin codes across India. Zero extra COD fee during the Festive Atelier Sale.</p>
+          </div>
+        </div>
+
+        <button type="submit" id="gwPayBtn" class="w-full gold-foil text-charcoal text-xs uppercase tracking-[0.2em] py-3.5 rounded-full font-semibold hover:opacity-90 transition-opacity">
+          Authorize & Complete Order
+        </button>
+      </form>
+
+      <!-- Step 2: Processing Spinner -->
+      <div id="checkoutProcessing" class="hidden p-12 text-center space-y-4">
+        <div class="w-12 h-12 border-2 border-linen border-t-gold rounded-full animate-spin mx-auto"></div>
+        <h4 class="font-display text-xl">Authorizing Payment...</h4>
+        <p class="text-xs text-taupe">Connecting to ALANKAR Secure Gateway & reserving your jewelry pieces.</p>
+      </div>
+
+      <!-- Step 3: Confirmation & Printable Invoice -->
+      <div id="checkoutSuccess" class="hidden p-6 sm:p-8 space-y-5">
+        <div id="invoicePrintArea" class="bg-white border border-line rounded-2xl p-6 space-y-4">
+          <div class="flex items-start justify-between border-b border-line pb-4">
+            <div>
+              <p class="font-display text-2xl tracking-[0.24em] text-charcoal">ALANKAR</p>
+              <p class="text-[9px] uppercase tracking-[0.24em] text-brass">✦ Fashion Jewelry ✦ Tax Invoice</p>
+              <p class="font-serif italic text-xs text-taupe mt-0.5">Adorning the grace you already carry.</p>
+            </div>
+            <div class="text-right text-xs">
+              <p class="font-semibold text-emerald-700">✓ Payment Confirmed</p>
+              <p id="invOrderId" class="font-mono text-[11px] text-taupe mt-0.5"></p>
+              <p id="invDate" class="text-[10px] text-taupe"></p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-taupe mb-1">Billed & Shipped To</p>
+              <p id="invCustomer" class="font-semibold"></p>
+              <p id="invAddress" class="text-taupe"></p>
+            </div>
+            <div class="sm:text-right">
+              <p class="text-[10px] uppercase tracking-wider text-taupe mb-1">Payment Method</p>
+              <p id="invPayment" class="font-semibold"></p>
+              <p id="invTxnId" class="font-mono text-[10px] text-taupe"></p>
+            </div>
+          </div>
+          <div id="invItemsList" class="border-t border-b border-line py-3 space-y-2 text-xs"></div>
+          <div class="flex justify-between text-sm font-semibold">
+            <span>Total Paid (Incl. GST)</span>
+            <span id="invTotal" class="text-brass"></span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 justify-end">
+          <button onclick="window.print()" class="border border-charcoal text-charcoal hover:bg-charcoal hover:text-ivory text-xs uppercase tracking-[0.16em] px-5 py-2.5 rounded-full transition-colors">Print Invoice</button>
+          <button onclick="closeCheckoutModal(); navigateTo('orders')" class="gold-foil text-charcoal text-xs uppercase tracking-[0.16em] px-6 py-2.5 rounded-full font-semibold">Track My Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN ADD PRODUCT MODAL -->
+  <div id="addProductModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-ivory border border-line rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in relative">
+      <button onclick="closeAddProductModal()" class="absolute top-3 right-4 text-taupe hover:text-charcoal">✕</button>
+      <h3 class="font-display text-xl mb-1">Add New Jewelry Piece</h3>
+      <p class="text-xs text-taupe mb-4">Publishes immediately to the live ALANKAR storefront.</p>
+      <form onsubmit="handleAddProduct(event)" class="space-y-3 text-xs">
+        <input id="newProdTitle" type="text" required placeholder="Jewelry Name (e.g. Aarya Pearl Choker)" class="w-full bg-white border border-line rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-gold" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="newProdMetal" class="bg-white border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold">
+            <option>Demifine Gold</option>
+            <option>925 Silver</option>
+            <option>9KT Gold</option>
+          </select>
+          <select id="newProdCategory" class="bg-white border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold">
+            <option>Necklaces</option>
+            <option>Chains</option>
+            <option>Earrings</option>
+            <option>Rings</option>
+            <option>Bracelets</option>
+            <option>Bangles</option>
+            <option>Mangalsutras</option>
+            <option>Men's Edit</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <input id="newProdPrice" type="number" required min="199" placeholder="Price (₹)" class="bg-white border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold" />
+          <input id="newProdMrp" type="number" required min="199" placeholder="MRP (₹)" class="bg-white border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold" />
+          <input id="newProdStock" type="number" required min="1" value="15" placeholder="Stock" class="bg-white border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold" />
+        </div>
+        <input id="newProdSpecs" type="text" required placeholder="Material Specs (e.g. 18K Champagne Gold Vermeil)" class="w-full bg-white border border-line rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-gold" />
+        <button type="submit" class="w-full gold-foil text-charcoal text-xs uppercase tracking-[0.18em] py-3 rounded-full font-semibold">Publish to Storefront</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlistOverlay" onclick="toggleWishlistDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/55"></div>
+  <aside id="wishlistDrawer" class="drawer-panel translate-x-full fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-white">
+      <h3 class="font-display text-xl tracking-wide">Saved Pieces</h3>
+      <button onclick="toggleWishlistDrawer(false)" class="text-lg hover:text-brass">✕</button>
+    </div>
+    <div id="wishlistItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+  </aside>
+
+  <!-- PINCODE MODAL -->
+  <div id="pincodeModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <div class="bg-ivory border border-line rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in relative">
+      <button onclick="closePincodeModal()" class="absolute top-3 right-4 text-taupe hover:text-charcoal">✕</button>
+      <h3 class="font-display text-xl mb-1">Delivery Availability</h3>
+      <p class="text-xs text-taupe mb-4">Enter a 6-digit Indian pincode for estimated express delivery.</p>
+      <div class="flex gap-2">
+        <input id="pincodeInput" type="text" maxlength="6" placeholder="e.g. 401107" class="flex-1 bg-white border border-line rounded-full px-4 py-2 text-sm focus:outline-none focus:border-gold" />
+        <button onclick="checkPincode()" class="bg-charcoal hover:bg-brass text-ivory text-xs px-5 py-2 rounded-full font-medium transition-colors">Check</button>
+      </div>
+      <p id="pincodeStatus" class="text-xs mt-3 min-h-[18px]"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-ivory border border-gold/50 text-xs px-5 py-3 rounded-full shadow-xl tracking-wide"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // OPTIONAL: Paste your own Firebase config object here for multi-device
+    // cloud sync when hosted on GitHub Pages. Leave as null to use built-in
+    // browser LocalStorage persistence automatically!
+    // =========================================================================
+    const GITHUB_FIREBASE_CONFIG = null;
+
+    // =========================================================================
+    // 1. DEFAULT CURATED CATALOG
+    // =========================================================================
+    const DEFAULT_PRODUCTS = [
+      // New Arrivals
+      { id: 'n1', section: 'new', title: 'Aura Vermeil Bar Necklace', price: 2029, mrp: 2899, stock: 18, metal: 'Demifine Gold', category: 'Necklaces', badge: 'New Arrival', specs: '18K Champagne Gold vermeil over surgical steel' },
+      { id: 'n2', section: 'new', title: 'Lunette 925 Silver Pendant', price: 2149, mrp: 3099, stock: 14, metal: '925 Silver', category: 'Necklaces', badge: 'New Arrival', specs: '925 Sterling Silver with anti-tarnish rhodium' },
+      { id: 'n3', section: 'new', title: 'Sora Beaded Layer Chain', price: 1899, mrp: 2799, stock: 22, metal: 'Demifine Gold', category: 'Chains', badge: 'New Arrival', specs: '18K gold vermeil • Waterproof everyday finish' },
+      { id: 'n4', section: 'new', title: 'Veda Geometric Circle Pendant', price: 2099, mrp: 2999, stock: 11, metal: 'Demifine Gold', category: 'Necklaces', badge: 'New Arrival', specs: '18K gold vermeil sculpted halo' },
+      { id: 'n5', section: 'new', title: 'Noor Silver Box Chain', price: 1799, mrp: 2499, stock: 19, metal: '925 Silver', category: "Men's Edit", badge: 'New Arrival', specs: 'Solid 925 Sterling Silver unisex chain' },
+      { id: 'n6', section: 'new', title: 'Rhea Blush Crystal Necklace', price: 2299, mrp: 3299, stock: 16, metal: 'Demifine Gold', category: 'Necklaces', badge: 'New Arrival', specs: '18K gold vermeil & pastel CZ barrel' },
+      { id: 'n7', section: 'new', title: 'Celeste Tennis Choker', price: 2799, mrp: 3999, stock: 9, metal: 'Demifine Gold', category: 'Necklaces', badge: 'New Arrival', specs: '18K gold vermeil prong-set crystals' },
+      { id: 'n8', section: 'new', title: 'Aria Sculpted Drop Hoops', price: 1649, mrp: 2399, stock: 25, metal: 'Demifine Gold', category: 'Earrings', badge: 'New Arrival', specs: '18K gold vermeil featherlight hoops' },
+
+      // Curated Bestsellers
+      { id: 'b1', section: 'best', title: 'Two-Layer Fine Link Necklace', price: 999, mrp: 3226, stock: 34, rating: 4.8, reviews: 429, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Chains', specs: '18K gold vermeil everyday icon' },
+      { id: 'b2', section: 'best', title: 'Atelier Solitaire Tennis Bracelet', price: 999, mrp: 3647, stock: 28, rating: 4.7, reviews: 842, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Bracelets', specs: '18K gold vermeil & shimmering CZ' },
+      { id: 'b3', section: 'best', title: 'Athena Solitaire Hoop Earrings', price: 1111, mrp: 3226, stock: 40, rating: 4.8, reviews: 1342, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Earrings', specs: '18K gold vermeil lightweight hoops' },
+      { id: 'b4', section: 'best', title: 'Crossover Pave Twist Ring', price: 1199, mrp: 4147, stock: 21, rating: 4.7, reviews: 669, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Rings', specs: '18K gold vermeil micro-pave band' },
+      { id: 'b5', section: 'best', title: 'Ivory Enamel Signet Ring', price: 2029, mrp: 3399, stock: 15, rating: 4.5, reviews: 126, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Rings', specs: '18K gold vermeil & warm ivory enamel' },
+      { id: 'b6', section: 'best', title: 'Eternity Stones Band Ring', price: 2030, mrp: 2899, stock: 17, rating: 4.6, reviews: 215, offer: 'Buy 1 Get 1', metal: '925 Silver', category: 'Rings', specs: '925 Sterling Silver full-circle CZ' },
+      { id: 'b7', section: 'best', title: 'Twin Stack Sleek Bangles', price: 2352, mrp: 3226, stock: 13, rating: 4.8, reviews: 185, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Bangles', specs: '18K gold vermeil hinged bangle pair' },
+      { id: 'b8', section: 'best', title: 'Everyday Heart Huggie Hoops', price: 2581, mrp: 3686, stock: 20, rating: 4.8, reviews: 389, offer: 'Buy 1 Get 1', metal: 'Demifine Gold', category: 'Earrings', specs: '18K gold vermeil hypoallergenic hoops' },
+
+      // 9KT Gold & Lab-Grown Diamond Mangalsutras
+      { id: 'm1', section: 'mangalsutra', title: 'Noir Grace 9KT Beaded Mangalsutra', price: 9579, mrp: 11974, stock: 10, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: 'Solid 9KT BIS Hallmarked Gold' },
+      { id: 'm2', section: 'mangalsutra', title: 'Bondwave 9KT Diamond Mangalsutra', price: 14626, mrp: 18282, stock: 8, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold & Lab-Grown Diamonds' },
+      { id: 'm3', section: 'mangalsutra', title: 'Classic Wave 9KT Diamond Mangalsutra', price: 17468, mrp: 21835, stock: 7, rating: 4.9, reviews: 42, offer: 'Free Gift', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold & Lab-Grown Diamonds' },
+      { id: 'm4', section: 'mangalsutra', title: 'Endless Infinity 9KT Mangalsutra', price: 18814, mrp: 23517, stock: 6, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold infinity diamond motif' },
+      { id: 'm5', section: 'mangalsutra', title: 'Stella 9KT Mangalsutra Bracelet', price: 20127, mrp: 25158, stock: 9, offer: 'Free Gift Worth ₹5K', metal: '9KT Gold', category: 'Bracelets', specs: '9KT Gold wrist mangalsutra' },
+      { id: 'm6', section: 'mangalsutra', title: 'Bondflow Curve 9KT Mangalsutra', price: 21748, mrp: 27185, stock: 5, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold curved bar diamond arc' },
+      { id: 'm7', section: 'mangalsutra', title: 'Aurelia V-Drop 9KT Mangalsutra', price: 22990, mrp: 28737, stock: 6, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold chevron diamond drop' },
+      { id: 'm8', section: 'mangalsutra', title: 'Maharani Modern 9KT Mangalsutra', price: 27499, mrp: 34373, stock: 4, offer: 'Flat 20% off', metal: '9KT Gold', category: 'Mangalsutras', specs: '9KT Gold heirloom diamond cluster' }
+    ];
+
+    const CATEGORIES = ['Necklaces', 'Chains', 'Earrings', 'Rings', 'Bracelets', 'Bangles', 'Mangalsutras', "Men's Edit"];
+
+    const FAQS = [
+      { q: 'What does ALANKAR mean?', a: 'Alankar is a Sanskrit word meaning adornment or ornament. True to our tagline — "Adorning the grace you already carry." — we craft waterproof, everyday luxury silhouettes.' },
+      { q: 'Is Alankar Demifine jewelry waterproof and anti-tarnish?', a: 'Yes! Our Champagne Gold vermeil over surgical-grade steel is waterproof, sweat-resistant, and protected with an anti-tarnish coat backed by our Lifetime Warranty.' },
+      { q: 'What payment methods do you accept?', a: 'We accept UPI (GPay, PhonePe, Paytm), Visa/Mastercard/RuPay Credit & Debit Cards, NetBanking across major Indian banks, and Cash on Delivery (COD).' },
+      { q: 'How do promo codes ALANKAR1 and B1G1 work?', a: 'Add eligible items to your bag and enter ALANKAR1 or B1G1 in the Cart Drawer to unlock instant 25% Festive Atelier Sale savings.' },
+      { q: 'Can I track my order and download a tax invoice?', a: 'Yes! Visit the "Orders" tab anytime to track live order status and print your branded ALANKAR tax invoice.' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE + LOCALSTORAGE & CLOUD DATABASE ENGINE
+    // =========================================================================
+    const STORAGE_KEY = 'alankar_github_store_v1';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'alankar-atelier';
+
+    const state = {
+      products: [...DEFAULT_PRODUCTS],
+      orders: [],
+      subscribers: [],
+      metalFilter: 'All',
+      catalogContext: 'All',
+      cart: [],
+      wishlist: new Set(),
+      promoApplied: null,
+      selectedPayMethod: 'UPI'
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.products) && parsed.products.length) state.products = parsed.products;
+        if (Array.isArray(parsed.orders)) state.orders = parsed.orders;
+        if (Array.isArray(parsed.subscribers)) state.subscribers = parsed.subscribers;
+        if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+        if (Array.isArray(parsed.wishlist)) state.wishlist = new Set(parsed.wishlist);
+      } catch (err) {
+        console.warn('LocalStorage read skipped:', err);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          products: state.products,
+          orders: state.orders,
+          subscribers: state.subscribers,
+          cart: state.cart,
+          wishlist: [...state.wishlist]
+        }));
+      } catch (err) {
+        console.warn('LocalStorage write skipped:', err);
+      }
+    }
+
+    function resetLocalDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.products = [...DEFAULT_PRODUCTS];
+      state.orders = [];
+      state.subscribers = [];
+      state.cart = [];
+      state.wishlist = new Set();
+      renderHomeGrids();
+      updateCartUI();
+      updateWishlistBadge();
+      renderOrdersView();
+      renderAdminDashboard();
+      showToast('Demo store data reset to defaults.');
+    }
+
+    function setDbStatus(label, isLive) {
+      const dot = document.getElementById('dbStatusDot');
+      const txt = document.getElementById('dbStatusText');
+      if (!dot || !txt) return;
+      txt.textContent = label;
+      dot.className = isLive
+        ? 'w-2 h-2 rounded-full bg-emerald-500'
+        : 'w-2 h-2 rounded-full bg-gold';
+    }
+
+    async function initCloudDatabase() {
+      try {
+        let firebaseConfig = GITHUB_FIREBASE_CONFIG;
+        if (!firebaseConfig && typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        }
+
+        if (!firebaseConfig) {
+          setDbStatus('Local DB', false);
+          return;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+        setDbStatus('Cloud Live', true);
+
+        const prodCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        const existingProds = await getDocs(prodCol);
+        if (existingProds.empty) {
+          for (const p of DEFAULT_PRODUCTS) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', p.id), p);
+          }
+        }
+
+        onSnapshot(prodCol, (snap) => {
+          const list = [];
+          snap.forEach(d => list.push({ ...d.data(), id: d.id }));
+          if (list.length) {
+            state.products = list;
+            renderHomeGrids();
+            if (!document.getElementById('view-catalog').classList.contains('hidden')) renderCatalogGrid();
+            renderAdminDashboard();
+          }
+        }, (err) => console.error('Products sync error:', err));
+
+        const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+        onSnapshot(ordersCol, (snap) => {
+          const list = [];
+          snap.forEach(d => list.push({ ...d.data(), docId: d.id }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.orders = list;
+          renderOrdersView();
+          renderAdminDashboard();
+        }, (err) => console.error('Orders sync error:', err));
+
+        const subCol = collection(db, 'artifacts', appId, 'public', 'data', 'subscribers');
+        onSnapshot(subCol, (snap) => {
+          const list = [];
+          snap.forEach(d => list.push(d.data()));
+          state.subscribers = list;
+          renderAdminDashboard();
+        }, (err) => console.error('Subscribers sync error:', err));
+
+        const bagDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'bag');
+        onSnapshot(bagDoc, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state.cart = Array.isArray(data.cart) ? data.cart : [];
+            state.wishlist = new Set(Array.isArray(data.wishlist) ? data.wishlist : []);
+            updateCartUI();
+            updateWishlistBadge();
+            renderHomeGrids();
+          }
+        }, (err) => console.error('Bag sync error:', err));
+
+      } catch (err) {
+        console.warn('Running in Local DB mode:', err);
+        setDbStatus('Local DB', false);
+      }
+    }
+
+    async function persistUserBag() {
+      saveLocalState();
+      if (!db || !currentUser) return;
+      try {
+        const bagDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'bag');
+        await setDoc(bagDoc, {
+          cart: state.cart,
+          wishlist: [...state.wishlist],
+          updatedAt: Date.now()
+        });
+      } catch (e) { console.error('Bag cloud sync error:', e); }
+    }
+
+    // =========================================================================
+    // 3. HELPERS & BESPOKE SVG ARTWORK
+    // =========================================================================
+    const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function jewelryArtSVG(category, metal) {
+      const stroke = metal === '925 Silver' ? '#686157' : '#B38E46';
+      const accent = metal === '925 Silver' ? '#1A1818' : '#D4AF37';
+      const bg = metal === '925 Silver'
+        ? 'linear-gradient(145deg,#F3F2EE 0%,#E8E2D5 100%)'
+        : metal === '9KT Gold'
+          ? 'linear-gradient(145deg,#272219 0%,#1A1818 100%)'
+          : 'linear-gradient(145deg,#F9F7F2 0%,#E8E2D5 100%)';
+
+      const iconColor = metal === '9KT Gold' ? '#D4AF37' : stroke;
+      const dotColor = metal === '9KT Gold' ? '#F9F7F2' : accent;
+
+      const paths = {
+        Necklaces: `<path d="M26 24C26 56 40 72 60 72C80 72 94 56 94 24" stroke="${iconColor}" stroke-width="2.2" stroke-linecap="round"/><path d="M60 66L67 76L60 86L53 76L60 66Z" fill="${dotColor}" stroke="${iconColor}" stroke-width="1"/>`,
+        Chains: `<path d="M24 28C28 60 44 76 60 76C76 76 92 60 96 28" stroke="${iconColor}" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M36 28C40 50 50 60 60 60C70 60 80 50 84 28" stroke="${iconColor}" stroke-width="1.4"/>`,
+        Earrings: `<circle cx="44" cy="58" r="16" stroke="${iconColor}" stroke-width="2.4"/><circle cx="76" cy="58" r="16" stroke="${iconColor}" stroke-width="2.4"/><circle cx="44" cy="74" r="3.5" fill="${dotColor}"/><circle cx="76" cy="74" r="3.5" fill="${dotColor}"/>`,
+        Rings: `<ellipse cx="60" cy="66" rx="22" ry="18" stroke="${iconColor}" stroke-width="3"/><path d="M60 36L67 46L60 54L53 46L60 36Z" fill="${dotColor}" stroke="${iconColor}" stroke-width="1.2"/>`,
+        Bracelets: `<ellipse cx="60" cy="60" rx="30" ry="16" stroke="${iconColor}" stroke-width="2.6"/><circle cx="60" cy="44" r="4" fill="${dotColor}"/><circle cx="46" cy="46" r="2.2" fill="${iconColor}"/><circle cx="74" cy="46" r="2.2" fill="${iconColor}"/>`,
+        Bangles: `<ellipse cx="60" cy="56" rx="28" ry="18" stroke="${iconColor}" stroke-width="2.6"/><ellipse cx="60" cy="66" rx="28" ry="18" stroke="${iconColor}" stroke-width="1.6" opacity="0.7"/>`,
+        Mangalsutras: `<path d="M22 28C28 58 44 72 60 72C76 72 92 58 98 28" stroke="${iconColor}" stroke-width="2"/><circle cx="38" cy="54" r="2.8" fill="#1A1818"/><circle cx="82" cy="54" r="2.8" fill="#1A1818"/><circle cx="47" cy="65" r="2.8" fill="#1A1818"/><circle cx="73" cy="65" r="2.8" fill="#1A1818"/><path d="M60 66L66 75L60 84L54 75L60 66Z" fill="${dotColor}" stroke="${iconColor}" stroke-width="1"/>`,
+        "Men's Edit": `<rect x="44" y="42" width="32" height="36" rx="4" stroke="${iconColor}" stroke-width="2.4"/><line x1="60" y1="22" x2="60" y2="42" stroke="${iconColor}" stroke-width="2"/><circle cx="60" cy="60" r="5" fill="${dotColor}"/>`
+      };
+
+      return {
+        bg,
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 transition-transform duration-500 group-hover:scale-110" fill="none">${paths[category] || paths.Necklaces}</svg>`
+      };
+    }
+
+    // =========================================================================
+    // 4. STOREFRONT RENDERING
+    // =========================================================================
+    function buildCard(p) {
+      const art = jewelryArtSVG(p.category, p.metal);
+      const disc = p.mrp ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const wished = state.wishlist.has(p.id);
+      const topBadge = p.offer || p.badge || '';
+      const outOfStock = (p.stock ?? 10) <= 0;
+      return `
+        <div class="bg-white border border-line rounded-2xl overflow-hidden group luxury-card-shadow flex flex-col">
+          <div onclick="openProductModal('${p.id}')" class="relative aspect-square flex items-center justify-center cursor-pointer overflow-hidden" style="background:${art.bg}">
+            ${art.svg}
+            ${topBadge ? `<span class="absolute top-2.5 left-2.5 bg-charcoal/90 text-gold text-[10px] font-medium px-2.5 py-1 rounded-full">${topBadge}</span>` : ''}
+            <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Wishlist" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-sm shadow-sm ${wished ? 'text-gold' : 'text-charcoal'}">
+              ${wished ? '♥' : '♡'}
+            </button>
+          </div>
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-brass font-semibold mb-1">${p.metal}</p>
+              <h3 onclick="openProductModal('${p.id}')" class="text-xs sm:text-sm font-medium leading-snug cursor-pointer hover:text-brass transition-colors line-clamp-2">${p.title}</h3>
+              ${p.rating ? `<p class="text-[11px] text-taupe mt-1">★ <strong class="text-charcoal">${p.rating}</strong> (${p.reviews})</p>` : ''}
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-line/70 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <span class="text-sm font-semibold">${fmtINR(p.price)}</span>
+                ${p.mrp ? `<span class="text-[11px] text-taupe line-through">${fmtINR(p.mrp)}</span>` : ''}
+                ${disc > 0 ? `<span class="text-[10px] text-brass font-semibold">${disc}% off</span>` : ''}
+              </div>
+              <button ${outOfStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="${outOfStock ? 'opacity-40 cursor-not-allowed' : 'hover:bg-charcoal hover:text-gold'} bg-ivory border border-line text-[11px] font-medium px-3 py-1.5 rounded-full transition-colors whitespace-nowrap">
+                ${outOfStock ? 'Sold Out' : '+ Add'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeGrids() {
+      const mMatch = (p) => state.metalFilter === 'All' || p.metal === state.metalFilter;
+      const renderSection = (id, list) => {
+        document.getElementById(id).innerHTML = list.length
+          ? list.map(buildCard).join('')
+          : `<p class="col-span-full text-center text-xs text-taupe py-8">No pieces in this metal for this section. Switch filter to "All".</p>`;
+      };
+      renderSection('newArrivalsGrid', state.products.filter(p => p.section === 'new' && mMatch(p)));
+      renderSection('bestsellersGrid', state.products.filter(p => p.section === 'best' && mMatch(p)));
+      renderSection('mangalsutraGrid', state.products.filter(p => p.section === 'mangalsutra' && mMatch(p)));
+    }
+
+    function renderCategories() {
+      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map(cat => {
+        const metal = cat === 'Mangalsutras' ? '9KT Gold' : cat === "Men's Edit" ? '925 Silver' : 'Demifine Gold';
+        const art = jewelryArtSVG(cat, metal);
+        return `
+          <button onclick="openCatalogView('${cat}')" class="group text-left bg-ivory border border-line rounded-2xl overflow-hidden hover:border-gold transition-colors">
+            <div class="h-32 sm:h-36 flex items-center justify-center" style="background:${art.bg}">${art.svg}</div>
+            <div class="p-3.5 text-center bg-white">
+              <p class="font-display text-sm tracking-wider font-medium group-hover:text-brass transition-colors">${cat}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFAQs() {
+      document.getElementById('faqAccordion').innerHTML = FAQS.map((f, i) => `
+        <div class="accordion-item bg-white border border-line rounded-2xl px-6 py-4 ${i === 0 ? 'open' : ''}">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full flex items-center justify-between text-left gap-4">
+            <span class="font-medium text-sm">${f.q}</span>
+            <span class="accordion-icon text-brass text-xl leading-none transition-transform">+</span>
+          </button>
+          <div class="accordion-content">
+            <p class="text-xs sm:text-sm text-taupe leading-relaxed pt-3">${f.a}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, SEARCH & FILTERS
+    // =========================================================================
+    function hideAllViews() {
+      ['view-home', 'view-catalog', 'view-about', 'view-orders', 'view-admin', 'view-faqs'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('searchResultsSection').classList.add('hidden');
+    }
+
+    function navigateTo(view) {
+      hideAllViews();
+      document.getElementById('view-' + view).classList.remove('hidden');
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('text-brass', l.dataset.nav === view));
+      if (view === 'orders') renderOrdersView();
+      if (view === 'admin') renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCatalogView(context) {
+      hideAllViews();
+      state.catalogContext = context;
+      document.getElementById('view-catalog').classList.remove('hidden');
+      document.getElementById('catalogTitle').textContent = context;
+      document.getElementById('catalogMetalFilter').value = ['Demifine Gold', '925 Silver', '9KT Gold'].includes(context) ? context : 'All';
+      renderCatalogGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCatalogGrid() {
+      const ctx = state.catalogContext;
+      const metalDrop = document.getElementById('catalogMetalFilter').value;
+      const sort = document.getElementById('catalogSort').value;
+      let items = state.products.filter(p => {
+        if (metalDrop !== 'All' && p.metal !== metalDrop) return false;
+        if (ctx === 'All' || ctx === 'Gifting') return true;
+        if (ctx === 'New Arrivals') return p.section === 'new';
+        if (ctx === 'Bestsellers') return p.section === 'best';
+        if (['Demifine Gold', '925 Silver', '9KT Gold'].includes(ctx)) return p.metal === ctx;
+        return p.category === ctx;
+      });
+      if (sort === 'low') items.sort((a, b) => a.price - b.price);
+      if (sort === 'high') items.sort((a, b) => b.price - a.price);
+      document.getElementById('catalogSubtitle').textContent = `${items.length} curated pieces`;
+      document.getElementById('catalogGrid').innerHTML = items.length ? items.map(buildCard).join('') : `<p class="col-span-full text-center text-sm text-taupe py-10">No matching pieces found.</p>`;
+    }
+
+    function setMetalFilter(metal) {
+      state.metalFilter = metal;
+      document.querySelectorAll('.metal-pill').forEach(b => {
+        b.className = b.dataset.metal === metal
+          ? 'metal-pill px-5 py-2 rounded-full text-xs font-medium bg-charcoal text-ivory transition-all'
+          : 'metal-pill px-5 py-2 rounded-full text-xs font-medium text-charcoal hover:text-brass transition-all';
+      });
+      renderHomeGrids();
+    }
+
+    function handleSearch(val) {
+      const q = val.trim().toLowerCase();
+      document.getElementById('searchInputDesktop').value = val;
+      document.getElementById('searchInputMobile').value = val;
+      const sec = document.getElementById('searchResultsSection');
+      if (!q) { sec.classList.add('hidden'); return; }
+      const hits = state.products.filter(p => p.title.toLowerCase().includes(q) || p.metal.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      sec.classList.remove('hidden');
+      document.getElementById('searchResultCount').textContent = `${hits.length} result(s) for "${val}"`;
+      document.getElementById('searchResultsGrid').innerHTML = hits.length ? hits.map(buildCard).join('') : `<p class="col-span-full text-sm text-taupe py-6">No jewelry found.</p>`;
+    }
+    function clearSearch() { handleSearch(''); }
+
+    // Hero Carousel
+    let heroIdx = 0;
+    function showSlide(i) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      heroIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => {
+        s.classList.toggle('opacity-100', idx === heroIdx);
+        s.classList.toggle('opacity-0', idx !== heroIdx);
+        s.classList.toggle('pointer-events-none', idx !== heroIdx);
+      });
+      dots.forEach((d, idx) => {
+        d.className = idx === heroIdx ? 'hero-dot w-8 h-1.5 rounded-full bg-gold transition-all' : 'hero-dot w-2.5 h-1.5 rounded-full bg-ivory/40 transition-all';
+      });
+    }
+    const nextSlide = () => showSlide(heroIdx + 1);
+    const prevSlide = () => showSlide(heroIdx - 1);
+    const goToSlide = (i) => showSlide(i);
+
+    // =========================================================================
+    // 6. PRODUCT MODAL, CART & WISHLIST
+    // =========================================================================
+    function openProductModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const art = jewelryArtSVG(p.category, p.metal);
+      const mv = document.getElementById('modalVisual');
+      mv.style.background = art.bg;
+      mv.innerHTML = art.svg;
+      document.getElementById('modalMetal').textContent = p.metal;
+      document.getElementById('modalStockBadge').textContent = (p.stock ?? 10) > 0 ? `${p.stock ?? 10} in stock` : 'Sold Out';
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalRating').textContent = p.rating ? `★ ${p.rating} (${p.reviews} reviews)` : 'ALANKAR Atelier Signature';
+      document.getElementById('modalPrice').textContent = fmtINR(p.price);
+      document.getElementById('modalMrp').textContent = p.mrp ? fmtINR(p.mrp) : '';
+      document.getElementById('modalDiscount').textContent = p.mrp ? `${Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF` : '';
+      const offer = document.getElementById('modalOffer');
+      if (p.offer || p.badge) { offer.textContent = p.offer || p.badge; offer.classList.remove('hidden'); } else { offer.classList.add('hidden'); }
+      document.getElementById('modalSpecs').textContent = p.specs;
+      document.getElementById('modalAddBtn').onclick = () => { addToCart(p.id); closeProductModal(); };
+      document.getElementById('modalBuyNowBtn').onclick = () => { addToCart(p.id); closeProductModal(); openCheckoutModal(); };
+      const wb = document.getElementById('modalWishBtn');
+      wb.textContent = state.wishlist.has(p.id) ? '♥' : '♡';
+      wb.classList.toggle('text-gold', state.wishlist.has(p.id));
+      wb.onclick = () => {
+        toggleWishlist(p.id);
+        wb.textContent = state.wishlist.has(p.id) ? '♥' : '♡';
+        wb.classList.toggle('text-gold', state.wishlist.has(p.id));
+      };
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+    function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); }
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.className = 'size-btn px-3.5 py-1.5 rounded-full text-xs border border-line hover:border-gold');
+      btn.className = 'size-btn px-3.5 py-1.5 rounded-full text-xs border border-charcoal bg-charcoal text-ivory';
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      for (const ci of state.cart) {
+        const p = state.products.find(x => x.id === ci.id);
+        if (p) subtotal += p.price * ci.qty;
+      }
+      let discount = 0;
+      if (state.promoApplied === 'ALANKAR1' || state.promoApplied === 'B1G1') {
+        discount = Math.round(subtotal * 0.25);
+      }
+      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+    }
+
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || (p.stock ?? 10) <= 0) { showToast('This piece is currently sold out'); return; }
+      const hit = state.cart.find(i => i.id === id);
+      if (hit) hit.qty += 1; else state.cart.push({ id, qty: 1 });
+      updateCartUI();
+      persistUserBag();
+      showToast('Added to your ALANKAR bag');
+    }
+
+    function changeQty(id, delta) {
+      const hit = state.cart.find(i => i.id === id);
+      if (!hit) return;
+      hit.qty += delta;
+      if (hit.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      updateCartUI();
+      persistUserBag();
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (code === 'ALANKAR1' || code === 'B1G1') {
+        state.promoApplied = code;
+        showToast(`Code ${code} applied — 25% Festive Savings!`);
+        updateCartUI();
+      } else {
+        showToast('Invalid code. Try ALANKAR1 or B1G1');
+      }
+    }
+
+    function updateCartUI() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('cartBadge').classList.toggle('hidden', count === 0);
+      document.getElementById('cartDrawerCount').textContent = count;
+
+      const box = document.getElementById('cartItems');
+      if (!state.cart.length) {
+        box.innerHTML = `<div class="text-center py-14 text-xs text-taupe">Your ALANKAR bag is empty.</div>`;
+        document.getElementById('cartSubtotal').textContent = '₹0';
+        document.getElementById('cartDiscount').textContent = '-₹0';
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+
+      box.innerHTML = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.id);
+        if (!p) return '';
+        const art = jewelryArtSVG(p.category, p.metal);
+        return `
+          <div class="flex gap-3 bg-white border border-line rounded-xl p-3 items-center">
+            <div class="w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0" style="background:${art.bg}">${art.svg}</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-medium truncate">${p.title}</p>
+              <p class="text-xs text-taupe">${fmtINR(p.price)}</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-line rounded-full">
+                  <button onclick="changeQty('${p.id}', -1)" class="px-2.5 py-0.5 text-xs hover:text-brass">−</button>
+                  <span class="px-2 text-xs font-medium">${ci.qty}</span>
+                  <button onclick="changeQty('${p.id}', 1)" class="px-2.5 py-0.5 text-xs hover:text-brass">+</button>
+                </div>
+                <button onclick="changeQty('${p.id}', -${ci.qty})" class="text-[11px] text-taupe underline">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const { subtotal, discount, total } = getCartTotals();
+      document.getElementById('discountLabel').textContent = state.promoApplied ? `Discount (${state.promoApplied})` : 'Discount';
+      document.getElementById('cartSubtotal').textContent = fmtINR(subtotal);
+      document.getElementById('cartDiscount').textContent = '-' + fmtINR(discount);
+      document.getElementById('cartTotal').textContent = fmtINR(total);
+    }
+
+    function toggleCartDrawer(open) {
+      document.getElementById('cartOverlay').classList.toggle('hidden', !open);
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function updateWishlistBadge() {
+      const c = state.wishlist.size;
+      document.getElementById('wishlistBadge').textContent = c;
+      document.getElementById('wishlistBadge').classList.toggle('hidden', c === 0);
+    }
+
+    function toggleWishlist(id) {
+      if (state.wishlist.has(id)) { state.wishlist.delete(id); showToast('Removed from saved pieces'); }
+      else { state.wishlist.add(id); showToast('Saved to wishlist'); }
+      updateWishlistBadge();
+      persistUserBag();
+      renderHomeGrids();
+      if (!document.getElementById('view-catalog').classList.contains('hidden')) renderCatalogGrid();
+      renderWishlistDrawer();
+    }
+
+    function renderWishlistDrawer() {
+      const box = document.getElementById('wishlistItems');
+      if (!state.wishlist.size) { box.innerHTML = `<div class="text-center py-14 text-xs text-taupe">No saved pieces yet.</div>`; return; }
+      box.innerHTML = [...state.wishlist].map(id => {
+        const p = state.products.find(x => x.id === id);
+        if (!p) return '';
+        const art = jewelryArtSVG(p.category, p.metal);
+        return `
+          <div class="flex gap-3 bg-white border border-line rounded-xl p-3 items-center">
+            <div class="w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0" style="background:${art.bg}">${art.svg}</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-medium truncate">${p.title}</p>
+              <p class="text-xs text-taupe">${fmtINR(p.price)}</p>
+              <div class="flex gap-3 mt-1.5 text-[11px]">
+                <button onclick="addToCart('${p.id}'); toggleWishlist('${p.id}')" class="text-brass font-semibold underline">Move to Bag</button>
+                <button onclick="toggleWishlist('${p.id}')" class="text-taupe underline">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function toggleWishlistDrawer(open) {
+      renderWishlistDrawer();
+      document.getElementById('wishlistOverlay').classList.toggle('hidden', !open);
+      document.getElementById('wishlistDrawer').classList.toggle('translate-x-full', !open);
+    }
+
+    // =========================================================================
+    // 7. PAYMENT GATEWAY CHECKOUT & LIVE ORDER CREATION
+    // =========================================================================
+    function openCheckoutModal() {
+      if (!state.cart.length) { showToast('Add jewelry to your bag first'); return; }
+      toggleCartDrawer(false);
+      const { total } = getCartTotals();
+      document.getElementById('gwTotalDisplay').textContent = fmtINR(total);
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('checkoutProcessing').classList.add('hidden');
+      document.getElementById('checkoutSuccess').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function selectPayMethod(method) {
+      state.selectedPayMethod = method;
+      document.querySelectorAll('.pay-tab').forEach(b => {
+        b.className = b.dataset.pay === method
+          ? 'pay-tab border border-charcoal bg-charcoal text-ivory rounded-xl py-2.5 text-xs font-medium'
+          : 'pay-tab border border-line bg-white text-charcoal rounded-xl py-2.5 text-xs font-medium hover:border-gold';
+      });
+      document.querySelectorAll('.pay-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('payPanel-' + method).classList.remove('hidden');
+    }
+
+    async function processGatewayPayment(e) {
+      e.preventDefault();
+      const method = state.selectedPayMethod;
+
+      if (method === 'UPI') {
+        const upi = document.getElementById('upiIdInput').value.trim();
+        if (!upi.includes('@')) { showToast('Enter a valid UPI ID (e.g. name@upi)'); return; }
+      }
+      if (method === 'CARD') {
+        const num = document.getElementById('cardNumberInput').value.replace(/\s/g, '');
+        if (num.length < 12) { showToast('Enter a valid card number'); return; }
+      }
+
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('checkoutProcessing').classList.remove('hidden');
+
+      const { subtotal, discount, total } = getCartTotals();
+      const orderItems = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.id);
+        return { id: p.id, title: p.title, price: p.price, qty: ci.qty, metal: p.metal };
+      });
+
+      const orderId = 'ALK-' + Math.floor(100000 + Math.random() * 900000);
+      const txnId = 'TXN' + Date.now().toString().slice(-8);
+      const orderRecord = {
+        orderId,
+        txnId,
+        userId: currentUser ? currentUser.uid : 'guest',
+        customerName: document.getElementById('chkName').value.trim(),
+        email: document.getElementById('chkEmail').value.trim(),
+        phone: document.getElementById('chkPhone').value.trim(),
+        address: `${document.getElementById('chkAddress').value.trim()}, ${document.getElementById('chkCity').value.trim()} - ${document.getElementById('chkPincode').value.trim()}`,
+        paymentMethod: method === 'NETBANKING' ? `NetBanking (${document.getElementById('bankSelect').value})` : method,
+        items: orderItems,
+        subtotal,
+        discount,
+        total,
+        status: 'Confirmed',
+        createdAt: Date.now()
+      };
+
+      setTimeout(async () => {
+        try {
+          if (db && currentUser) {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), orderRecord);
+            for (const item of orderItems) {
+              const prod = state.products.find(x => x.id === item.id);
+              if (prod) {
+                const nextStock = Math.max(0, (prod.stock ?? 10) - item.qty);
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), { stock: nextStock });
+              }
+            }
+          } else {
+            state.orders.unshift(orderRecord);
+            for (const item of orderItems) {
+              const prod = state.products.find(x => x.id === item.id);
+              if (prod) prod.stock = Math.max(0, (prod.stock ?? 10) - item.qty);
+            }
+            saveLocalState();
+          }
+        } catch (err) {
+          console.error('Order save error:', err);
+          state.orders.unshift(orderRecord);
+          saveLocalState();
+        }
+
+        state.cart = [];
+        state.promoApplied = null;
+        document.getElementById('promoInput').value = '';
+        updateCartUI();
+        persistUserBag();
+        renderHomeGrids();
+        renderOrdersView();
+        renderAdminDashboard();
+
+        document.getElementById('invOrderId').textContent = orderRecord.orderId;
+        document.getElementById('invDate').textContent = new Date(orderRecord.createdAt).toLocaleString('en-IN');
+        document.getElementById('invCustomer').textContent = `${orderRecord.customerName} (${orderRecord.phone})`;
+        document.getElementById('invAddress').textContent = orderRecord.address;
+        document.getElementById('invPayment').textContent = orderRecord.paymentMethod;
+        document.getElementById('invTxnId').textContent = `Ref: ${orderRecord.txnId}`;
+        document.getElementById('invItemsList').innerHTML = orderRecord.items.map(i => `
+          <div class="flex justify-between">
+            <span>${i.title} × ${i.qty}</span>
+            <span class="font-medium">${fmtINR(i.price * i.qty)}</span>
+          </div>
+        `).join('');
+        document.getElementById('invTotal').textContent = fmtINR(orderRecord.total);
+
+        document.getElementById('checkoutProcessing').classList.add('hidden');
+        document.getElementById('checkoutSuccess').classList.remove('hidden');
+        showToast(`Order ${orderId} confirmed!`);
+      }, 1200);
+    }
+
+    // =========================================================================
+    // 8. MY ORDERS & STORE ADMIN DASHBOARD
+    // =========================================================================
+    function renderOrdersView() {
+      const box = document.getElementById('ordersListContainer');
+      const query = (document.getElementById('trackOrderInput')?.value || '').trim().toLowerCase();
+      const filtered = state.orders.filter(o => !query || o.orderId.toLowerCase().includes(query) || o.customerName.toLowerCase().includes(query));
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="bg-white border border-line rounded-2xl p-12 text-center">
+          <p class="font-display text-xl mb-2">No Orders Yet</p>
+          <p class="text-xs text-taupe mb-5">Place an order through our secure payment gateway to track it live here.</p>
+          <button onclick="openCatalogView('Bestsellers')" class="gold-foil text-charcoal text-xs uppercase tracking-[0.18em] px-6 py-2.5 rounded-full font-semibold">Explore Jewelry</button>
+        </div>`;
+        return;
+      }
+
+      const steps = ['Confirmed', 'Packed', 'Shipped', 'Delivered'];
+      box.innerHTML = filtered.map(o => {
+        const curStep = Math.max(0, steps.indexOf(o.status));
+        return `
+          <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 luxury-card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 mb-4">
+              <div>
+                <span class="font-mono text-xs font-semibold text-brass">${o.orderId}</span>
+                <p class="text-[11px] text-taupe">${new Date(o.createdAt).toLocaleString('en-IN')} • ${o.paymentMethod}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-linen text-charcoal">${o.status}</span>
+                <span class="font-semibold text-sm">${fmtINR(o.total)}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-4">
+              ${steps.map((s, idx) => `
+                <div class="text-center">
+                  <div class="h-1.5 rounded-full mb-1.5 ${idx <= curStep ? 'bg-gold' : 'bg-linen'}"></div>
+                  <span class="text-[10px] ${idx <= curStep ? 'text-charcoal font-semibold' : 'text-taupe'}">${s}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="text-xs text-taupe space-y-1">
+              ${o.items.map(i => `<p class="text-charcoal">• ${i.title} <span class="text-taupe">× ${i.qty}</span></p>`).join('')}
+              <p class="pt-2 text-[11px]">Ship to: ${o.customerName}, ${o.address}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('adminOrdersPanel').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('adminInventoryPanel').classList.toggle('hidden', tab !== 'inventory');
+      document.getElementById('adminTabOrders').className = tab === 'orders'
+        ? 'px-5 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory'
+        : 'px-5 py-2 rounded-full text-xs font-semibold bg-white border border-line text-charcoal hover:border-gold';
+      document.getElementById('adminTabInventory').className = tab === 'inventory'
+        ? 'px-5 py-2 rounded-full text-xs font-semibold bg-charcoal text-ivory'
+        : 'px-5 py-2 rounded-full text-xs font-semibold bg-white border border-line text-charcoal hover:border-gold';
+    }
+
+    function renderAdminDashboard() {
+      const revenue = state.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById('adminRevenue').textContent = fmtINR(revenue);
+      document.getElementById('adminOrderCount').textContent = state.orders.length;
+      document.getElementById('adminSkuCount').textContent = state.products.length;
+      document.getElementById('adminSubCount').textContent = state.subscribers.length;
+
+      const tbody = document.getElementById('adminOrdersTableBody');
+      tbody.innerHTML = state.orders.length ? state.orders.map(o => `
+        <tr class="hover:bg-ivory/60">
+          <td class="px-5 py-3.5 font-mono font-semibold text-brass">${o.orderId}</td>
+          <td class="px-5 py-3.5">
+            <p class="font-medium text-charcoal">${o.customerName}</p>
+            <p class="text-[10px] text-taupe">${o.email}</p>
+          </td>
+          <td class="px-5 py-3.5 text-taupe">${o.paymentMethod}</td>
+          <td class="px-5 py-3.5 font-semibold">${fmtINR(o.total)}</td>
+          <td class="px-5 py-3.5">
+            <select onchange="updateOrderStatus('${o.docId || o.orderId}', this.value)" class="bg-ivory border border-line rounded-full px-3 py-1 text-[11px] focus:outline-none focus:border-gold">
+              ${['Confirmed', 'Packed', 'Shipped', 'Delivered'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-5 py-3.5 text-right text-[11px] text-taupe">${o.items.length} item(s)</td>
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="px-5 py-10 text-center text-taupe">No orders placed yet. Complete a checkout to see live orders appear here.</td></tr>`;
+
+      const invBody = document.getElementById('adminInventoryTableBody');
+      invBody.innerHTML = state.products.map(p => `
+        <tr class="hover:bg-ivory/60">
+          <td class="px-5 py-3 font-medium">${p.title}</td>
+          <td class="px-5 py-3 text-brass">${p.metal}</td>
+          <td class="px-5 py-3 text-taupe">${p.category}</td>
+          <td class="px-5 py-3 font-semibold">${fmtINR(p.price)}</td>
+          <td class="px-5 py-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${(p.stock ?? 10) < 5 ? 'bg-red-100 text-red-700' : 'bg-linen text-charcoal'}">${p.stock ?? 10}</span>
+          </td>
+          <td class="px-5 py-3 text-right">
+            <button onclick="restockProduct('${p.id}', 5)" class="border border-line hover:border-gold bg-ivory px-3 py-1 rounded-full text-[11px] font-medium">+5 Stock</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateOrderStatus(id, newStatus) {
+      const local = state.orders.find(o => (o.docId || o.orderId) === id);
+      if (local) local.status = newStatus;
+      saveLocalState();
+      if (db && currentUser && local?.docId) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', local.docId), { status: newStatus });
+        } catch (e) { console.error(e); }
+      }
+      renderOrdersView();
+      showToast(`Order status updated to ${newStatus}`);
+    }
+
+    async function restockProduct(id, amount) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const nextStock = (p.stock ?? 10) + amount;
+      p.stock = nextStock;
+      saveLocalState();
+      if (db && currentUser) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), { stock: nextStock });
+        } catch (e) { console.error(e); }
+      }
+      renderAdminDashboard();
+      renderHomeGrids();
+      showToast(`Restocked ${p.title} (+${amount})`);
+    }
+
+    function openAddProductModal() { document.getElementById('addProductModal').classList.remove('hidden'); }
+    function closeAddProductModal() { document.getElementById('addProductModal').classList.add('hidden'); }
+
+    async function handleAddProduct(e) {
+      e.preventDefault();
+      const id = 'p' + Date.now();
+      const newProd = {
+        id,
+        section: 'new',
+        title: document.getElementById('newProdTitle').value.trim(),
+        metal: document.getElementById('newProdMetal').value,
+        category: document.getElementById('newProdCategory').value,
+        price: Number(document.getElementById('newProdPrice').value),
+        mrp: Number(document.getElementById('newProdMrp').value),
+        stock: Number(document.getElementById('newProdStock').value),
+        specs: document.getElementById('newProdSpecs').value.trim(),
+        badge: 'New Arrival'
+      };
+      if (db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), newProd);
+        } catch (err) { console.error(err); }
+      } else {
+        state.products.unshift(newProd);
+        saveLocalState();
+      }
+      closeAddProductModal();
+      e.target.reset();
+      renderHomeGrids();
+      renderAdminDashboard();
+      showToast(`Published "${newProd.title}" to storefront!`);
+    }
+
+    // =========================================================================
+    // 9. MISC UI (Mobile Menu, Pincode, Newsletter)
+    // =========================================================================
+    function toggleMobileMenu(open) {
+      document.getElementById('mobileMenuOverlay').classList.toggle('hidden', !open);
+      document.getElementById('mobileMenu').classList.toggle('-translate-x-full', !open);
+    }
+    function openPincodeModal() { document.getElementById('pincodeModal').classList.remove('hidden'); }
+    function closePincodeModal() { document.getElementById('pincodeModal').classList.add('hidden'); }
+    function checkPincode() {
+      const val = document.getElementById('pincodeInput').value.trim();
+      const s = document.getElementById('pincodeStatus');
+      if (!/^\d{6}$/.test(val)) {
+        s.className = 'text-xs mt-3 text-red-600';
+        s.textContent = 'Enter a valid 6-digit Indian pincode.';
+        return;
+      }
+      s.className = 'text-xs mt-3 text-emerald-700 font-medium';
+      s.textContent = `✓ Express insured delivery to ${val} in 2–4 business days.`;
+      document.getElementById('pincodeLabel').textContent = val;
+    }
+
+    async function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if (!email) return;
+      if (db && currentUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'subscribers'), { email, createdAt: Date.now() });
+        } catch (err) { console.error(err); }
+      } else {
+        state.subscribers.push({ email, createdAt: Date.now() });
+        saveLocalState();
+        renderAdminDashboard();
+      }
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Welcome to the ALANKAR Inner Circle!');
+    }
+
+    // Expose functions globally for inline onclick handlers
+    Object.assign(window, {
+      navigateTo, openCatalogView, renderCatalogGrid, setMetalFilter, handleSearch, clearSearch,
+      nextSlide, prevSlide, goToSlide, openProductModal, closeProductModal, selectSize,
+      addToCart, changeQty, applyPromoCode, toggleCartDrawer, toggleWishlist, toggleWishlistDrawer,
+      openCheckoutModal, closeCheckoutModal, selectPayMethod, processGatewayPayment,
+      renderOrdersView, switchAdminTab, updateOrderStatus, restockProduct,
+      openAddProductModal, closeAddProductModal, handleAddProduct, resetLocalDemoData,
+      toggleMobileMenu, openPincodeModal, closePincodeModal, checkPincode, handleNewsletter
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      renderHomeGrids();
+      renderCategories();
+      renderFAQs();
+      updateCartUI();
+      updateWishlistBadge();
+      renderOrdersView();
+      renderAdminDashboard();
+      initCloudDatabase();
+      setInterval(nextSlide, 5500);
+    });
+  </script>
+</body>
+</html>
