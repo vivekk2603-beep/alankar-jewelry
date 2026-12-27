@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALANKAR — Fashion Jewelry | Adorning the Grace You Already Carry</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Brand Typography: Primary Serif (Cinzel / Cormorant Garamond) & Secondary Sans (Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            goldLight: '#EAD17D',
+            brass: '#B38E46',
+            charcoal: '#1A1818',
+            charcoalSoft: '#272323',
+            ivory: '#F9F7F2',
+            linen: '#E8E2D5',
+            linenLight: '#F3EFE6',
+            emeraldDeep: '#1A6B4F',
+            crimsonDeep: '#8B1E2D'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
+            editorial: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F7F2;
+      color: #1A1818;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Filigree Pattern Motif Background */
+    .filigree-bg {
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(179, 142, 70, 0.09) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 60px 60px, rgba(212, 175, 55, 0.07) 1.5px, transparent 1.5px);
+      background-size: 80px 80px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 45%, #B38E46 80%, #F3DC8B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 14px 36px -12px rgba(26, 24, 24, 0.25);
+    }
+
+    /* Bulletproof Square Aspect-Ratio Container for All Product Snaps */
+    .square-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+      overflow: hidden;
+      background-color: #F3EFE6;
+    }
+    .square-box > .layer,
+    .square-box > img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Smooth Dual-Snap Hover Transition on Catalog Cards */
+    .sku-card .pose-layer {
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sku-card:hover .pose-layer {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B38E46;
+      border-radius: 4px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    /* Print Lookbook Styling */
+    @media print {
+      header, nav, #hero-section, #story-section, #identity-section, #packaging-section, footer, #toast {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-charcoal">
+
+  <!-- ======================================================================= -->
+  <!-- TOP EDITORIAL ANNOUNCEMENT BAR                                          -->
+  <!-- ======================================================================= -->
+  <div class="bg-charcoal text-ivory text-[10px] sm:text-xs tracking-[0.22em] uppercase py-2.5 px-4 text-center border-b border-gold/30">
+    <span class="text-gold mr-2">✦</span>
+    Poetry, Worn — Complimentary Charcoal Velvet Box &amp; Foil-Stamped Verse Card on Every Order
+    <span class="text-gold ml-2">✦</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- STICKY NAVIGATION HEADER                                                -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-linen transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Custom Monogram SVG -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 100 120" class="w-full h-full" aria-label="Alankar Monogram">
+            <defs>
+              <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5DF96" />
+                <stop offset="45%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A7421" />
+              </linearGradient>
+            </defs>
+            <!-- Top 4-point star -->
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#navGold)" />
+            <!-- Sculpted Intertwined A -->
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#navGold)" stroke-width="4.2" stroke-linejoin="round" />
+            <!-- Filigree ribbon arches -->
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#navGold)" stroke-width="3" />
+            <path d="M35 46 C24 58 34 78 50 82 C66 78 76 58 65 46" fill="none" stroke="url(#navGold)" stroke-width="2.5" />
+            <!-- Central marquise & teardrop gems -->
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#navGold)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#navGold)" stroke-width="2.6" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-serif text-xl sm:text-2xl tracking-[0.26em] text-charcoal group-hover:text-brass transition-colors">ALANKAR</div>
+          <div class="text-[8px] sm:text-[9px] tracking-[0.34em] text-brass uppercase mt-1">✦ Fashion Jewelry ✦</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] tracking-[0.2em] uppercase text-charcoal/80 font-medium">
+        <a href="#catalog" class="hover:text-brass transition-colors">24-SKU Collection</a>
+        <a href="#story-section" class="hover:text-brass transition-colors">Brand Story</a>
+        <a href="#identity-section" class="hover:text-brass transition-colors">Visual Identity</a>
+        <a href="#packaging-section" class="hover:text-brass transition-colors">Packaging</a>
+        <button onclick="openConciergeModal()" class="text-brass hover:text-charcoal transition-colors font-semibold">Styling Concierge</button>
+      </nav>
+
+      <!-- Action Buttons (Lookbook, Wishlist, Bag) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openLookbookModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-[10px] tracking-[0.18em] uppercase border border-linen hover:border-gold text-charcoal rounded-sm transition-colors" title="Open 24-SKU Line Sheet">
+          <span>Lookbook</span>
+        </button>
+
+        <button onclick="openWishlistModal()" class="relative p-2.5 rounded-sm border border-linen hover:border-gold text-charcoal transition-colors" aria-label="Wishlist">
+          <span class="text-sm">♡</span>
+          <span id="wishlist-count" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-brass text-ivory text-[9px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="openBagDrawer()" class="flex items-center gap-2 px-3.5 py-2.5 bg-charcoal text-gold hover:bg-charcoalSoft rounded-sm text-[11px] tracking-[0.18em] uppercase transition-colors">
+          <span>Bag</span>
+          <span id="bag-count" class="px-1.5 py-0.5 bg-gold text-charcoal text-[10px] font-bold rounded-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- HERO SECTION — FLAGSHIP EDITORIAL DESTINATION                           -->
+  <!-- ======================================================================= -->
+  <section id="top" class="relative bg-charcoal text-ivory overflow-hidden border-b border-gold/30">
+    <!-- Decorative Radial Glow -->
+    <div class="absolute inset-0 pointer-events-none opacity-30" style="background: radial-gradient(circle at 72% 45%, rgba(212,175,55,0.28), transparent 58%);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gold/40 bg-gold/10 text-gold text-[10px] tracking-[0.26em] uppercase rounded-sm">
+            <span>✦</span> Flagship 24-Piece Debut Edition <span>✦</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-wide text-ivory">
+            Adorning the Grace<br />
+            <span class="gold-gradient-text italic font-editorial font-normal text-5xl sm:text-6xl lg:text-7xl">You Already Carry.</span>
+          </h1>
+
+          <p class="text-ivory/75 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            In Sanskrit, <strong class="text-gold font-medium">Alankar</strong> holds a timeless double meaning: fine adornment and poetic embellishment. Each of our 24 sculpted creations is crafted in 2.5-micron 18K gold vermeil to honor the quiet poetry of the woman wearing it.
+          </p>
+
+          <!-- Key Brand Tagline Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-[10px] tracking-[0.18em] uppercase text-goldLight/90">
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">Poetry, Worn.</span>
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">Crafted for the Moments That Stay.</span>
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">24 Curated SKUs · 96 Studio Snaps</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+            <a href="#catalog" class="px-7 py-3.5 bg-gold hover:bg-goldLight text-charcoal text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-all shadow-lg">
+              Explore All 24 Pieces
+            </a>
+            <button onclick="openConciergeModal()" class="px-6 py-3.5 border border-gold/60 hover:bg-gold/10 text-gold text-xs font-medium tracking-[0.2em] uppercase rounded-sm transition-all">
+              Find Your Signature Piece
+            </button>
+          </div>
+
+          <!-- Craft Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/20 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <div class="font-serif text-xl text-gold">2.5µm</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">18K Gold Vermeil</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl text-gold">100%</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">Nickel-Free Skin Safe</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl text-gold">4 Views</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">Synchronized Per SKU</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Featured Piece Showcase -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoalSoft/90 border border-gold/30 p-5 sm:p-6 rounded-sm gold-border-glow">
+            <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-gold/80 mb-3">
+              <span>Atelier Spotlight</span>
+              <span id="hero-snap-badge" class="px-2 py-0.5 border border-gold/30 text-gold">01 · Studio Hero</span>
+            </div>
+
+            <!-- Interactive Hero Preview Stage -->
+            <div id="hero-featured-visual" class="w-full max-w-sm mx-auto square-box rounded-sm border border-gold/25 cursor-pointer" onclick="inspectHeroPiece()">
+              <!-- Populated by Canvas Studio Engine -->
+            </div>
+
+            <!-- Quick Snap Switcher for Hero -->
+            <div class="grid grid-cols-4 gap-2 mt-3 max-w-sm mx-auto">
+              <button onclick="setHeroSnap('studio')" id="hero-btn-studio" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold bg-gold text-charcoal font-semibold rounded-sm transition-colors">Studio</button>
+              <button onclick="setHeroSnap('pose')" id="hero-btn-pose" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Pose</button>
+              <button onclick="setHeroSnap('macro')" id="hero-btn-macro" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Macro</button>
+              <button onclick="setHeroSnap('box')" id="hero-btn-box" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Box</button>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between text-left border-t border-gold/20 pt-4 gap-3">
+              <div>
+                <div id="hero-piece-code" class="text-[10px] tracking-[0.22em] uppercase text-gold">ALK-NK-01 · Kavya Collection</div>
+                <div id="hero-piece-name" class="font-serif text-lg text-ivory mt-0.5">Chandrika Crescent Necklace</div>
+              </div>
+              <button id="hero-inspect-btn" onclick="inspectHeroPiece()" class="shrink-0 px-4 py-2 border border-gold/60 hover:bg-gold hover:text-charcoal text-gold text-[10px] tracking-[0.18em] uppercase rounded-sm transition-colors">
+                Inspect
+              </button>
+            </div>
+
+            <!-- Rotation Dots -->
+            <div id="hero-dots" class="flex items-center justify-center gap-2 mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 24-SKU MASTER CATALOG SECTION                                           -->
+  <!-- ======================================================================= -->
+  <section id="catalog" class="py-16 sm:py-20 filigree-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="text-[10px] tracking-[0.3em] uppercase text-brass font-semibold">The Complete 24-Piece Archive</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2 tracking-wide">Four Poetic Chapters of Adornment</h2>
+        <p class="font-editorial italic text-lg sm:text-xl text-charcoal/75 mt-2">
+          Hover any piece to transition from Studio Hero to Editorial Pose, or toggle the entire gallery view across all 4 synchronized snaps.
+        </p>
+      </div>
+
+      <!-- Filter, Search, Sort & Global 4-Snap View Controller -->
+      <div class="bg-ivory border border-linen p-4 sm:p-5 rounded-sm shadow-sm mb-8 space-y-4">
+        <!-- Row 1: Chapter Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-linen pb-4">
+          <div class="flex flex-wrap items-center gap-2" id="chapter-filters">
+            <button onclick="setCollectionFilter('All')" data-col="All" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all">
+              All 24 SKUs
+            </button>
+            <button onclick="setCollectionFilter('Kavya')" data-col="Kavya" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              I. Kavya · Necklaces (6)
+            </button>
+            <button onclick="setCollectionFilter('Chhand')" data-col="Chhand" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              II. Chhand · Earrings (6)
+            </button>
+            <button onclick="setCollectionFilter('Mudra')" data-col="Mudra" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              III. Mudra · Wrists &amp; Rings (6)
+            </button>
+            <button onclick="setCollectionFilter('Sutra')" data-col="Sutra" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              IV. Sutra · Curated Sets (6)
+            </button>
+          </div>
+
+          <div class="text-[11px] tracking-[0.16em] uppercase text-brass font-medium">
+            Showing <span id="showing-count" class="text-charcoal font-bold">24</span> of 24 Pieces
+          </div>
+        </div>
+
+        <!-- Row 2: Search, Sort & Global Snap Mode Switcher -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <!-- Search & Sort -->
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <div class="relative flex-1 max-w-md">
+              <input
+                id="catalog-search"
+                type="text"
+                oninput="renderCatalog()"
+                placeholder="Search SKU, stone, design (e.g. Pearl, Emerald, Jhumka)..."
+                class="w-full pl-9 pr-3 py-2 text-xs bg-linenLight/60 border border-linen focus:border-gold focus:outline-none rounded-sm"
+              />
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-brass text-xs">⌕</span>
+            </div>
+
+            <select id="catalog-sort" onchange="renderCatalog()" class="px-3 py-2 text-xs bg-linenLight/60 border border-linen focus:border-gold focus:outline-none rounded-sm text-charcoal">
+              <option value="default">Sort: Curated Chapter Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+
+          <!-- Global 4-Snap Gallery View Toggle -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] tracking-[0.18em] uppercase text-charcoal/60 mr-1">Gallery Snap:</span>
+            <button onclick="setGridViewMode('studio')" data-view="studio" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all">
+              01 Studio
+            </button>
+            <button onclick="setGridViewMode('pose')" data-view="pose" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              02 Pose
+            </button>
+            <button onclick="setGridViewMode('macro')" data-view="macro" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              03 Macro
+            </button>
+            <button onclick="setGridViewMode('box')" data-view="box" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              04 Box
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24-SKU Product Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically with all 24 SKUs -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BRAND STORY & ETYMOLOGY SECTION                                         -->
+  <!-- ======================================================================= -->
+  <section id="story-section" class="py-20 bg-charcoal text-ivory border-y border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Poetic Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="text-[10px] tracking-[0.3em] uppercase text-gold">The Alankar Story</div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory leading-tight">
+            You Are the Story.<br />
+            <span class="gold-gradient-text font-editorial italic font-normal">We Are the Alankar.</span>
+          </h2>
+          <div class="space-y-4 text-ivory/80 text-sm sm:text-base leading-relaxed font-light">
+            <p>
+              For centuries in classical Sanskrit poetics, an <strong class="text-gold font-medium">Alankar</strong> was never meant to overpower a verse—it was the subtle metaphor, the cadence, the quiet radiance that revealed the beauty already living inside the words.
+            </p>
+            <p>
+              We founded <strong class="text-ivory font-medium">Alankar Fashion Jewelry</strong> on that exact philosophy. Modern fashion jewelry shouldn’t feel disposable, loud, or impersonal. It should feel like an heirloom in spirit—light enough for an ordinary Tuesday, yet luminous enough for the evenings you remember for a lifetime.
+            </p>
+            <p>
+              Every curve of our signature intertwined <em class="text-goldLight font-editorial text-lg">‘A’</em> monogram traces two ribbons meeting around a suspended jewel: heritage meeting modernity, and craftsmanship meeting the grace of the woman wearing it.
+            </p>
+          </div>
+
+          <blockquote class="border-l-2 border-gold pl-5 py-1 my-6">
+            <p class="font-editorial italic text-2xl text-goldLight">
+              “Adorning the grace you already carry — crafted for the moments that stay.”
+            </p>
+            <footer class="text-[10px] tracking-[0.22em] uppercase text-ivory/60 mt-2">— The Alankar Atelier Manifesto</footer>
+          </blockquote>
+        </div>
+
+        <!-- Four Craftsmanship Pillars -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">✦</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">2.5 Micron 18K Vermeil</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Five times thicker than standard flash plating, sealed with an anti-tarnish e-coat for enduring champagne gold warmth.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">◈</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Skin-Safe Architecture</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              100% nickel-free, lead-free recycled brass &amp; 925 sterling silver posts designed for effortless all-day wear.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">❖</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Hand-Set Stones</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Lustrous freshwater baroque pearls, hand-faceted AAA cubic zirconia, and emerald-cut hydro-quartz set by master karigars.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">✧</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Keepsake Presentation</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Every piece arrives nestled in our Deep Charcoal velvet box with a gold-foil stamped verse card of your choosing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BRAND VISUAL IDENTITY & STYLE GUIDE SHOWCASE                            -->
+  <!-- ======================================================================= -->
+  <section id="identity-section" class="py-20 bg-ivory border-b border-linen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-[10px] tracking-[0.3em] uppercase text-brass font-semibold">Brand Visual Identity &amp; Style Guide</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2">The Architecture of Alankar</h2>
+        <p class="text-xs sm:text-sm text-charcoal/70 mt-2">
+          Built directly from your brand style guide—harmonizing metallic champagne gold, deep charcoal contrast, and warm ivory serenity.
+        </p>
+      </div>
+
+      <!-- Logo Lockup Variations -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Reversed / Foil Stamp -->
+        <div class="bg-charcoal p-8 rounded-sm border border-gold/30 flex flex-col items-center justify-center text-center">
+          <svg viewBox="0 0 100 120" class="w-20 h-24 mb-3">
+            <defs>
+              <linearGradient id="idGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E4A1" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A7421" />
+              </linearGradient>
+            </defs>
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#idGold1)" stroke-width="2.5" />
+          </svg>
+          <div class="font-serif text-xl tracking-[0.26em] text-gold">ALANKAR</div>
+          <div class="text-[9px] tracking-[0.3em] uppercase text-gold/75 mt-1">✦ Fashion Jewelry ✦</div>
+          <div class="mt-4 pt-3 border-t border-gold/20 w-full text-[10px] tracking-[0.2em] uppercase text-ivory/60">Reversed / Foil Stamp</div>
+        </div>
+
+        <!-- Primary Logo -->
+        <div class="bg-linenLight p-8 rounded-sm border border-gold/50 flex flex-col items-center justify-center text-center shadow-sm">
+          <svg viewBox="0 0 100 120" class="w-20 h-24 mb-3">
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#idGold1)" stroke-width="2.5" />
+          </svg>
+          <div class="font-serif text-xl tracking-[0.26em] text-charcoal">ALANKAR</div>
+          <div class="text-[9px] tracking-[0.3em] uppercase text-brass mt-1">✦ Fashion Jewelry ✦</div>
+          <div class="mt-4 pt-3 border-t border-linen w-full text-[10px] tracking-[0.2em] uppercase text-charcoal/70 font-semibold">Primary Signature Lockup</div>
+        </div>
+
+        <!-- Icon / Packaging Stamp -->
+        <div class="bg-ivory p-8 rounded-sm border border-linen flex flex-col items-center justify-center text-center">
+          <div class="w-28 h-28 rounded-full border-2 border-gold flex items-center justify-center p-2 mb-3">
+            <div class="w-full h-full rounded-full border border-gold/50 flex items-center justify-center">
+              <svg viewBox="0 0 100 120" class="w-16 h-18">
+                <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+                <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+                <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+                <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+              </svg>
+            </div>
+          </div>
+          <div class="text-xs font-editorial italic text-brass">Poetry, worn.</div>
+          <div class="mt-3 pt-3 border-t border-linen w-full text-[10px] tracking-[0.2em] uppercase text-charcoal/60">Icon / Packaging Stamp</div>
+        </div>
+      </div>
+
+      <!-- Color Palette & Brand Typography Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 5 Brand Color Swatches -->
+        <div class="lg:col-span-7 bg-linenLight/60 border border-linen p-6 rounded-sm">
+          <div class="text-[10px] tracking-[0.24em] uppercase text-brass font-semibold mb-4">Official Color Palette</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm border border-charcoal/10" style="background: linear-gradient(135deg, #F4DE92, #D4AF37, #A88224);"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Champagne Gold</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#D4AF37</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-charcoal border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Deep Charcoal</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#1A1818</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-ivory border border-linen"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Warm Ivory</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#F9F7F2</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-brass border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Antique Brass</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#B38E46</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-linen border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Soft Linen</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#E8E2D5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Typography -->
+        <div class="lg:col-span-5 bg-linenLight/60 border border-linen p-6 rounded-sm space-y-4">
+          <div class="text-[10px] tracking-[0.24em] uppercase text-brass font-semibold">Brand Typography</div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-charcoal/60">Primary Serif / Logotype (Cinzel)</div>
+            <div class="font-serif text-xl tracking-[0.14em] text-charcoal mt-1">ABCDEFGHIJKLMNO</div>
+            <div class="font-serif text-xl tracking-[0.14em] text-charcoal">PQRSTUVWXYZ</div>
+          </div>
+          <div class="border-t border-linen pt-3">
+            <div class="text-[10px] uppercase tracking-widest text-charcoal/60">Secondary Sans-Serif (Montserrat)</div>
+            <div class="font-sans text-sm tracking-[0.18em] text-charcoal/85 mt-1">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PACKAGING & FOIL-STAMPED POETRY CARD EXPERIENCE                         -->
+  <!-- ======================================================================= -->
+  <section id="packaging-section" class="py-16 bg-linenLight/70 border-b border-linen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-[10px] tracking-[0.28em] uppercase text-brass font-semibold">The Unboxing Ritual</div>
+          <h2 class="font-serif text-3xl text-charcoal">Every Order Arrives Like a Love Letter</h2>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Each Alankar creation is presented in our rigid Deep Charcoal matte box with champagne gold foil stamping, wrapped in seamless filigree tissue, accompanied by an anti-tarnish suede travel pouch and a complimentary foil-stamped poetry card.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 01</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Adorning the grace you already carry.”</div>
+            </div>
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 02</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Poetry, worn.”</div>
+            </div>
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 03</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Crafted for the moments that stay.”</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div id="pkg-preview-1" class="square-box rounded-sm border border-gold/40 shadow-md"></div>
+          <div id="pkg-preview-2" class="square-box rounded-sm border border-gold/40 shadow-md"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- FOOTER                                                                  -->
+  <!-- ======================================================================= -->
+  <footer class="bg-charcoal text-ivory/80 pt-14 pb-10 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-gold/20">
+        <div class="md:col-span-2 space-y-3">
+          <div class="font-serif text-2xl tracking-[0.28em] text-gold">ALANKAR</div>
+          <div class="text-[10px] tracking-[0.28em] uppercase text-ivory/60">✦ Fashion Jewelry · Poetry, Worn. ✦</div>
+          <p class="text-xs text-ivory/65 max-w-md leading-relaxed">
+            Thoughtful, skin-safe 18K gold vermeil fashion jewelry designed in India for the modern muse. Every piece is crafted for the moments that stay.
+          </p>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-gold font-semibold mb-3">Collections</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#catalog" onclick="setCollectionFilter('Kavya')" class="hover:text-gold transition-colors">I. Kavya — Necklaces</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Chhand')" class="hover:text-gold transition-colors">II. Chhand — Earrings</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Mudra')" class="hover:text-gold transition-colors">III. Mudra — Wrists &amp; Rings</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Sutra')" class="hover:text-gold transition-colors">IV. Sutra — Curated Sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-gold font-semibold mb-3">Atelier Services</div>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="openConciergeModal()" class="hover:text-gold transition-colors">Personal Styling Concierge</button></li>
+            <li><button onclick="openLookbookModal()" class="hover:text-gold transition-colors">24-SKU Complete Lookbook</button></li>
+            <li><a href="#identity-section" class="hover:text-gold transition-colors">Brand Visual Style Guide</a></li>
+            <li><button onclick="openBagDrawer()" class="hover:text-gold transition-colors">Complimentary Gift Wrapping</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ivory/50">
+        <div>© 2026 ALANKAR Fashion Jewelry. All Rights Reserved.</div>
+        <div class="font-editorial italic text-gold/80 text-sm">“Adorning the grace you already carry.”</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- PRODUCT DETAIL STUDIO MODAL (4 SYNCHRONIZED SNAPS + FULL SPECS)         -->
+  <!-- ======================================================================= -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-5xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-charcoal text-ivory border-b border-gold/30 shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modal-chapter-badge" class="text-[10px] tracking-[0.22em] uppercase text-gold">Kavya Collection</span>
+          <span class="text-ivory/30">|</span>
+          <span id="modal-sku-badge" class="text-[10px] tracking-[0.2em] uppercase text-ivory/80 font-mono">ALK-NK-01</span>
+        </div>
+        <button onclick="closeProductModal()" class="w-8 h-8 flex items-center justify-center rounded-sm border border-gold/40 text-gold hover:bg-gold hover:text-charcoal transition-colors" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto">
+        <!-- Left: 4-Snap Synchronized Visual Studio -->
+        <div class="lg:col-span-6 p-5 sm:p-6 bg-linenLight/60 border-b lg:border-b-0 lg:border-r border-linen flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span id="modal-snap-label" class="text-[10px] tracking-[0.18em] uppercase bg-charcoal text-gold px-2.5 py-1 rounded-sm">01 · Studio Hero</span>
+              <button onclick="downloadCurrentSnap()" class="text-[10px] tracking-[0.15em] uppercase border border-brass/60 text-charcoal hover:bg-charcoal hover:text-gold px-2.5 py-1 rounded-sm transition-colors" title="Download 600x600 PNG">
+                ↓ Download PNG
+              </button>
+            </div>
+
+            <!-- Main High-Res Synchronized Image Stage -->
+            <div id="modal-main-stage" class="square-box bg-ivory border border-linen rounded-sm shadow-inner"></div>
+          </div>
+
+          <!-- 4 Synchronized Snap Thumbnails for THIS EXACT SKU -->
+          <div>
+            <div class="text-[9px] tracking-[0.2em] uppercase text-brass mb-2">4 Synchronized Snaps · Exact Same Product Design</div>
+            <div id="modal-snap-thumbs" class="grid grid-cols-4 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Right: Product Narrative, Specs, Pose Direction & Purchase -->
+        <div class="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <div id="modal-category" class="text-[10px] tracking-[0.22em] uppercase text-brass font-semibold">Necklace</div>
+              <h3 id="modal-name" class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Piece Name</h3>
+              <p id="modal-poetic-note" class="font-editorial italic text-lg text-charcoal/75 mt-1"></p>
+            </div>
+
+            <div class="flex items-baseline justify-between border-y border-linen py-3">
+              <div>
+                <span id="modal-price" class="font-serif text-2xl text-charcoal font-semibold">₹0</span>
+                <span class="text-[10px] uppercase tracking-wider text-charcoal/50 ml-2">Incl. of all taxes &amp; velvet box</span>
+              </div>
+              <span class="text-[10px] tracking-[0.18em] uppercase text-emeraldDeep font-semibold">● In Stock</span>
+            </div>
+
+            <!-- Detail Tabs -->
+            <div class="flex border-b border-linen gap-5">
+              <button onclick="setModalTab('details')" data-mtab="details" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-charcoal text-charcoal font-semibold">Design &amp; Specs</button>
+              <button onclick="setModalTab('pose')" data-mtab="pose" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-transparent text-charcoal/60 hover:text-charcoal">Pose &amp; Styling</button>
+              <button onclick="setModalTab('care')" data-mtab="care" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-transparent text-charcoal/60 hover:text-charcoal">Care &amp; Box</button>
+            </div>
+
+            <!-- Dynamic Tab Panel -->
+            <div id="modal-tab-content" class="text-xs text-charcoal/80 leading-relaxed min-h-[155px]"></div>
+          </div>
+
+          <!-- Purchase Actions -->
+          <div class="pt-3 border-t border-linen space-y-2.5">
+            <div class="flex gap-3">
+              <button id="modal-add-bag-btn" onclick="addCurrentModalToBag()" class="flex-1 py-3.5 bg-charcoal hover:bg-charcoalSoft text-gold text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-colors">
+                Add to Shopping Bag
+              </button>
+              <button id="modal-wish-btn" onclick="toggleCurrentModalWish()" class="px-4 py-3.5 border border-linen hover:border-gold text-charcoal rounded-sm transition-colors text-base" title="Save to Wishlist">
+                ♡
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-charcoal/60 tracking-wider">
+              <span>✦ Free Express Shipping Above ₹3,500</span>
+              <span>✦ 1-Year Replating Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OUT SHOPPING BAG DRAWER (WITH FOIL POETRY CARD SELECTOR)          -->
+  <!-- ======================================================================= -->
+  <div id="bag-drawer" class="hidden fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-xs flex justify-end">
+    <div class="bg-ivory w-full max-w-md h-full flex flex-col shadow-2xl border-l border-gold/40">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div>
+          <div class="font-serif text-lg tracking-[0.18em] text-gold">YOUR BAG</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Complimentary Keepsake Box Included</div>
+        </div>
+        <button onclick="closeBagDrawer()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm transition-colors">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-2.5 bg-linenLight border-b border-linen text-[11px] text-charcoal/80">
+        <div id="shipping-msg">Add ₹3,500 for complimentary insured express shipping.</div>
+        <div class="w-full h-1.5 bg-linen rounded-full mt-1.5 overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-gold transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Complimentary Foil-Stamped Poetry Card Selector + Totals -->
+      <div class="p-5 bg-linenLight/80 border-t border-linen space-y-4">
+        <div>
+          <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">
+            Complimentary Foil-Stamped Verse Card
+          </label>
+          <select id="poetry-card-select" class="w-full px-3 py-2 text-xs bg-ivory border border-linen focus:border-gold focus:outline-none rounded-sm">
+            <option value="Adorning the grace you already carry.">“Adorning the grace you already carry.”</option>
+            <option value="Poetry, worn.">“Poetry, worn.”</option>
+            <option value="Crafted for the moments that stay.">“Crafted for the moments that stay.”</option>
+            <option value="You are the story. We are the Alankar.">“You are the story. We are the Alankar.”</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-charcoal/70">
+            <span>Subtotal</span>
+            <span id="bag-subtotal" class="font-medium text-charcoal">₹0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/70">
+            <span>Insured Express Delivery</span>
+            <span id="bag-shipping" class="text-emeraldDeep font-medium">Complimentary</span>
+          </div>
+          <div class="flex justify-between font-serif text-lg text-charcoal pt-2 border-t border-linen">
+            <span>Total</span>
+            <span id="bag-total">₹0</span>
+          </div>
+        </div>
+
+        <button onclick="completeMockCheckout()" class="w-full py-3.5 bg-charcoal hover:bg-charcoalSoft text-gold text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-colors">
+          Proceed to Luxury Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- WISHLIST MODAL                                                          -->
+  <!-- ======================================================================= -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-lg rounded-sm border border-gold/50 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div class="font-serif text-lg tracking-[0.18em] text-gold">SAVED TREASURES</div>
+        <button onclick="closeWishlistModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+      </div>
+      <div id="wishlist-body" class="p-5 max-h-[65vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- STYLING CONCIERGE MODAL                                                 -->
+  <!-- ======================================================================= -->
+  <div id="concierge-modal" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-2xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div>
+          <div class="font-serif text-lg tracking-[0.18em] text-gold">ALANKAR STYLING CONCIERGE</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Curated recommendations matched to your occasion</div>
+        </div>
+        <button onclick="closeConciergeModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">Occasion</label>
+            <select id="concierge-occasion" onchange="runConcierge()" class="w-full px-3 py-2.5 text-xs bg-linenLight border border-linen rounded-sm">
+              <option value="everyday">Everyday Office &amp; Quiet Luxury</option>
+              <option value="cocktail">Evening Cocktail &amp; Black Tie</option>
+              <option value="festive">Festive Sangeet &amp; Celebration</option>
+              <option value="bridal">Bridal Trousseau &amp; Heritage</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">Preferred Stone / Mood</label>
+            <select id="concierge-stone" onchange="runConcierge()" class="w-full px-3 py-2.5 text-xs bg-linenLight border border-linen rounded-sm">
+              <option value="all">Curator’s Choice (All Finishes)</option>
+              <option value="pearl">Lustrous Freshwater Pearls</option>
+              <option value="emerald">Deep Emerald &amp; Gold</option>
+              <option value="zircon">Diamond-Cut Polki &amp; Zirconia</option>
+              <option value="sculpted">Pure Sculpted 18K Gold</option>
+            </select>
+          </div>
+        </div>
+        <div id="concierge-results" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 24-SKU COMPLETE LOOKBOOK / LINE SHEET MODAL                             -->
+  <!-- ======================================================================= -->
+  <div id="lookbook-modal" class="hidden fixed inset-0 z-50 bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory w-full max-w-6xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30 shrink-0">
+        <div>
+          <div class="font-serif text-lg tracking-[0.2em] text-gold">ALANKAR 24-SKU COMPLETE LINE SHEET</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Synchronized Studio &amp; Pose Archive — Ready for Print or Review</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3.5 py-1.5 border border-gold/60 text-gold hover:bg-gold hover:text-charcoal text-[10px] tracking-[0.18em] uppercase rounded-sm transition-colors">Print Sheet</button>
+          <button onclick="closeLookbookModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+        </div>
+      </div>
+      <div id="lookbook-body" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ORDER CONFIRMATION MODAL (REPLACES ANY BROWSER ALERT)                   -->
+  <!-- ======================================================================= -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-sm border border-gold p-7 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-charcoal text-gold flex items-center justify-center mx-auto text-xl">✦</div>
+      <h3 class="font-serif text-2xl text-charcoal">Your Alankar Order Is Reserved</h3>
+      <p id="order-summary-text" class="text-xs text-charcoal/75 leading-relaxed"></p>
+      <div class="p-3 bg-linenLight border border-linen rounded-sm">
+        <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Selected Foil-Stamped Verse Card</div>
+        <div id="order-verse-text" class="font-editorial italic text-lg text-charcoal mt-1"></div>
+      </div>
+      <button onclick="closeOrderModal()" class="w-full py-3 bg-charcoal text-gold text-xs tracking-[0.2em] uppercase rounded-sm hover:bg-charcoalSoft transition-colors">
+        Continue Exploring Alankar
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING TOAST NOTIFICATION                                             -->
+  <!-- ======================================================================= -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-gold border border-gold/50 px-5 py-3 rounded-sm shadow-xl text-xs tracking-[0.14em] uppercase animate-fade-up">
+    <span class="mr-2">✦</span><span id="toast-msg">Added to bag</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION SCRIPT: 24 SKUs + 600x600 CANVAS STUDIO + FULL E-COMMERCE   -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 24-SKU MASTER PRODUCT CATALOG (ZERO REDUCTION)
+    // =========================================================================
+    const PRODUCTS = [
+      // CHAPTER I — KAVYA (6 NECKLACES)
+      {
+        sku: 'ALK-NK-01',
+        name: 'Chandrika Crescent Necklace',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 3450,
+        designType: 'necklace_crescent',
+        stoneTag: 'pearl',
+        occasions: ['everyday', 'festive'],
+        poeticNote: 'A sculpted lunar arc cradling three luminous freshwater pearls.',
+        metal: '2.5µm 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: '3 Hand-Selected Freshwater Baroque Pearls & 5 AAA Micro-Zircons',
+        dimensions: 'Chain 16" + 2" Extender · Crescent 34mm × 18mm',
+        weight: '11.4 grams (Featherlight All-Day Balance)',
+        closure: 'Signature Alankar Filigree Lobster Clasp',
+        poseDirection: '3/4 collarbone framing on a deep charcoal silk scoop neckline; chin lifted 10° to catch soft studio key light across the crescent.',
+        stylingNote: 'Wears effortlessly solo over crisp ivory linen or layered above a fine choker for evening receptions.'
+      },
+      {
+        sku: 'ALK-NK-02',
+        name: 'Surya Filigree Lariat',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 3850,
+        designType: 'necklace_lariat',
+        stoneTag: 'zircon',
+        occasions: ['cocktail', 'everyday'],
+        poeticNote: 'An open medallion of solar filigree descending into a marquise drop.',
+        metal: '2.5µm 18K Champagne Gold Vermeil with Anti-Tarnish Seal',
+        stones: 'Center Brilliant Zircon & Suspended Marquise-Cut AAA Crystal',
+        dimensions: 'Chain 18" · Y-Drop Length 62mm',
+        weight: '9.8 grams',
+        closure: 'Adjustable Slide-Lock Lariat Mechanism',
+        poseDirection: 'Frontal portrait with plunging V-neckline; vertical Y-drop aligned dead-center along the sternum.',
+        stylingNote: 'Designed specifically to elongate V-neck blouses, tailored blazers, and evening wrap dresses.'
+      },
+      {
+        sku: 'ALK-NK-03',
+        name: 'Aarohi Sculpted Wave Collar',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 4950,
+        designType: 'necklace_collar',
+        stoneTag: 'sculpted',
+        occasions: ['cocktail', 'festive'],
+        poeticNote: 'Architectural hand-hammered antique gold that rests like liquid silk.',
+        metal: 'Antique Satin-Brushed 18K Gold Vermeil (3.0µm Heavy Coat)',
+        stones: 'Pure Sculpted Metal — Hand-Hammered Specular Facets',
+        dimensions: 'Inner Diameter 122mm (Open Hinged Flex Fit) · Width 26mm',
+        weight: '34.2 grams (Balanced Collarbone Contours)',
+        closure: 'Concealed Spring-Hinge Open Back',
+        poseDirection: 'Off-shoulder silhouette with hair swept into a sleek low chignon so the hammered brass sheen reflects warm golden-hour rim light.',
+        stylingNote: 'The definitive quiet-luxury statement—pair with minimalist studs and monochrome black or ivory.'
+      },
+      {
+        sku: 'ALK-NK-04',
+        name: 'Panna Heritage Emerald Pendant',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 4250,
+        designType: 'necklace_emerald',
+        stoneTag: 'emerald',
+        occasions: ['cocktail', 'festive', 'everyday'],
+        poeticNote: 'An octagonal emerald-cut hydro-quartz framed in heirloom gold bezel.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: '14×10mm Deep Emerald-Cut Hydro-Quartz (Hand-Faceted Table)',
+        dimensions: 'Chain 18" + 2" Extender · Pendant 22mm × 16mm',
+        weight: '10.6 grams',
+        closure: 'Hallmarked Lobster Clasp',
+        poseDirection: 'Soft 45° side-lit collarbone pose emphasizing the deep emerald internal glow against warm skin tones.',
+        stylingNote: 'Elevates raw silk kurtas, ivory cashmere knits, and velvet evening attire alike.'
+      },
+      {
+        sku: 'ALK-NK-05',
+        name: 'Moti Baroque Pearl Mala',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 4600,
+        designType: 'necklace_pearl_mala',
+        stoneTag: 'pearl',
+        occasions: ['everyday', 'festive'],
+        poeticNote: 'Organic baroque pearls alternating with twisted gold links and a front T-bar.',
+        metal: '2.5µm 18K Gold Vermeil Twisted Oval Cable Chain',
+        stones: '7 Graduated Natural-Luster Freshwater Baroque Pearls (10–14mm)',
+        dimensions: 'Length 17" · Front T-Bar Toggle 24mm',
+        weight: '22.5 grams',
+        closure: 'Sculpted Front T-Bar Toggle',
+        poseDirection: 'Relaxed editorial neck pose with the T-bar clasp resting playfully just below the hollow of the throat.',
+        stylingNote: 'Modernizes the classic Indian pearl mala for contemporary sarees, trench coats, and crisp shirts.'
+      },
+      {
+        sku: 'ALK-NK-06',
+        name: 'Taran Sunburst Coin Medallion',
+        collection: 'Kavya',
+        category: 'Necklace',
+        price: 3250,
+        designType: 'necklace_sunburst',
+        stoneTag: 'sculpted',
+        occasions: ['everyday'],
+        poeticNote: 'A talismanic engraved sunburst coin centered with a single starlit diamond.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: '1 Flush-Set 3.5mm AAA Cubic Zirconia',
+        dimensions: 'Chain 20" · Medallion Diameter 24mm',
+        weight: '12.1 grams',
+        closure: 'Lobster Clasp with Alankar Tag',
+        poseDirection: 'Natural daylight portrait over a neutral linen neckline; hand lightly grazing the medallion.',
+        stylingNote: 'Your daily signature talisman—built to never leave your neckline from morning coffee to dinner.'
+      },
+
+      // CHAPTER II — CHHAND (6 EARRINGS)
+      {
+        sku: 'ALK-ER-07',
+        name: 'Meera Filigree Jhumkas',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 3150,
+        designType: 'earring_jhumka',
+        stoneTag: 'pearl',
+        occasions: ['festive', 'bridal'],
+        poeticNote: 'Airy pierced-gold domes bordered with a whispering fringe of seed pearls.',
+        metal: '2.5µm 18K Gold Vermeil · 925 Sterling Silver Hypoallergenic Posts',
+        stones: '28 Hand-Strung Seed Pearls & 2 Floral Zircon Studs',
+        dimensions: 'Drop Length 48mm · Dome Width 22mm',
+        weight: '9.2 grams per earring (Ultra-Light Hollow Filigree)',
+        closure: 'Cushioned Disc-Back Push Post',
+        poseDirection: '3/4 left profile with hair tucked neatly behind the ear, capturing the delicate pearl swing.',
+        stylingNote: 'Engineered with hollow filigree domes so you can dance through an entire sangeet with zero lobe fatigue.'
+      },
+      {
+        sku: 'ALK-ER-08',
+        name: 'Noor Polki Chandbalis',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 3950,
+        designType: 'earring_chandbali',
+        stoneTag: 'zircon',
+        occasions: ['festive', 'bridal', 'cocktail'],
+        poeticNote: 'Twin crescents illuminated by uncut-style polki zircons and pearl drops.',
+        metal: 'Antique 18K Gold Vermeil · 925 Silver Posts',
+        stones: '14 Polki-Cut AAA Zircons & 6 Freshwater Pearl Drops',
+        dimensions: 'Drop Length 56mm · Crescent Width 32mm',
+        weight: '11.8 grams per earring',
+        closure: 'Secure Comfort-Lift Butterfly Back',
+        poseDirection: 'Turned profile gaze over the shoulder; warm rim lighting igniting the polki facet reflections.',
+        stylingNote: 'Frame your face effortlessly—wear without a necklace for high-impact modern festive elegance.'
+      },
+      {
+        sku: 'ALK-ER-09',
+        name: 'Kaya Sculpted Ribbon Hoops',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 2450,
+        designType: 'earring_hoop',
+        stoneTag: 'sculpted',
+        occasions: ['everyday', 'cocktail'],
+        poeticNote: 'Fluid oval ribbons of mirror-polished champagne gold.',
+        metal: '2.5µm 18K Gold Vermeil · Lightweight Electroform Core',
+        stones: 'Pure Mirror-Polished Sculpted Gold',
+        dimensions: 'Height 36mm · Width 24mm · Thickness 6mm',
+        weight: '5.4 grams per earring',
+        closure: 'Seamless Hinged Click-Top Post',
+        poseDirection: 'Clean editorial side profile highlighting the sculpted oval silhouette catching studio highlights.',
+        stylingNote: 'The elevated everyday hoop that transitions seamlessly from boardroom tailoring to cocktail hour.'
+      },
+      {
+        sku: 'ALK-ER-10',
+        name: 'Lata Marquise Vine Drops',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 3650,
+        designType: 'earring_vine',
+        stoneTag: 'zircon',
+        occasions: ['cocktail', 'bridal'],
+        poeticNote: 'Articulated botanical vines of marquise crystals that shimmer with every turn.',
+        metal: '2.5µm 18K Champagne Gold Vermeil · 925 Silver Posts',
+        stones: '10 Articulated Marquise-Cut AAA Cubic Zirconia',
+        dimensions: 'Drop Length 58mm · Width 14mm',
+        weight: '6.8 grams per earring',
+        closure: 'Micro-Pave Post with Silicone Comfort Back',
+        poseDirection: 'Slight head tilt in a 3/4 portrait so the articulated vine gently curves along the jawline.',
+        stylingNote: 'Pure red-carpet luminosity—stunning with satin slip dresses, pastel lehengas, and updo hairstyles.'
+      },
+      {
+        sku: 'ALK-ER-11',
+        name: 'Tara Celestial Ear Cuff Set',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 2650,
+        designType: 'earring_cuff',
+        stoneTag: 'zircon',
+        occasions: ['everyday', 'cocktail'],
+        poeticNote: 'An asymmetric duet: one starburst ear crawler paired with a no-piercing filigree cuff.',
+        metal: '2.5µm 18K Gold Vermeil · 925 Silver Post',
+        stones: 'Starburst AAA Zircon Cluster',
+        dimensions: 'Crawler 28mm · Adjustable Cuff Inner Diameter 11mm',
+        weight: '4.1 grams total pair',
+        closure: 'Pin-Curve Crawler + Slip-On Helix Cuff',
+        poseDirection: 'Close-up ear architecture crop showing both the sweeping starburst lobe crawler and helix cuff.',
+        stylingNote: 'Instant curated ear-stack look with only a single standard lobe piercing required.'
+      },
+      {
+        sku: 'ALK-ER-12',
+        name: 'Kamal Lotus Pearl Studs',
+        collection: 'Chhand',
+        category: 'Earrings',
+        price: 2750,
+        designType: 'earring_lotus',
+        stoneTag: 'pearl',
+        occasions: ['everyday', 'festive'],
+        poeticNote: 'Five hand-engraved antique brass lotus petals cradling a luminous pearl.',
+        metal: 'Antique 18K Gold Vermeil · 925 Silver Posts',
+        stones: '2 Button-Cut High-Luster Freshwater Pearls (9mm)',
+        dimensions: 'Diameter 22mm',
+        weight: '5.9 grams per earring',
+        closure: 'Centered Comfort Post',
+        poseDirection: 'Soft editorial 3/4 portrait; lotus petals framing the lower ear with warm antique reflections.',
+        stylingNote: 'A poetic nod to Indian heritage—ideal with handloom sarees, linen co-ords, and silk kurtas.'
+      },
+
+      // CHAPTER III — MUDRA (6 CUFFS, BRACELETS & RINGS)
+      {
+        sku: 'ALK-BR-13',
+        name: 'Rekha Architectural Filigree Cuff',
+        collection: 'Mudra',
+        category: 'Bracelet',
+        price: 3950,
+        designType: 'bracelet_cuff',
+        stoneTag: 'sculpted',
+        occasions: ['cocktail', 'festive', 'everyday'],
+        poeticNote: 'An open geometric lattice cuff crowned with a solitaire starlight stone.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: 'Center Bezel-Set 4.5mm AAA Zircon',
+        dimensions: 'Inner Width 58mm (Adjustable Open Back) · Band Height 24mm',
+        weight: '26.5 grams',
+        closure: 'Open Slip-On Architectural Cuff',
+        poseDirection: 'Graceful wrist-forward hand pose resting lightly against a deep charcoal tailored sleeve.',
+        stylingNote: 'Strong yet feminine—wear over bare wrists or styled dramatically atop a fitted black knit cuff.'
+      },
+      {
+        sku: 'ALK-BR-14',
+        name: 'Sargam Textured Bangle Trio',
+        collection: 'Mudra',
+        category: 'Bracelet',
+        price: 4150,
+        designType: 'bracelet_bangles',
+        stoneTag: 'zircon',
+        occasions: ['everyday', 'festive'],
+        poeticNote: 'Three harmonic bangles: mirror-polished, braided rope, and micro-pavé.',
+        metal: '2.5µm 18K Gold & Antique Brass Vermeil Trio',
+        stones: '7 Flush-Set Micro-Pavé AAA Zircons on Bangle III',
+        dimensions: 'Size 2-4 / 2-6 Standard (62mm Inner Diameter)',
+        weight: '31.0 grams (Complete Set of 3)',
+        closure: 'Hinged Oval Push-Clasp (Easy One-Hand Wear)',
+        poseDirection: 'Relaxed wrist stack pose with fingers softly fanned to showcase all three contrasting textures.',
+        stylingNote: 'Wear all three together for rich golden chime, or split them across both wrists with your watch.'
+      },
+      {
+        sku: 'ALK-BR-15',
+        name: 'Roshni Zircon Tennis Bracelet',
+        collection: 'Mudra',
+        category: 'Bracelet',
+        price: 4450,
+        designType: 'bracelet_tennis',
+        stoneTag: 'zircon',
+        occasions: ['cocktail', 'bridal', 'everyday'],
+        poeticNote: 'A continuous river of 20 bezel-set diamond-cut zircons in warm gold.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: '20 Round Brilliant 4mm AAA Cubic Zirconia (6.5 CTW Equivalent)',
+        dimensions: 'Length 17.5cm (6.9") · Width 4.8mm',
+        weight: '14.2 grams',
+        closure: 'Double-Safety Box Clasp',
+        poseDirection: 'Elevated wrist contour against dark silk, letting each bezel-set stone catch pinpoint highlights.',
+        stylingNote: 'Timeless brilliance that pairs effortlessly with both a classic watch and festive bangles.'
+      },
+      {
+        sku: 'ALK-RG-16',
+        name: 'Kavya Starburst Signet Ring',
+        collection: 'Mudra',
+        category: 'Ring',
+        price: 2250,
+        designType: 'ring_signet',
+        stoneTag: 'sculpted',
+        occasions: ['everyday'],
+        poeticNote: 'A sculpted cushion dome hand-engraved with the Alankar guiding star.',
+        metal: '2.5µm 18K Champagne Gold Vermeil (Thick Comfort Band)',
+        stones: '1 Flush-Set Starlight AAA Cubic Zirconia',
+        dimensions: 'Signet Face 13mm × 10mm · Adjustable Comfort Fit (Sizes 6–8)',
+        weight: '7.4 grams',
+        closure: 'Sculpted Solid Comfort Shank',
+        poseDirection: 'Editorial hand study with index or ring finger gracefully angled toward key light.',
+        stylingNote: 'An heirloom-inspired everyday signet that carries quiet authority on the index or ring finger.'
+      },
+      {
+        sku: 'ALK-RG-17',
+        name: 'Vana Emerald & Pearl Bypass Ring',
+        collection: 'Mudra',
+        category: 'Ring',
+        price: 2650,
+        designType: 'ring_bypass',
+        stoneTag: 'emerald',
+        occasions: ['cocktail', 'festive'],
+        poeticNote: 'A poetic toi-et-moi embrace of pear-cut emerald and luminous freshwater pearl.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: '9×6mm Pear Emerald Hydro-Quartz & 8mm Freshwater Pearl',
+        dimensions: 'Open Adjustable Bypass Fit (Sizes 5.5–8.5)',
+        weight: '6.2 grams',
+        closure: 'Gentle Flex Open Bypass Shank',
+        poseDirection: 'Soft hand portrait with fingers elongated, showcasing the tension between emerald green and pearl ivory.',
+        stylingNote: 'Symbolizes two souls meeting—an unforgettable gift for anniversaries, milestones, and self-celebration.'
+      },
+      {
+        sku: 'ALK-RG-18',
+        name: 'Anya Interlocking Stack Ring',
+        collection: 'Mudra',
+        category: 'Ring',
+        price: 2450,
+        designType: 'ring_stack',
+        stoneTag: 'zircon',
+        occasions: ['everyday', 'cocktail'],
+        poeticNote: 'Three rolling bands intertwined in eternal motion—polished, antique, and pavé.',
+        metal: '2.5µm Dual-Tone Champagne Gold & Antique Brass Vermeil',
+        stones: '5 Micro-Pavé AAA Zircons across Center Band',
+        dimensions: 'Combined Width 9mm · Sizes 6, 7, 8 Available',
+        weight: '8.1 grams',
+        closure: 'Interlocked Rolling Trinity Construction',
+        poseDirection: 'Close-up hand silhouette showing the sculptural three-band interplay across the middle finger.',
+        stylingNote: 'A tactile, meditative ring you will reach for every morning.'
+      },
+
+      // CHAPTER IV — SUTRA (6 CURATED BRIDAL & FESTIVE SETS)
+      {
+        sku: 'ALK-ST-19',
+        name: 'Maharani Pearl Choker Set',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 7850,
+        designType: 'set_maharani',
+        stoneTag: 'pearl',
+        occasions: ['bridal', 'festive'],
+        poeticNote: 'An articulated scalloped gold choker fringed with pearls, paired with matching chandbalis.',
+        metal: '2.5µm 18K Champagne Gold Vermeil · 925 Silver Earring Posts',
+        stones: '9 Solitaire Zircons & 11 Hand-Strung Freshwater Pearl Drops',
+        dimensions: 'Choker 14" + 3" Silk Dori/Chain · Chandbalis 42mm',
+        weight: 'Choker 38g · Earrings 8.5g each',
+        closure: 'Adjustable Gold Chain + Comfort Ear Backs',
+        poseDirection: 'Regal collarbone & jawline editorial framing over a deep charcoal or ivory raw-silk blouse.',
+        stylingNote: 'A complete heritage look designed for weddings, receptions, and heirloom gifting.'
+      },
+      {
+        sku: 'ALK-ST-20',
+        name: 'Rani Crimson Kundan Suite',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 8450,
+        designType: 'set_kundan',
+        stoneTag: 'zircon',
+        occasions: ['bridal', 'festive'],
+        poeticNote: 'Diamond-oriented kundan panels edged with deep ruby-crimson agate drops.',
+        metal: 'Antique 18K Gold Vermeil (Jaipur Karigar Finish)',
+        stones: 'Hand-Foiled Glass Kundan Polki & Faceted Crimson Agate Drops',
+        dimensions: 'Necklace 15" + Extender · Earrings 46mm',
+        weight: 'Necklace 42g · Earrings 9.4g each',
+        closure: 'Traditional Braided Silk Dori with Gold Tassels',
+        poseDirection: 'Warm candlelit bridal portrait highlighting the rich crimson drops against antique gold.',
+        stylingNote: 'Instant royal drama for red, ivory, emerald, or champagne bridal and festive ensembles.'
+      },
+      {
+        sku: 'ALK-ST-21',
+        name: 'Apsara Bridal Lattice Parure',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 9650,
+        designType: 'set_bridal',
+        stoneTag: 'zircon',
+        occasions: ['bridal'],
+        poeticNote: 'A three-piece bridal symphony: dual-strand diamond lattice necklace, chandelier drops & maang tikka.',
+        metal: '2.5µm 18K Champagne Gold Vermeil · 925 Silver Posts',
+        stones: 'Marquise & Round Brilliant AAA Cubic Zirconia Lattice',
+        dimensions: 'Necklace 16" · Earrings 52mm · Maang Tikka 115mm',
+        weight: 'Necklace 36g · Earrings 9g each · Tikka 7g',
+        closure: 'Box Clasp Necklace + Hook-Loop Maang Tikka',
+        poseDirection: 'Full ceremonial bridal bust framing displaying the maang tikka, collarbone lattice, and chandelier drops in harmony.',
+        stylingNote: 'The crown jewel of the Alankar Sutra chapter—crafted for modern brides and destination weddings.'
+      },
+      {
+        sku: 'ALK-ST-22',
+        name: 'Neelam Emerald Gala Suite',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 8250,
+        designType: 'set_emerald',
+        stoneTag: 'emerald',
+        occasions: ['cocktail', 'bridal', 'festive'],
+        poeticNote: 'Five graduated emerald-cut hydro-quartz solitaires paired with elongated emerald drops.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: '7 Deep Emerald-Cut Faceted Hydro-Quartz Stones',
+        dimensions: 'Necklace 16.5" + Extender · Drop Earrings 48mm',
+        weight: 'Necklace 32g · Earrings 7.8g each',
+        closure: 'Secure Lobster Clasp + Hinged Leverback Earrings',
+        poseDirection: 'High-contrast evening editorial pose against deep charcoal velvet to amplify the jewel-toned green.',
+        stylingNote: 'Red-carpet sophistication that pairs magnificently with champagne gold sarees and black gowns.'
+      },
+      {
+        sku: 'ALK-ST-23',
+        name: 'Zoya Mirror-Gold Festive Set',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 6950,
+        designType: 'set_mirror',
+        stoneTag: 'sculpted',
+        occasions: ['festive', 'cocktail'],
+        poeticNote: 'Graduated hand-burnished gold discs that capture light like liquid moonlight.',
+        metal: 'High-Polish 2.5µm 18K Champagne Gold Vermeil',
+        stones: 'Pure Mirror-Finish Sculpted Gold Discs',
+        dimensions: 'Necklace 16" · Disc Earrings 34mm',
+        weight: 'Necklace 29g · Earrings 6.4g each',
+        closure: 'Adjustable Link Chain + Push-Post Earrings',
+        poseDirection: 'Dynamic studio pose with slight shoulder turn so each graduated gold disc reflects softbox gradients.',
+        stylingNote: 'Contemporary, zero-stone glamour—stunning for Diwali soirées, mehendi brunches, and resort evenings.'
+      },
+      {
+        sku: 'ALK-ST-24',
+        name: 'Ananta Signature Monogram Gift Set',
+        collection: 'Sutra',
+        category: 'Curated Set',
+        price: 6450,
+        designType: 'set_ananta',
+        stoneTag: 'sculpted',
+        occasions: ['everyday', 'cocktail', 'festive'],
+        poeticNote: 'Our signature house trilogy: the intertwined ‘A’ pendant, ribbon hoops, and starburst signet.',
+        metal: '2.5µm 18K Champagne Gold Vermeil',
+        stones: 'Marquise Zircon Centerpiece & Flush-Set Signet Star',
+        dimensions: 'Pendant 18" · Hoops 26mm · Adjustable Signet Ring',
+        weight: 'Complete 3-Piece Boxed Wardrobe (24g Total)',
+        closure: 'Signature Alankar Hallmarked Hardware',
+        poseDirection: 'Editorial flat-lay & collarbone trio presentation showcasing the complete Alankar house DNA.',
+        stylingNote: 'The ultimate introductory gift box for someone stepping into a new chapter of life.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. HIGH-DPI 600x600 CANVAS JEWELRY STUDIO ENGINE (REAL PNG <img> OUTPUT)
+    //    RENDERS ALL 24 SKUs × 4 SYNCHRONIZED SNAPS (96 DISTINCT IMAGES)
+    // =========================================================================
+    const IMAGE_CACHE = new Map();
+
+    function makeGoldGrad(ctx, x1, y1, x2, y2, antique = false) {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      if (antique) {
+        g.addColorStop(0, '#E9CD82');
+        g.addColorStop(0.38, '#C39B43');
+        g.addColorStop(0.75, '#977224');
+        g.addColorStop(1, '#E0BF6D');
+      } else {
+        g.addColorStop(0, '#FFF2C2');
+        g.addColorStop(0.28, '#E6C45E');
+        g.addColorStop(0.62, '#C99F34');
+        g.addColorStop(0.86, '#9B731E');
+        g.addColorStop(1, '#F5DD8E');
+      }
+      return g;
+    }
+
+    function drawSparkle(ctx, x, y, size = 10, alpha = 0.92) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(255, 253, 240, ${alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(size * 0.14, -size * 0.14, size, 0);
+      ctx.quadraticCurveTo(size * 0.14, size * 0.14, 0, size);
+      ctx.quadraticCurveTo(-size * 0.14, size * 0.14, -size, 0);
+      ctx.quadraticCurveTo(-size * 0.14, -size * 0.14, 0, -size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPearl(ctx, x, y, r) {
+      ctx.save();
+      const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+      g.addColorStop(0, '#FFFFFF');
+      g.addColorStop(0.42, '#FAF5EC');
+      g.addColorStop(0.82, '#E2D6C3');
+      g.addColorStop(1, '#BFA98C');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(138, 108, 52, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath();
+      ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDiamondGem(ctx, x, y, r, goldRim = true) {
+      ctx.save();
+      if (goldRim) {
+        ctx.fillStyle = makeGoldGrad(ctx, x - r, y - r, x + r, y + r);
+        ctx.beginPath();
+        ctx.arc(x, y, r + 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const g = ctx.createRadialGradient(x - r * 0.25, y - r * 0.25, 0.5, x, y, r);
+      g.addColorStop(0, '#FFFFFF');
+      g.addColorStop(0.45, '#F4F7FA');
+      g.addColorStop(0.8, '#D7DFE8');
+      g.addColorStop(1, '#AEB8C4');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.7, y); ctx.lineTo(x + r * 0.7, y);
+      ctx.moveTo(x, y - r * 0.7); ctx.lineTo(x, y + r * 0.7);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawEmeraldGem(ctx, x, y, w, h, color = '#1A6B4F') {
+      ctx.save();
+      ctx.translate(x, y);
+      const c = Math.min(w, h) * 0.22;
+      const drawOct = (ow, oh, oc) => {
+        ctx.beginPath();
+        ctx.moveTo(-ow / 2 + oc, -oh / 2);
+        ctx.lineTo(ow / 2 - oc, -oh / 2);
+        ctx.lineTo(ow / 2, -oh / 2 + oc);
+        ctx.lineTo(ow / 2, oh / 2 - oc);
+        ctx.lineTo(ow / 2 - oc, oh / 2);
+        ctx.lineTo(-ow / 2 + oc, oh / 2);
+        ctx.lineTo(-ow / 2, oh / 2 - oc);
+        ctx.lineTo(-ow / 2, -oh / 2 + oc);
+        ctx.closePath();
+      };
+      ctx.fillStyle = makeGoldGrad(ctx, -w / 2, -h / 2, w / 2, h / 2);
+      drawOct(w + 10, h + 10, c + 2);
+      ctx.fill();
+      const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      g.addColorStop(0, '#3BB088');
+      g.addColorStop(0.35, color);
+      g.addColorStop(0.8, '#0D3F2E');
+      g.addColorStop(1, '#278E6B');
+      ctx.fillStyle = g;
+      drawOct(w, h, c);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(210, 255, 236, 0.55)';
+      ctx.lineWidth = 1.4;
+      drawOct(w * 0.62, h * 0.62, c * 0.6);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawMarquiseGem(ctx, x, y, rx, ry, rot = 0, fill = '#FFFFFF') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = makeGoldGrad(ctx, -rx, -ry, rx, ry);
+      ctx.beginPath();
+      ctx.moveTo(0, -ry - 2.5);
+      ctx.quadraticCurveTo(rx + 2.5, 0, 0, ry + 2.5);
+      ctx.quadraticCurveTo(-rx - 2.5, 0, 0, -ry - 2.5);
+      ctx.fill();
+      const g = ctx.createLinearGradient(-rx, -ry, rx, ry);
+      if (fill === '#FFFFFF') {
+        g.addColorStop(0, '#FFFFFF');
+        g.addColorStop(0.5, '#E9EEF5');
+        g.addColorStop(1, '#FFFFFF');
+      } else {
+        g.addColorStop(0, '#36A881');
+        g.addColorStop(0.5, fill);
+        g.addColorStop(1, '#0F3E2D');
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, -ry);
+      ctx.quadraticCurveTo(rx, 0, 0, ry);
+      ctx.quadraticCurveTo(-rx, 0, 0, -ry);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCrimsonDrop(ctx, x, y, r) {
+      ctx.save();
+      const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+      g.addColorStop(0, '#E34B60');
+      g.addColorStop(0.45, '#8B1E2D');
+      g.addColorStop(1, '#4A0B14');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.beginPath();
+      ctx.arc(x - r * 0.28, y - r * 0.28, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawJewelryPiece(ctx, p) {
+      const gold = makeGoldGrad(ctx, 120, 120, 480, 480, false);
+      const antique = makeGoldGrad(ctx, 120, 120, 480, 480, true);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      switch (p.designType) {
+        case 'necklace_crescent': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(135, 165); ctx.quadraticCurveTo(300, 325, 465, 165); ctx.stroke();
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(155, 175); ctx.quadraticCurveTo(300, 385, 445, 175); ctx.stroke();
+          [[205, 228], [245, 250], [355, 250], [395, 228]].forEach(([bx, by]) => {
+            ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.arc(300, 310, 62, 0.22 * Math.PI, 0.78 * Math.PI, false);
+          ctx.arc(300, 294, 52, 0.76 * Math.PI, 0.24 * Math.PI, true);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#8F6A1D'; ctx.lineWidth = 2; ctx.stroke();
+          for (let i = -2; i <= 2; i++) {
+            drawDiamondGem(ctx, 300 + i * 16, 354 - Math.abs(i) * 4, 4.5, false);
+          }
+          ctx.strokeStyle = gold; ctx.lineWidth = 2.5;
+          [[268, 366, 386, 10], [300, 372, 404, 14], [332, 366, 386, 10]].forEach(([x, y1, y2, r]) => {
+            ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2 - r); ctx.stroke();
+            drawPearl(ctx, x, y2, r);
+          });
+          drawSparkle(ctx, 300, 354, 13);
+          break;
+        }
+        case 'necklace_lariat': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(150, 145); ctx.quadraticCurveTo(300, 315, 450, 145); ctx.stroke();
+          ctx.lineWidth = 6; ctx.strokeStyle = gold;
+          ctx.beginPath(); ctx.arc(300, 286, 38, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 2.5; ctx.strokeStyle = antique;
+          ctx.beginPath(); ctx.arc(300, 286, 25, 0, Math.PI * 2); ctx.stroke();
+          drawSparkle(ctx, 300, 286, 22, 0.95);
+          drawDiamondGem(ctx, 300, 286, 8);
+          ctx.strokeStyle = gold; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(300, 326); ctx.lineTo(300, 412); ctx.stroke();
+          drawMarquiseGem(ctx, 300, 434, 15, 28, 0, '#FFFFFF');
+          drawSparkle(ctx, 304, 424, 12);
+          break;
+        }
+        case 'necklace_collar': {
+          ctx.fillStyle = antique;
+          ctx.beginPath();
+          ctx.moveTo(126, 232);
+          ctx.bezierCurveTo(126, 392, 474, 392, 474, 232);
+          ctx.bezierCurveTo(474, 204, 444, 200, 434, 228);
+          ctx.bezierCurveTo(414, 336, 186, 336, 166, 228);
+          ctx.bezierCurveTo(156, 200, 126, 204, 126, 232);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#7E5C1B'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = 'rgba(255, 248, 214, 0.45)';
+          [[210, 318, 24, 9, 0.25], [258, 336, 28, 10, 0.1], [300, 342, 32, 11, 0], [342, 336, 28, 10, -0.1], [390, 318, 24, 9, -0.25]].forEach(([x, y, rx, ry, rot]) => {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+            ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+          drawSparkle(ctx, 300, 342, 16);
+          break;
+        }
+        case 'necklace_emerald': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(155, 145); ctx.quadraticCurveTo(300, 325, 445, 145); ctx.stroke();
+          ctx.fillStyle = gold; ctx.fillRect(292, 282, 16, 28);
+          drawEmeraldGem(ctx, 300, 355, 64, 84, '#1B6B50');
+          drawSparkle(ctx, 282, 332, 14);
+          break;
+        }
+        case 'necklace_pearl_mala': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 5;
+          ctx.setLineDash([18, 12]);
+          ctx.beginPath(); ctx.moveTo(148, 138); ctx.bezierCurveTo(136, 375, 464, 375, 452, 138); ctx.stroke();
+          ctx.setLineDash([]);
+          const pts = [[162, 224, 15], [192, 294, 17], [242, 342, 19], [300, 360, 21], [358, 342, 19], [408, 294, 17], [438, 224, 15]];
+          pts.forEach(([x, y, r]) => drawPearl(ctx, x, y, r));
+          ctx.strokeStyle = gold; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(266, 400); ctx.lineTo(334, 400); ctx.stroke();
+          ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(300, 381); ctx.lineTo(300, 400); ctx.stroke();
+          break;
+        }
+        case 'necklace_sunburst': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(155, 140); ctx.quadraticCurveTo(300, 310, 445, 140); ctx.stroke();
+          ctx.fillStyle = gold;
+          ctx.beginPath(); ctx.arc(300, 348, 60, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#8F6A1D'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.strokeStyle = '#FFF5D1'; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
+          ctx.beginPath(); ctx.arc(300, 348, 50, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#FFF7D6'; ctx.lineWidth = 2;
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            const len = i % 2 === 0 ? 38 : 24;
+            ctx.beginPath();
+            ctx.moveTo(300 + Math.cos(a) * 12, 348 + Math.sin(a) * 12);
+            ctx.lineTo(300 + Math.cos(a) * len, 348 + Math.sin(a) * len);
+            ctx.stroke();
+          }
+          drawDiamondGem(ctx, 300, 348, 10);
+          drawSparkle(ctx, 300, 348, 16);
+          break;
+        }
+        case 'earring_jhumka': {
+          [-88, 88].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.fillStyle = gold;
+            ctx.beginPath(); ctx.arc(cx, 194, 24, 0, Math.PI * 2); ctx.fill();
+            drawDiamondGem(ctx, cx, 194, 11, false);
+            ctx.fillStyle = gold;
+            ctx.beginPath();
+            ctx.moveTo(cx - 46, 308);
+            ctx.bezierCurveTo(cx - 46, 224, cx + 46, 224, cx + 46, 308);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#8C671C'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.strokeStyle = '#FFF3C4'; ctx.lineWidth = 2;
+            for (let k = -22; k <= 22; k += 22) {
+              ctx.beginPath(); ctx.arc(cx + k, 302, 11, Math.PI, 0); ctx.stroke();
+            }
+            for (let i = -3; i <= 3; i++) {
+              drawPearl(ctx, cx + i * 13, 323 + (3 - Math.abs(i)) * 2.5, 7.5);
+            }
+          });
+          drawSparkle(ctx, 212, 194, 11);
+          break;
+        }
+        case 'earring_chandbali': {
+          [-92, 92].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.fillStyle = antique;
+            ctx.beginPath(); ctx.arc(cx, 178, 20, 0, Math.PI * 2); ctx.fill();
+            drawDiamondGem(ctx, cx, 178, 9, false);
+            ctx.fillStyle = gold;
+            ctx.beginPath();
+            ctx.arc(cx, 262, 56, -0.15 * Math.PI, 1.15 * Math.PI, false);
+            ctx.arc(cx, 248, 38, 1.1 * Math.PI, -0.1 * Math.PI, true);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#825F1A'; ctx.lineWidth = 2.5; ctx.stroke();
+            for (let a = 0.2; a <= 0.8; a += 0.15) {
+              const ang = a * Math.PI;
+              drawDiamondGem(ctx, cx + Math.cos(ang) * 44, 260 + Math.sin(ang) * 44, 6.5, false);
+            }
+            drawDiamondGem(ctx, cx, 262, 12);
+            drawPearl(ctx, cx - 22, 330, 7);
+            drawPearl(ctx, cx, 340, 9.5);
+            drawPearl(ctx, cx + 22, 330, 7);
+          });
+          drawSparkle(ctx, 392, 262, 12);
+          break;
+        }
+        case 'earring_hoop': {
+          [-86, 86].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.strokeStyle = gold; ctx.lineWidth = 22;
+            ctx.beginPath(); ctx.ellipse(cx, 276, 48, 72, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#FFF5D0'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.ellipse(cx + 4, 272, 42, 64, 0, -0.5, 1.4); ctx.stroke();
+            ctx.strokeStyle = '#8F6A1D'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.ellipse(cx, 276, 59, 83, 0, 0, Math.PI * 2); ctx.stroke();
+          });
+          drawSparkle(ctx, 250, 232, 14);
+          break;
+        }
+        case 'earring_vine': {
+          [-78, 78].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.strokeStyle = gold; ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(cx, 162); ctx.quadraticCurveTo(cx + 14, 235, cx - 10, 310); ctx.quadraticCurveTo(cx + 10, 355, cx, 395);
+            ctx.stroke();
+            drawMarquiseGem(ctx, cx - 16, 202, 10, 20, -0.55, '#FFFFFF');
+            drawMarquiseGem(ctx, cx + 18, 242, 10, 21, 0.52, '#FFFFFF');
+            drawMarquiseGem(ctx, cx - 18, 286, 11, 22, -0.48, '#FFFFFF');
+            drawMarquiseGem(ctx, cx + 16, 332, 11, 22, 0.45, '#FFFFFF');
+            drawMarquiseGem(ctx, cx, 392, 13, 26, 0, '#FFFFFF');
+          });
+          drawSparkle(ctx, 222, 392, 13);
+          break;
+        }
+        case 'earring_cuff': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(222, 210); ctx.quadraticCurveTo(200, 285, 244, 345); ctx.stroke();
+          drawSparkle(ctx, 222, 210, 24, 1); drawDiamondGem(ctx, 222, 210, 7);
+          drawSparkle(ctx, 212, 276, 28, 1); drawDiamondGem(ctx, 212, 276, 9);
+          drawDiamondGem(ctx, 244, 345, 13);
+          ctx.strokeStyle = gold; ctx.lineWidth = 16;
+          ctx.beginPath(); ctx.arc(382, 280, 42, 0.42 * Math.PI, 1.58 * Math.PI, false); ctx.stroke();
+          ctx.strokeStyle = '#FFF5D0'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(382, 280, 35, 0.48 * Math.PI, 1.52 * Math.PI, false); ctx.stroke();
+          drawDiamondGem(ctx, 340, 280, 8);
+          break;
+        }
+        case 'earring_lotus': {
+          [-88, 88].forEach(dx => {
+            const cx = 300 + dx;
+            [-1.1, -0.55, 0, 0.55, 1.1].forEach(a => {
+              ctx.save(); ctx.translate(cx, 285); ctx.rotate(a);
+              ctx.fillStyle = antique;
+              ctx.beginPath();
+              ctx.moveTo(0, 0); ctx.bezierCurveTo(-22, -32, -16, -74, 0, -88);
+              ctx.bezierCurveTo(16, -74, 22, -32, 0, 0);
+              ctx.fill();
+              ctx.strokeStyle = '#7E5D1A'; ctx.lineWidth = 2; ctx.stroke();
+              ctx.restore();
+            });
+            drawPearl(ctx, cx, 268, 22);
+          });
+          drawSparkle(ctx, 212, 260, 12);
+          break;
+        }
+        case 'bracelet_cuff': {
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.moveTo(155, 292);
+          ctx.bezierCurveTo(155, 185, 445, 185, 445, 292);
+          ctx.bezierCurveTo(445, 365, 392, 395, 354, 395);
+          ctx.lineTo(354, 344);
+          ctx.bezierCurveTo(380, 344, 396, 322, 396, 292);
+          ctx.bezierCurveTo(396, 236, 204, 236, 204, 292);
+          ctx.bezierCurveTo(204, 322, 220, 344, 246, 344);
+          ctx.lineTo(246, 395);
+          ctx.bezierCurveTo(208, 395, 155, 365, 155, 292);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#85621A'; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.strokeStyle = '#FFF6D8'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(212, 262); ctx.quadraticCurveTo(300, 212, 388, 262); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(240, 238); ctx.lineTo(300, 270); ctx.lineTo(360, 238); ctx.stroke();
+          drawDiamondGem(ctx, 300, 236, 10);
+          drawSparkle(ctx, 300, 236, 15);
+          break;
+        }
+        case 'bracelet_bangles': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 14;
+          ctx.beginPath(); ctx.ellipse(300, 248, 138, 66, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = antique; ctx.lineWidth = 14; ctx.setLineDash([16, 6]);
+          ctx.beginPath(); ctx.ellipse(300, 292, 144, 68, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = gold; ctx.lineWidth = 13;
+          ctx.beginPath(); ctx.ellipse(300, 336, 138, 66, 0, 0, Math.PI * 2); ctx.stroke();
+          for (let i = -3; i <= 3; i++) {
+            drawDiamondGem(ctx, 300 + i * 28, 398 - Math.abs(i) * 5, 5.5, false);
+          }
+          drawSparkle(ctx, 300, 398, 14);
+          break;
+        }
+        case 'bracelet_tennis': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 18;
+          ctx.beginPath(); ctx.ellipse(300, 296, 142, 86, 0, 0, Math.PI * 2); ctx.stroke();
+          for (let i = 0; i < 20; i++) {
+            const a = (i / 20) * Math.PI * 2;
+            drawDiamondGem(ctx, 300 + Math.cos(a) * 142, 296 + Math.sin(a) * 86, 10);
+          }
+          drawSparkle(ctx, 300, 382, 16);
+          break;
+        }
+        case 'ring_signet': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 28;
+          ctx.beginPath(); ctx.ellipse(300, 322, 88, 82, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#8A661B'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(300, 322, 102, 96, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = gold;
+          ctx.beginPath(); ctx.ellipse(300, 236, 58, 38, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#8A661B'; ctx.lineWidth = 3; ctx.stroke();
+          drawSparkle(ctx, 300, 236, 26, 0.95);
+          drawDiamondGem(ctx, 300, 236, 9);
+          break;
+        }
+        case 'ring_bypass': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 16;
+          ctx.beginPath(); ctx.arc(300, 312, 80, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(222, 312); ctx.bezierCurveTo(222, 245, 268, 244, 282, 254); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(378, 312); ctx.bezierCurveTo(378, 250, 334, 265, 318, 276); ctx.stroke();
+          drawMarquiseGem(ctx, 274, 244, 22, 34, -0.25, '#1B6B50');
+          drawPearl(ctx, 328, 270, 25);
+          drawSparkle(ctx, 270, 234, 13);
+          break;
+        }
+        case 'ring_stack': {
+          ctx.save(); ctx.translate(300, 286); ctx.rotate(-0.2);
+          ctx.strokeStyle = gold; ctx.lineWidth = 16;
+          ctx.beginPath(); ctx.ellipse(0, 0, 92, 64, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+          ctx.save(); ctx.translate(300, 306); ctx.rotate(0.18);
+          ctx.strokeStyle = antique; ctx.lineWidth = 15;
+          ctx.beginPath(); ctx.ellipse(0, 0, 92, 64, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+          ctx.strokeStyle = gold; ctx.lineWidth = 15;
+          ctx.beginPath(); ctx.ellipse(300, 296, 92, 64, 0, 0, Math.PI * 2); ctx.stroke();
+          for (let i = -2; i <= 2; i++) {
+            drawDiamondGem(ctx, 300 + i * 20, 234 + Math.abs(i) * 3, 5.5, false);
+          }
+          drawSparkle(ctx, 300, 234, 14);
+          break;
+        }
+        case 'set_maharani': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 22;
+          ctx.beginPath(); ctx.moveTo(148, 188); ctx.quadraticCurveTo(300, 336, 452, 188); ctx.stroke();
+          for (let i = 0; i < 9; i++) {
+            const t = i / 8;
+            const x = 168 + t * 264;
+            const y = 208 + Math.sin(t * Math.PI) * 66;
+            drawDiamondGem(ctx, x, y, 8.5);
+            drawPearl(ctx, x, y + 26, 9.5);
+          }
+          [-115, 115].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.fillStyle = gold;
+            ctx.beginPath();
+            ctx.arc(cx, 375, 32, -0.1 * Math.PI, 1.1 * Math.PI);
+            ctx.arc(cx, 367, 21, 1.05 * Math.PI, -0.05 * Math.PI, true);
+            ctx.closePath(); ctx.fill();
+            drawPearl(ctx, cx, 416, 8);
+          });
+          drawSparkle(ctx, 300, 274, 15);
+          break;
+        }
+        case 'set_kundan': {
+          ctx.strokeStyle = antique; ctx.lineWidth = 24;
+          ctx.beginPath(); ctx.moveTo(146, 186); ctx.quadraticCurveTo(300, 340, 454, 186); ctx.stroke();
+          for (let i = 0; i < 7; i++) {
+            const t = i / 6;
+            const x = 180 + t * 240;
+            const y = 212 + Math.sin(t * Math.PI) * 64;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-10, -10, 20, 20);
+            ctx.strokeStyle = antique; ctx.lineWidth = 4; ctx.strokeRect(-10, -10, 20, 20);
+            ctx.restore();
+            drawCrimsonDrop(ctx, x, y + 32, 10);
+          }
+          [-114, 114].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.save(); ctx.translate(cx, 366); ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-14, -14, 28, 28);
+            ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.strokeRect(-14, -14, 28, 28);
+            ctx.restore();
+            drawCrimsonDrop(ctx, cx, 412, 12);
+          });
+          break;
+        }
+        case 'set_bridal': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(300, 96); ctx.lineTo(300, 155); ctx.stroke();
+          drawMarquiseGem(ctx, 300, 178, 16, 26, 0, '#FFFFFF');
+          ctx.strokeStyle = gold; ctx.lineWidth = 10;
+          ctx.beginPath(); ctx.moveTo(142, 224); ctx.quadraticCurveTo(300, 358, 458, 224); ctx.stroke();
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(168, 246); ctx.quadraticCurveTo(300, 392, 432, 246); ctx.stroke();
+          for (let i = 0; i < 9; i++) {
+            const t = i / 8;
+            const x = 172 + t * 256;
+            const y = 248 + Math.sin(t * Math.PI) * 62;
+            drawDiamondGem(ctx, x, y, 7.5);
+          }
+          drawMarquiseGem(ctx, 300, 358, 18, 30, 0, '#FFFFFF');
+          [-122, 122].forEach(dx => {
+            drawMarquiseGem(ctx, 300 + dx, 368, 16, 36, 0, '#FFFFFF');
+          });
+          drawSparkle(ctx, 300, 352, 16);
+          break;
+        }
+        case 'set_emerald': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(150, 188); ctx.quadraticCurveTo(300, 336, 450, 188); ctx.stroke();
+          for (let i = 0; i < 5; i++) {
+            const t = i / 4;
+            const x = 192 + t * 216;
+            const y = 224 + Math.sin(t * Math.PI) * 56;
+            drawEmeraldGem(ctx, x, y, 28, 38, '#1B6B50');
+          }
+          [-114, 114].forEach(dx => {
+            drawEmeraldGem(ctx, 300 + dx, 378, 24, 52, '#1B6B50');
+          });
+          drawSparkle(ctx, 300, 280, 15);
+          break;
+        }
+        case 'set_mirror': {
+          ctx.strokeStyle = gold; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(146, 192); ctx.quadraticCurveTo(300, 338, 454, 192); ctx.stroke();
+          [[188, 224, 22], [238, 260, 26], [300, 280, 36], [362, 260, 26], [412, 224, 22]].forEach(([x, y, r]) => {
+            ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#8C671C'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.fillStyle = 'rgba(255,250,225,0.55)';
+            ctx.beginPath(); ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.42, 0, Math.PI * 2); ctx.fill();
+          });
+          [-114, 114].forEach(dx => {
+            const cx = 300 + dx;
+            ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(cx, 378, 28, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#8C671C'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.fillStyle = 'rgba(255,250,225,0.55)';
+            ctx.beginPath(); ctx.arc(cx - 7, 371, 11, 0, Math.PI * 2); ctx.fill();
+          });
+          drawSparkle(ctx, 300, 280, 16);
+          break;
+        }
+        case 'set_ananta':
+        default: {
+          ctx.strokeStyle = gold; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(175, 130); ctx.quadraticCurveTo(300, 245, 425, 130); ctx.stroke();
+          ctx.save(); ctx.translate(300, 268);
+          ctx.strokeStyle = gold; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(-42, 48); ctx.moveTo(0, -56); ctx.lineTo(42, 48); ctx.stroke();
+          ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(-28, 18); ctx.quadraticCurveTo(0, -6, 28, 18); ctx.stroke();
+          drawMarquiseGem(ctx, 0, 14, 11, 20, 0, '#FFFFFF');
+          drawSparkle(ctx, 0, -70, 14);
+          ctx.restore();
+          ctx.strokeStyle = gold; ctx.lineWidth = 11;
+          ctx.beginPath(); ctx.arc(172, 375, 34, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(428, 382, 34, 28, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = gold;
+          ctx.beginPath(); ctx.ellipse(428, 355, 22, 14, 0, 0, Math.PI * 2); ctx.fill();
+          drawDiamondGem(ctx, 428, 355, 5.5, false);
+          break;
+        }
+      }
+    }
+
+    function generateProductImageURL(p, mode = 'studio') {
+      const key = `${p.sku}_${mode}`;
+      if (IMAGE_CACHE.has(key)) return IMAGE_CACHE.get(key);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 600;
+      const ctx = canvas.getContext('2d');
+
+      if (mode === 'studio') {
+        const bg = ctx.createRadialGradient(300, 250, 40, 300, 300, 420);
+        bg.addColorStop(0, '#FFFFFF');
+        bg.addColorStop(0.65, '#F5F1E8');
+        bg.addColorStop(1, '#E5DDD0');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 600, 600);
+
+        const plinth = ctx.createRadialGradient(300, 488, 15, 300, 488, 190);
+        plinth.addColorStop(0, 'rgba(135, 116, 86, 0.25)');
+        plinth.addColorStop(1, 'rgba(135, 116, 86, 0)');
+        ctx.fillStyle = plinth;
+        ctx.beginPath(); ctx.ellipse(300, 488, 190, 28, 0, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(179, 142, 70, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(24, 24, 552, 552);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(26, 24, 24, 0.22)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 14;
+        ctx.translate(0, 12);
+        drawJewelryPiece(ctx, p);
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(179, 142, 70, 0.85)';
+        ctx.font = '600 15px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`ALANKAR STUDIO  ·  ${p.sku}`, 300, 552);
+      } else if (mode === 'pose') {
+        const bg = ctx.createLinearGradient(0, 0, 600, 600);
+        bg.addColorStop(0, '#F6F1E8');
+        bg.addColorStop(1, '#E6DAC9');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 600, 600);
+
+        const skinGrad = ctx.createLinearGradient(120, 80, 480, 520);
+        skinGrad.addColorStop(0, '#F5E7D7');
+        skinGrad.addColorStop(0.55, '#E7D1B9');
+        skinGrad.addColorStop(1, '#D3B799');
+
+        ctx.save();
+        if (p.category === 'Necklace' || p.category === 'Curated Set') {
+          ctx.fillStyle = skinGrad;
+          ctx.beginPath();
+          ctx.moveTo(222, 40);
+          ctx.bezierCurveTo(222, 130, 224, 175, 204, 218);
+          ctx.bezierCurveTo(154, 258, 86, 286, 42, 355);
+          ctx.lineTo(42, 600); ctx.lineTo(558, 600); ctx.lineTo(558, 355);
+          ctx.bezierCurveTo(514, 286, 446, 258, 396, 218);
+          ctx.bezierCurveTo(376, 175, 378, 130, 378, 40);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(168, 132, 100, 0.45)'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(152, 294); ctx.quadraticCurveTo(234, 314, 286, 294);
+          ctx.moveTo(448, 294); ctx.quadraticCurveTo(366, 314, 314, 294);
+          ctx.stroke();
+          ctx.fillStyle = '#1A1818';
+          ctx.beginPath();
+          ctx.moveTo(42, 476); ctx.quadraticCurveTo(300, 566, 558, 476);
+          ctx.lineTo(558, 600); ctx.lineTo(42, 600); ctx.closePath(); ctx.fill();
+
+          ctx.shadowColor = 'rgba(26, 24, 24, 0.25)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10;
+          ctx.translate(15, 86); ctx.scale(0.95, 0.95);
+          drawJewelryPiece(ctx, p);
+        } else if (p.category === 'Earrings') {
+          ctx.fillStyle = skinGrad;
+          ctx.beginPath();
+          ctx.moveTo(160, 40);
+          ctx.bezierCurveTo(324, 52, 392, 160, 376, 290);
+          ctx.bezierCurveTo(366, 366, 336, 418, 322, 476);
+          ctx.lineTo(322, 600); ctx.lineTo(40, 600); ctx.lineTo(40, 40);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#241F1E';
+          ctx.beginPath();
+          ctx.moveTo(40, 40); ctx.lineTo(212, 40);
+          ctx.bezierCurveTo(192, 142, 166, 242, 156, 362);
+          ctx.bezierCurveTo(112, 386, 68, 376, 40, 332);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#E5CEB6'; ctx.strokeStyle = 'rgba(168, 132, 100, 0.55)'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(270, 214); ctx.bezierCurveTo(308, 206, 316, 276, 286, 296);
+          ctx.bezierCurveTo(268, 302, 256, 286, 260, 260);
+          ctx.fill(); ctx.stroke();
+
+          ctx.shadowColor = 'rgba(26, 24, 24, 0.25)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 10;
+          ctx.translate(22, 74); ctx.scale(0.86, 0.86);
+          drawJewelryPiece(ctx, p);
+        } else {
+          ctx.fillStyle = skinGrad;
+          ctx.beginPath();
+          ctx.moveTo(182, 600); ctx.lineTo(210, 375);
+          ctx.bezierCurveTo(214, 320, 190, 232, 214, 160);
+          ctx.bezierCurveTo(224, 134, 244, 140, 250, 170);
+          ctx.lineTo(260, 236); ctx.lineTo(274, 130);
+          ctx.bezierCurveTo(280, 106, 304, 110, 304, 140);
+          ctx.lineTo(304, 230); ctx.lineTo(324, 140);
+          ctx.bezierCurveTo(332, 116, 354, 126, 350, 156);
+          ctx.lineTo(336, 246); ctx.lineTo(364, 180);
+          ctx.bezierCurveTo(374, 160, 396, 170, 386, 200);
+          ctx.lineTo(356, 336); ctx.bezierCurveTo(350, 390, 372, 480, 392, 600);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#1A1818';
+          ctx.fillRect(156, 504, 258, 96);
+
+          ctx.shadowColor = 'rgba(26, 24, 24, 0.26)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8;
+          if (p.category === 'Ring') {
+            ctx.translate(64, 16); ctx.scale(0.75, 0.75);
+          } else {
+            ctx.translate(10, 130); ctx.scale(0.95, 0.95);
+          }
+          drawJewelryPiece(ctx, p);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(26, 24, 24, 0.86)';
+        ctx.fillRect(28, 28, 198, 38);
+        ctx.fillStyle = '#D4AF37';
+        ctx.font = '600 13px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('EDITORIAL POSE', 127, 52);
+      } else if (mode === 'macro') {
+        ctx.fillStyle = '#1A1818';
+        ctx.fillRect(0, 0, 600, 600);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(300, 286, 224, 0, Math.PI * 2);
+        ctx.clip();
+
+        const bg = ctx.createRadialGradient(300, 260, 30, 300, 286, 240);
+        bg.addColorStop(0, '#FFFFFF');
+        bg.addColorStop(1, '#E8E0D2');
+        ctx.fillStyle = bg;
+        ctx.fillRect(60, 40, 480, 490);
+
+        ctx.shadowColor = 'rgba(26, 24, 24, 0.28)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 12;
+        ctx.translate(-225, -225);
+        ctx.scale(1.75, 1.75);
+        drawJewelryPiece(ctx, p);
+        ctx.restore();
+
+        ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(300, 286, 224, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
+        ctx.beginPath(); ctx.arc(300, 286, 238, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#D4AF37';
+        ctx.font = '600 14px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('2.5 MICRON 18K VERMEIL  ·  MACRO LOUPE', 300, 560);
+      } else {
+        ctx.fillStyle = '#EFEAE0';
+        ctx.fillRect(0, 0, 600, 600);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(26, 24, 24, 0.32)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 18;
+        ctx.fillStyle = '#1A1818';
+        ctx.fillRect(64, 58, 472, 472);
+        ctx.restore();
+
+        ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 3.5;
+        ctx.strokeRect(64, 58, 472, 472);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.38)'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(82, 76, 436, 436);
+
+        ctx.fillStyle = '#D4AF37';
+        ctx.font = '500 32px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('A L A N K A R', 300, 128);
+        ctx.font = '500 12px Montserrat, sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+        ctx.fillText('✦  POETRY, WORN.  ✦', 300, 152);
+
+        const vel = ctx.createRadialGradient(300, 330, 30, 300, 330, 200);
+        vel.addColorStop(0, '#262222');
+        vel.addColorStop(1, '#121010');
+        ctx.fillStyle = vel;
+        ctx.fillRect(112, 176, 376, 308);
+        ctx.strokeStyle = 'rgba(179, 142, 70, 0.32)';
+        ctx.strokeRect(112, 176, 376, 308);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 20;
+        ctx.shadowOffsetY = 10;
+        ctx.translate(54, 88);
+        ctx.scale(0.82, 0.82);
+        drawJewelryPiece(ctx, p);
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(26, 24, 24, 0.72)';
+        ctx.font = '600 14px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`KEEPSAKE VELVET BOX  ·  ${p.sku}`, 300, 566);
+      }
+
+      const dataURL = canvas.toDataURL('image/png');
+      IMAGE_CACHE.set(key, dataURL);
+      return dataURL;
+    }
+
+    function renderProductImgTag(p, mode = 'studio', extraClass = '') {
+      const src = generateProductImageURL(p, mode);
+      return `<img src="${src}" alt="${p.name} - ${mode}" class="w-full h-full object-cover block ${extraClass}" loading="eager" />`;
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & HELPERS
+    // =========================================================================
+    const SNAP_LABELS = {
+      studio: '01 · Studio Hero',
+      pose: '02 · Editorial Pose',
+      macro: '03 · Macro Craft Loupe',
+      box: '04 · Keepsake Velvet Box'
+    };
+
+    const HERO_SKUS = ['ALK-NK-01', 'ALK-ER-08', 'ALK-BR-13', 'ALK-ST-19'];
+    let heroIndex = 0;
+    let heroSnapMode = 'studio';
+
+    let activeCollection = 'All';
+    let gridViewMode = 'studio';
+    let wishlist = [];
+    let bag = [];
+    let currentModalSku = null;
+    let currentModalSnap = 'studio';
+    let currentModalTab = 'details';
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 4. HERO SPOTLIGHT RENDERER
+    // =========================================================================
+    function renderHeroFeatured() {
+      const p = PRODUCTS.find(x => x.sku === HERO_SKUS[heroIndex]);
+      if (!p) return;
+      document.getElementById('hero-featured-visual').innerHTML = renderProductImgTag(p, heroSnapMode);
+      document.getElementById('hero-snap-badge').textContent = SNAP_LABELS[heroSnapMode];
+      document.getElementById('hero-piece-code').textContent = `${p.sku} · ${p.collection} Collection`;
+      document.getElementById('hero-piece-name').textContent = p.name;
+
+      ['studio', 'pose', 'macro', 'box'].forEach(m => {
+        const btn = document.getElementById(`hero-btn-${m}`);
+        if (!btn) return;
+        if (m === heroSnapMode) {
+          btn.className = 'py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold bg-gold text-charcoal font-semibold rounded-sm transition-colors';
+        } else {
+          btn.className = 'py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors';
+        }
+      });
+
+      document.getElementById('hero-dots').innerHTML = HERO_SKUS.map((sku, idx) => `
+        <button onclick="setHeroIndex(${idx})" class="h-1.5 rounded-full transition-all ${idx === heroIndex ? 'w-7 bg-gold' : 'w-2 bg-gold/30 hover:bg-gold/60'}" aria-label="Spotlight ${idx + 1}"></button>
+      `).join('');
+    }
+
+    function setHeroIndex(idx) {
+      heroIndex = idx;
+      renderHeroFeatured();
+    }
+
+    function setHeroSnap(mode) {
+      heroSnapMode = mode;
+      renderHeroFeatured();
+    }
+
+    function inspectHeroPiece() {
+      openProductModal(HERO_SKUS[heroIndex], heroSnapMode);
+    }
+
+    // =========================================================================
+    // 5. 24-SKU CATALOG GRID RENDERER
+    // =========================================================================
+    function setCollectionFilter(col) {
+      activeCollection = col;
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        if (btn.dataset.col === col) {
+          btn.className = 'chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all';
+        } else {
+          btn.className = 'chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all';
+        }
+      });
+      renderCatalog();
+    }
+
+    function setGridViewMode(mode) {
+      gridViewMode = mode;
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        if (btn.dataset.view === mode) {
+          btn.className = 'view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all';
+        } else {
+          btn.className = 'view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all';
+        }
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const searchVal = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+      const sortVal = document.getElementById('catalog-sort')?.value || 'default';
+
+      let list = PRODUCTS.filter(p => {
+        const matchCol = activeCollection === 'All' || p.collection === activeCollection;
+        const matchSearch = !searchVal ||
+          p.name.toLowerCase().includes(searchVal) ||
+          p.sku.toLowerCase().includes(searchVal) ||
+          p.category.toLowerCase().includes(searchVal) ||
+          p.stones.toLowerCase().includes(searchVal) ||
+          p.poeticNote.toLowerCase().includes(searchVal);
+        return matchCol && matchSearch;
+      });
+
+      if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sortVal === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('showing-count').textContent = list.length;
+
+      const grid = document.getElementById('catalog-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-ivory border border-linen rounded-sm">
+            <div class="font-serif text-xl text-charcoal">No pieces match your search</div>
+            <button onclick="document.getElementById('catalog-search').value=''; setCollectionFilter('All');" class="mt-3 px-5 py-2 bg-charcoal text-gold text-xs uppercase tracking-widest rounded-sm">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const secondaryMode = gridViewMode === 'pose' ? 'studio' : 'pose';
+
+      grid.innerHTML = list.map(p => {
+        const isWished = wishlist.includes(p.sku);
+        return `
+          <article class="sku-card group bg-ivory border border-linen hover:border-gold/80 transition-all duration-300 flex flex-col hover:shadow-xl rounded-sm overflow-hidden">
+            <!-- Bulletproof Square Dual-Layer Visual Container -->
+            <div class="square-box cursor-pointer" onclick="openProductModal('${p.sku}', '${gridViewMode}')">
+              ${renderProductImgTag(p, gridViewMode)}
+              <div class="pose-layer layer">
+                ${renderProductImgTag(p, secondaryMode)}
+              </div>
+
+              <!-- SKU Badge -->
+              <div class="absolute top-3 left-3 z-10">
+                <span class="bg-ivory/95 text-[9px] tracking-[0.18em] uppercase px-2 py-0.5 text-charcoal border border-linen rounded-sm">${p.sku}</span>
+              </div>
+
+              <!-- Wishlist Button -->
+              <button onclick="event.stopPropagation(); toggleWishlist('${p.sku}')" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-ivory/95 border border-linen flex items-center justify-center text-sm ${isWished ? 'text-brass' : 'text-charcoal/60 hover:text-brass'} transition-colors" title="Save piece">
+                ${isWished ? '♥' : '♡'}
+              </button>
+
+              <!-- Quick Inspect Bar -->
+              <div class="absolute bottom-0 inset-x-0 z-10 bg-charcoal/90 text-gold text-[10px] tracking-[0.2em] uppercase py-2 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+                Inspect 4 Snaps &amp; Details
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-brass">
+                  <span>${p.collection} · ${p.category}</span>
+                  <span>4 Snaps</span>
+                </div>
+                <h3 onclick="openProductModal('${p.sku}', '${gridViewMode}')" class="font-serif text-base text-charcoal mt-1 cursor-pointer group-hover:text-brass transition-colors leading-snug">
+                  ${p.name}
+                </h3>
+                <p class="font-editorial italic text-sm text-charcoal/70 mt-0.5 line-clamp-2">${p.poeticNote}</p>
+              </div>
+
+              <div class="pt-3 border-t border-linen/80 flex items-center justify-between gap-2">
+                <div class="font-serif text-base font-semibold text-charcoal">${formatINR(p.price)}</div>
+                <button onclick="addToBag('${p.sku}')" class="px-3 py-1.5 bg-charcoal hover:bg-brass text-gold hover:text-ivory text-[10px] tracking-[0.16em] uppercase rounded-sm transition-colors">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. PRODUCT DETAIL MODAL (4 SYNCHRONIZED SNAPS + DOWNLOAD + TABS)
+    // =========================================================================
+    function openProductModal(sku, initialSnap = 'studio') {
+      const p = PRODUCTS.find(x => x.sku === sku);
+      if (!p) return;
+      currentModalSku = sku;
+      currentModalSnap = initialSnap;
+      currentModalTab = 'details';
+
+      document.getElementById('modal-chapter-badge').textContent = `${p.collection} Collection`;
+      document.getElementById('modal-sku-badge').textContent = p.sku;
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-name').textContent = p.name;
+      document.getElementById('modal-poetic-note').textContent = `“${p.poeticNote}”`;
+      document.getElementById('modal-price').textContent = formatINR(p.price);
+
+      updateModalWishBtn();
+      renderModalSnaps();
+      setModalTab('details');
+
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function setModalSnap(mode) {
+      currentModalSnap = mode;
+      renderModalSnaps();
+    }
+
+    function renderModalSnaps() {
+      const p = PRODUCTS.find(x => x.sku === currentModalSku);
+      if (!p) return;
+      document.getElementById('modal-snap-label').textContent = SNAP_LABELS[currentModalSnap];
+      document.getElementById('modal-main-stage').innerHTML = renderProductImgTag(p, currentModalSnap);
+
+      const modes = ['studio', 'pose', 'macro', 'box'];
+      const shortNames = { studio: 'Studio', pose: 'Pose', macro: 'Macro', box: 'Box' };
+
+      document.getElementById('modal-snap-thumbs').innerHTML = modes.map(m => `
+        <button onclick="setModalSnap('${m}')" class="text-center group">
+          <div class="square-box rounded-sm border-2 transition-all ${m === currentModalSnap ? 'border-gold shadow-md' : 'border-linen opacity-75 hover:opacity-100'}">
+            ${renderProductImgTag(p, m)}
+          </div>
+          <div class="text-[9px] tracking-[0.14em] uppercase mt-1 ${m === currentModalSnap ? 'text-charcoal font-semibold' : 'text-charcoal/55'}">${shortNames[m]}</div>
+        </button>
+      `).join('');
+    }
+
+    function setModalTab(tab) {
+      currentModalTab = tab;
+      document.querySelectorAll('.mtab-btn').forEach(b => {
+        if (b.dataset.mtab === tab) {
+          b.className = 'mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-charcoal text-charcoal font-semibold';
+        } else {
+          b.className = 'mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-transparent text-charcoal/60 hover:text-charcoal';
+        }
+      });
+
+      const p = PRODUCTS.find(x => x.sku === currentModalSku);
+      const box = document.getElementById('modal-tab-content');
+      if (tab === 'details') {
+        box.innerHTML = `
+          <dl class="space-y-2">
+            <div class="grid grid-cols-3 gap-2 border-b border-linen/60 pb-1.5">
+              <dt class="text-brass uppercase tracking-wider text-[10px]">Metal &amp; Finish</dt>
+              <dd class="col-span-2 text-charcoal">${p.metal}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-2 border-b border-linen/60 pb-1.5">
+              <dt class="text-brass uppercase tracking-wider text-[10px]">Stones</dt>
+              <dd class="col-span-2 text-charcoal">${p.stones}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-2 border-b border-linen/60 pb-1.5">
+              <dt class="text-brass uppercase tracking-wider text-[10px]">Dimensions</dt>
+              <dd class="col-span-2 text-charcoal">${p.dimensions}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-2 border-b border-linen/60 pb-1.5">
+              <dt class="text-brass uppercase tracking-wider text-[10px]">Weight</dt>
+              <dd class="col-span-2 text-charcoal">${p.weight}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <dt class="text-brass uppercase tracking-wider text-[10px]">Closure</dt>
+              <dd class="col-span-2 text-charcoal">${p.closure}</dd>
+            </div>
+          </dl>
+        `;
+      } else if (tab === 'pose') {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3 bg-linenLight/70 border border-linen rounded-sm">
+              <div class="text-[10px] uppercase tracking-widest text-brass font-semibold mb-1">Editorial Pose &amp; Camera Direction</div>
+              <p>${p.poseDirection}</p>
+            </div>
+            <div class="p-3 bg-linenLight/70 border border-linen rounded-sm">
+              <div class="text-[10px] uppercase tracking-widest text-brass font-semibold mb-1">Atelier Styling Note</div>
+              <p>${p.stylingNote}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <ul class="space-y-2 list-disc pl-4">
+            <li><strong>Keepsake Box Included:</strong> Delivered in our Deep Charcoal velvet-lined box with gold-foil Alankar monogram and your choice of poetry card.</li>
+            <li><strong>Anti-Tarnish Care:</strong> Apply perfume and cosmetics before wearing. Gently wipe with the included microfiber cloth after wear.</li>
+            <li><strong>Atelier Replating Promise:</strong> Complimentary 1-year gold vermeil refresh service included with every serialized SKU.</li>
+          </ul>
+        `;
+      }
+    }
+
+    function downloadCurrentSnap() {
+      const p = PRODUCTS.find(x => x.sku === currentModalSku);
+      if (!p) return;
+      const url = generateProductImageURL(p, currentModalSnap);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${p.sku}_${currentModalSnap}_Alankar.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`Downloaded ${p.sku} (${currentModalSnap}) PNG`);
+    }
+
+    function addCurrentModalToBag() {
+      if (currentModalSku) addToBag(currentModalSku);
+    }
+
+    function toggleCurrentModalWish() {
+      if (currentModalSku) {
+        toggleWishlist(currentModalSku);
+        updateModalWishBtn();
+      }
+    }
+
+    function updateModalWishBtn() {
+      const btn = document.getElementById('modal-wish-btn');
+      const isWished = wishlist.includes(currentModalSku);
+      btn.textContent = isWished ? '♥' : '♡';
+      btn.classList.toggle('text-brass', isWished);
+    }
+
+    // =========================================================================
+    // 7. WISHLIST & SHOPPING BAG MANAGEMENT
+    // =========================================================================
+    function toggleWishlist(sku) {
+      const idx = wishlist.indexOf(sku);
+      const p = PRODUCTS.find(x => x.sku === sku);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast(`Removed ${p.name} from saved`);
+      } else {
+        wishlist.push(sku);
+        showToast(`Saved ${p.name} to wishlist`);
+      }
+      const badge = document.getElementById('wishlist-count');
+      badge.textContent = wishlist.length;
+      badge.classList.toggle('hidden', wishlist.length === 0);
+      renderCatalog();
+    }
+
+    function openWishlistModal() {
+      const body = document.getElementById('wishlist-body');
+      if (wishlist.length === 0) {
+        body.innerHTML = `<div class="text-center py-10 text-xs text-charcoal/60">Your saved treasures list is empty. Tap ♡ on any of the 24 pieces to curate your favorites.</div>`;
+      } else {
+        body.innerHTML = wishlist.map(sku => {
+          const p = PRODUCTS.find(x => x.sku === sku);
+          return `
+            <div class="flex items-center justify-between gap-4 border border-linen p-3 bg-linenLight/40 rounded-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-16 h-16 border border-linen shrink-0 overflow-hidden rounded-sm">${renderProductImgTag(p, 'studio')}</div>
+                <div>
+                  <div class="text-[10px] text-brass uppercase tracking-widest">${p.sku}</div>
+                  <div class="font-serif text-sm text-charcoal">${p.name}</div>
+                  <div class="text-xs font-semibold mt-0.5">${formatINR(p.price)}</div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button onclick="addToBag('${p.sku}'); closeWishlistModal(); openBagDrawer();" class="px-3 py-1.5 bg-charcoal text-gold text-[10px] uppercase tracking-wider rounded-sm">Move to Bag</button>
+                <button onclick="toggleWishlist('${p.sku}'); openWishlistModal();" class="text-[10px] text-charcoal/50 hover:text-charcoal uppercase">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('wishlist-modal').classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlist-modal').classList.add('hidden');
+    }
+
+    function addToBag(sku) {
+      const existing = bag.find(i => i.sku === sku);
+      if (existing) existing.qty += 1;
+      else bag.push({ sku, qty: 1 });
+      const p = PRODUCTS.find(x => x.sku === sku);
+      updateBagUI();
+      showToast(`Added ${p.name} to bag`);
+    }
+
+    function changeBagQty(sku, delta) {
+      const item = bag.find(i => i.sku === sku);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) bag = bag.filter(i => i.sku !== sku);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalQty = bag.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('bag-count').textContent = totalQty;
+
+      const subtotal = bag.reduce((s, i) => {
+        const p = PRODUCTS.find(x => x.sku === i.sku);
+        return s + (p ? p.price * i.qty : 0);
+      }, 0);
+
+      const freeShipThreshold = 3500;
+      const pct = Math.min(100, Math.round((subtotal / freeShipThreshold) * 100));
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-msg').textContent = subtotal >= freeShipThreshold
+        ? '✦ You have unlocked complimentary insured express shipping!'
+        : `Add ${formatINR(freeShipThreshold - subtotal)} more for complimentary insured express shipping.`;
+
+      const shippingFee = subtotal === 0 || subtotal >= freeShipThreshold ? 0 : 180;
+      document.getElementById('bag-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('bag-shipping').textContent = shippingFee === 0 ? 'Complimentary' : formatINR(shippingFee);
+      document.getElementById('bag-total').textContent = formatINR(subtotal + shippingFee);
+
+      const container = document.getElementById('bag-items');
+      if (bag.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="text-3xl text-gold">✦</div>
+            <div class="font-serif text-lg text-charcoal">Your shopping bag is empty</div>
+            <p class="text-xs text-charcoal/60">Explore our 24 sculpted creations to begin your collection.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = bag.map(item => {
+          const p = PRODUCTS.find(x => x.sku === item.sku);
+          return `
+            <div class="flex gap-4 border-b border-linen pb-4">
+              <div class="w-20 h-20 border border-linen shrink-0 cursor-pointer overflow-hidden rounded-sm" onclick="closeBagDrawer(); openProductModal('${p.sku}', 'box')">
+                ${renderProductImgTag(p, 'box')}
+              </div>
+              <div class="flex-1">
+                <div class="text-[9px] tracking-[0.18em] uppercase text-brass">${p.sku}</div>
+                <div class="font-serif text-sm text-charcoal leading-snug">${p.name}</div>
+                <div class="text-xs font-semibold text-charcoal mt-1">${formatINR(p.price * item.qty)}</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button onclick="changeBagQty('${p.sku}', -1)" class="w-6 h-6 border border-linen text-xs hover:border-gold rounded-sm">−</button>
+                  <span class="text-xs font-medium w-5 text-center">${item.qty}</span>
+                  <button onclick="changeBagQty('${p.sku}', 1)" class="w-6 h-6 border border-linen text-xs hover:border-gold rounded-sm">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openBagDrawer() {
+      updateBagUI();
+      document.getElementById('bag-drawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBagDrawer() {
+      document.getElementById('bag-drawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function completeMockCheckout() {
+      if (bag.length === 0) {
+        showToast('Please add at least one piece to your bag');
+        return;
+      }
+      const total = document.getElementById('bag-total').textContent;
+      const verse = document.getElementById('poetry-card-select').value;
+      const count = bag.reduce((s, i) => s + i.qty, 0);
+      const orderId = 'ALK-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('order-summary-text').textContent =
+        `Order ${orderId} for ${count} Alankar piece(s) totaling ${total} has been confirmed. Your jewelry will be hand-packed in our Deep Charcoal velvet keepsake box.`;
+      document.getElementById('order-verse-text').textContent = `“${verse}”`;
+
+      bag = [];
+      updateBagUI();
+      closeBagDrawer();
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 8. PERSONAL STYLING CONCIERGE & 24-SKU LOOKBOOK LINE SHEET
+    // =========================================================================
+    function openConciergeModal() {
+      runConcierge();
+      document.getElementById('concierge-modal').classList.remove('hidden');
+    }
+
+    function closeConciergeModal() {
+      document.getElementById('concierge-modal').classList.add('hidden');
+    }
+
+    function runConcierge() {
+      const occ = document.getElementById('concierge-occasion').value;
+      const stone = document.getElementById('concierge-stone').value;
+
+      let matches = PRODUCTS.filter(p =>
+        p.occasions.includes(occ) && (stone === 'all' || p.stoneTag === stone)
+      );
+      if (matches.length < 3) {
+        matches = PRODUCTS.filter(p => p.occasions.includes(occ));
+      }
+      const picks = matches.slice(0, 3);
+
+      document.getElementById('concierge-results').innerHTML = picks.map(p => `
+        <div class="border border-linen bg-linenLight/40 rounded-sm overflow-hidden flex flex-col">
+          <div class="square-box cursor-pointer" onclick="closeConciergeModal(); openProductModal('${p.sku}', 'pose')">
+            ${renderProductImgTag(p, 'pose')}
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-[9px] uppercase tracking-widest text-brass">${p.sku}</div>
+              <div class="font-serif text-sm text-charcoal mt-0.5">${p.name}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-linen">
+              <span class="text-xs font-semibold">${formatINR(p.price)}</span>
+              <button onclick="addToBag('${p.sku}')" class="px-2.5 py-1 bg-charcoal text-gold text-[9px] uppercase tracking-wider rounded-sm">+ Bag</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLookbookModal() {
+      const body = document.getElementById('lookbook-body');
+      body.innerHTML = PRODUCTS.map(p => `
+        <div class="flex gap-3.5 p-3.5 border border-linen bg-linenLight/30 rounded-sm items-center">
+          <div class="grid grid-cols-2 gap-1.5 w-32 shrink-0">
+            <div class="square-box border border-linen rounded-sm">${renderProductImgTag(p, 'studio')}</div>
+            <div class="square-box border border-linen rounded-sm">${renderProductImgTag(p, 'pose')}</div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9px] tracking-[0.18em] uppercase text-brass font-semibold">${p.sku} · ${p.collection}</span>
+              <span class="font-serif text-xs font-semibold text-charcoal">${formatINR(p.price)}</span>
+            </div>
+            <div class="font-serif text-sm text-charcoal truncate mt-0.5">${p.name}</div>
+            <div class="text-[11px] text-charcoal/70 mt-0.5 line-clamp-2">${p.stones}</div>
+            <button onclick="closeLookbookModal(); openProductModal('${p.sku}', 'studio')" class="mt-2 text-[9px] tracking-[0.18em] uppercase text-brass hover:text-charcoal font-semibold underline">
+              Inspect All 4 Snaps →
+            </button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('lookbook-modal').classList.remove('hidden');
+    }
+
+    function closeLookbookModal() {
+      document.getElementById('lookbook-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. SAFE INITIALIZATION ON LOAD
+    // =========================================================================
+    function initAlankarBoutique() {
+      try {
+        renderHeroFeatured();
+        renderCatalog();
+        updateBagUI();
+
+        // Populate Packaging Preview Showcase with 2 Velvet Box Snaps
+        const pkg1 = document.getElementById('pkg-preview-1');
+        const pkg2 = document.getElementById('pkg-preview-2');
+        if (pkg1) pkg1.innerHTML = renderProductImgTag(PRODUCTS[0], 'box');
+        if (pkg2) pkg2.innerHTML = renderProductImgTag(PRODUCTS[23], 'box');
+
+        // Gentle Hero Auto-Rotation
+        setInterval(() => {
+          heroIndex = (heroIndex + 1) % HERO_SKUS.length;
+          renderHeroFeatured();
+        }, 6500);
+      } catch (err) {
+        console.error('Alankar Boutique initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAlankarBoutique);
+    } else {
+      initAlankarBoutique();
+    }
+  </script>
+</body>
+</html>
