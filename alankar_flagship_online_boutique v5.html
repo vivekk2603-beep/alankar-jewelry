@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALANKAR — Fashion Jewelry | Adorning the Grace You Already Carry</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Brand Typography: Primary Serif (Cinzel / Cormorant Garamond) & Secondary Sans (Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            goldLight: '#EAD17D',
+            brass: '#B38E46',
+            charcoal: '#1A1818',
+            charcoalSoft: '#272323',
+            ivory: '#F9F7F2',
+            linen: '#E8E2D5',
+            linenLight: '#F3EFE6',
+            emeraldDeep: '#1A6B4F',
+            crimsonDeep: '#8B1E2D'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
+            editorial: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F7F2;
+      color: #1A1818;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Filigree Pattern Motif Background */
+    .filigree-bg {
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(179, 142, 70, 0.09) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 60px 60px, rgba(212, 175, 55, 0.07) 1.5px, transparent 1.5px);
+      background-size: 80px 80px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 45%, #B38E46 80%, #F3DC8B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 14px 36px -12px rgba(26, 24, 24, 0.25);
+    }
+
+    /* Bulletproof Square Aspect-Ratio Container for All Product Snaps */
+    .square-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+      overflow: hidden;
+      background-color: #F3EFE6;
+    }
+    .square-box > .layer,
+    .square-box > img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Smooth Dual-Snap Hover Transition on Catalog Cards */
+    .sku-card .pose-layer {
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sku-card:hover .pose-layer {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B38E46;
+      border-radius: 4px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    /* Luxury AI Photography Shimmer Loader */
+    @keyframes aiShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .ai-loading-stage {
+      background: linear-gradient(110deg, #F3EFE6 25%, #FAF7F0 45%, #EAE2D3 65%, #F3EFE6 85%);
+      background-size: 220% 100%;
+      animation: aiShimmer 1.8s ease-in-out infinite;
+    }
+    .ai-photo-fade {
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    /* Print Lookbook Styling */
+    @media print {
+      header, nav, #hero-section, #story-section, #identity-section, #packaging-section, footer, #toast {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-charcoal">
+
+  <!-- ======================================================================= -->
+  <!-- TOP EDITORIAL ANNOUNCEMENT BAR                                          -->
+  <!-- ======================================================================= -->
+  <div class="bg-charcoal text-ivory text-[10px] sm:text-xs tracking-[0.22em] uppercase py-2.5 px-4 text-center border-b border-gold/30">
+    <span class="text-gold mr-2">✦</span>
+    Poetry, Worn — Complimentary Charcoal Velvet Box &amp; Foil-Stamped Verse Card on Every Order
+    <span class="text-gold ml-2">✦</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- STICKY NAVIGATION HEADER                                                -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-linen transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Custom Monogram SVG -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 100 120" class="w-full h-full" aria-label="Alankar Monogram">
+            <defs>
+              <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5DF96" />
+                <stop offset="45%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A7421" />
+              </linearGradient>
+            </defs>
+            <!-- Top 4-point star -->
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#navGold)" />
+            <!-- Sculpted Intertwined A -->
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#navGold)" stroke-width="4.2" stroke-linejoin="round" />
+            <!-- Filigree ribbon arches -->
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#navGold)" stroke-width="3" />
+            <path d="M35 46 C24 58 34 78 50 82 C66 78 76 58 65 46" fill="none" stroke="url(#navGold)" stroke-width="2.5" />
+            <!-- Central marquise & teardrop gems -->
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#navGold)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#navGold)" stroke-width="2.6" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-serif text-xl sm:text-2xl tracking-[0.26em] text-charcoal group-hover:text-brass transition-colors">ALANKAR</div>
+          <div class="text-[8px] sm:text-[9px] tracking-[0.34em] text-brass uppercase mt-1">✦ Fashion Jewelry ✦</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] tracking-[0.2em] uppercase text-charcoal/80 font-medium">
+        <a href="#catalog" class="hover:text-brass transition-colors">24-SKU Collection</a>
+        <a href="#story-section" class="hover:text-brass transition-colors">Brand Story</a>
+        <a href="#identity-section" class="hover:text-brass transition-colors">Visual Identity</a>
+        <a href="#packaging-section" class="hover:text-brass transition-colors">Packaging</a>
+        <button onclick="openConciergeModal()" class="text-brass hover:text-charcoal transition-colors font-semibold">Styling Concierge</button>
+      </nav>
+
+      <!-- Action Buttons (Lookbook, Wishlist, Bag) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openLookbookModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-[10px] tracking-[0.18em] uppercase border border-linen hover:border-gold text-charcoal rounded-sm transition-colors" title="Open 24-SKU Line Sheet">
+          <span>Lookbook</span>
+        </button>
+
+        <button onclick="openWishlistModal()" class="relative p-2.5 rounded-sm border border-linen hover:border-gold text-charcoal transition-colors" aria-label="Wishlist">
+          <span class="text-sm">♡</span>
+          <span id="wishlist-count" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-brass text-ivory text-[9px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="openBagDrawer()" class="flex items-center gap-2 px-3.5 py-2.5 bg-charcoal text-gold hover:bg-charcoalSoft rounded-sm text-[11px] tracking-[0.18em] uppercase transition-colors">
+          <span>Bag</span>
+          <span id="bag-count" class="px-1.5 py-0.5 bg-gold text-charcoal text-[10px] font-bold rounded-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- HERO SECTION — FLAGSHIP EDITORIAL DESTINATION                           -->
+  <!-- ======================================================================= -->
+  <section id="top" class="relative bg-charcoal text-ivory overflow-hidden border-b border-gold/30">
+    <!-- Decorative Radial Glow -->
+    <div class="absolute inset-0 pointer-events-none opacity-30" style="background: radial-gradient(circle at 72% 45%, rgba(212,175,55,0.28), transparent 58%);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gold/40 bg-gold/10 text-gold text-[10px] tracking-[0.26em] uppercase rounded-sm">
+            <span>✦</span> Flagship 24-Piece Debut Edition <span>✦</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-wide text-ivory">
+            Adorning the Grace<br />
+            <span class="gold-gradient-text italic font-editorial font-normal text-5xl sm:text-6xl lg:text-7xl">You Already Carry.</span>
+          </h1>
+
+          <p class="text-ivory/75 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            In Sanskrit, <strong class="text-gold font-medium">Alankar</strong> holds a timeless double meaning: fine adornment and poetic embellishment. Each of our 24 sculpted creations is crafted in 2.5-micron 18K gold vermeil to honor the quiet poetry of the woman wearing it.
+          </p>
+
+          <!-- Key Brand Tagline Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-[10px] tracking-[0.18em] uppercase text-goldLight/90">
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">Poetry, Worn.</span>
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">Crafted for the Moments That Stay.</span>
+            <span class="px-3 py-1.5 border border-gold/25 bg-ivory/5 rounded-sm">24 Curated SKUs · 96 Studio Snaps</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+            <a href="#catalog" class="px-7 py-3.5 bg-gold hover:bg-goldLight text-charcoal text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-all shadow-lg">
+              Explore All 24 Pieces
+            </a>
+            <button onclick="openConciergeModal()" class="px-6 py-3.5 border border-gold/60 hover:bg-gold/10 text-gold text-xs font-medium tracking-[0.2em] uppercase rounded-sm transition-all">
+              Find Your Signature Piece
+            </button>
+          </div>
+
+          <!-- Craft Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/20 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <div class="font-serif text-xl text-gold">2.5µm</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">18K Gold Vermeil</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl text-gold">100%</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">Nickel-Free Skin Safe</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl text-gold">4 Views</div>
+              <div class="text-[10px] uppercase tracking-[0.15em] text-ivory/60 mt-0.5">Synchronized Per SKU</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Featured Piece Showcase -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoalSoft/90 border border-gold/30 p-5 sm:p-6 rounded-sm gold-border-glow">
+            <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-gold/80 mb-3">
+              <span>Atelier Spotlight</span>
+              <span id="hero-snap-badge" class="px-2 py-0.5 border border-gold/30 text-gold">01 · Studio Hero</span>
+            </div>
+
+            <!-- Interactive Hero Preview Stage -->
+            <div id="hero-featured-visual" class="w-full max-w-sm mx-auto square-box rounded-sm border border-gold/25 cursor-pointer" onclick="inspectHeroPiece()">
+              <!-- Populated by Canvas Studio Engine -->
+            </div>
+
+            <!-- Quick Snap Switcher for Hero -->
+            <div class="grid grid-cols-4 gap-2 mt-3 max-w-sm mx-auto">
+              <button onclick="setHeroSnap('studio')" id="hero-btn-studio" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold bg-gold text-charcoal font-semibold rounded-sm transition-colors">Studio</button>
+              <button onclick="setHeroSnap('pose')" id="hero-btn-pose" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Pose</button>
+              <button onclick="setHeroSnap('macro')" id="hero-btn-macro" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Macro</button>
+              <button onclick="setHeroSnap('box')" id="hero-btn-box" class="py-1.5 text-[9px] tracking-[0.16em] uppercase border border-gold/30 text-ivory/80 hover:border-gold rounded-sm transition-colors">Box</button>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between text-left border-t border-gold/20 pt-4 gap-3">
+              <div>
+                <div id="hero-piece-code" class="text-[10px] tracking-[0.22em] uppercase text-gold">ALK-NK-01 · Kavya Collection</div>
+                <div id="hero-piece-name" class="font-serif text-lg text-ivory mt-0.5">Chandrika Crescent Necklace</div>
+              </div>
+              <button id="hero-inspect-btn" onclick="inspectHeroPiece()" class="shrink-0 px-4 py-2 border border-gold/60 hover:bg-gold hover:text-charcoal text-gold text-[10px] tracking-[0.18em] uppercase rounded-sm transition-colors">
+                Inspect
+              </button>
+            </div>
+
+            <!-- Rotation Dots -->
+            <div id="hero-dots" class="flex items-center justify-center gap-2 mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 24-SKU MASTER CATALOG SECTION                                           -->
+  <!-- ======================================================================= -->
+  <section id="catalog" class="py-16 sm:py-20 filigree-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="text-[10px] tracking-[0.3em] uppercase text-brass font-semibold">The Complete 24-Piece Archive</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2 tracking-wide">Four Poetic Chapters of Adornment</h2>
+        <p class="font-editorial italic text-lg sm:text-xl text-charcoal/75 mt-2">
+          Hover any piece to transition from Studio Hero to Editorial Pose, or toggle the entire gallery view across all 4 synchronized snaps.
+        </p>
+      </div>
+
+      <!-- Filter, Search, Sort & Global 4-Snap View Controller -->
+      <div class="bg-ivory border border-linen p-4 sm:p-5 rounded-sm shadow-sm mb-8 space-y-4">
+        <!-- Row 1: Chapter Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-linen pb-4">
+          <div class="flex flex-wrap items-center gap-2" id="chapter-filters">
+            <button onclick="setCollectionFilter('All')" data-col="All" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all">
+              All 24 SKUs
+            </button>
+            <button onclick="setCollectionFilter('Kavya')" data-col="Kavya" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              I. Kavya · Necklaces (6)
+            </button>
+            <button onclick="setCollectionFilter('Chhand')" data-col="Chhand" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              II. Chhand · Earrings (6)
+            </button>
+            <button onclick="setCollectionFilter('Mudra')" data-col="Mudra" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              III. Mudra · Wrists &amp; Rings (6)
+            </button>
+            <button onclick="setCollectionFilter('Sutra')" data-col="Sutra" class="chapter-btn px-3.5 py-2 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              IV. Sutra · Curated Sets (6)
+            </button>
+          </div>
+
+          <div class="text-[11px] tracking-[0.16em] uppercase text-brass font-medium">
+            Showing <span id="showing-count" class="text-charcoal font-bold">24</span> of 24 Pieces
+          </div>
+        </div>
+
+        <!-- Row 2: Search, Sort & Global Snap Mode Switcher -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <!-- Search & Sort -->
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <div class="relative flex-1 max-w-md">
+              <input
+                id="catalog-search"
+                type="text"
+                oninput="renderCatalog()"
+                placeholder="Search SKU, stone, design (e.g. Pearl, Emerald, Jhumka)..."
+                class="w-full pl-9 pr-3 py-2 text-xs bg-linenLight/60 border border-linen focus:border-gold focus:outline-none rounded-sm"
+              />
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-brass text-xs">⌕</span>
+            </div>
+
+            <select id="catalog-sort" onchange="renderCatalog()" class="px-3 py-2 text-xs bg-linenLight/60 border border-linen focus:border-gold focus:outline-none rounded-sm text-charcoal">
+              <option value="default">Sort: Curated Chapter Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+
+          <!-- Global 4-Snap Gallery View Toggle -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] tracking-[0.18em] uppercase text-charcoal/60 mr-1">Gallery Snap:</span>
+            <button onclick="setGridViewMode('studio')" data-view="studio" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm bg-charcoal text-gold font-semibold transition-all">
+              01 Studio
+            </button>
+            <button onclick="setGridViewMode('pose')" data-view="pose" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              02 Pose
+            </button>
+            <button onclick="setGridViewMode('macro')" data-view="macro" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              03 Macro
+            </button>
+            <button onclick="setGridViewMode('box')" data-view="box" class="view-btn px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase rounded-sm border border-linen text-charcoal/80 hover:border-gold transition-all">
+              04 Box
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 3: Live AI Photography Studio Control Bar -->
+        <div class="pt-3 border-t border-linen flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-linenLight/40 -mx-4 sm:-mx-5 px-4 sm:px-5 -mb-4 sm:-mb-5 py-3 rounded-b-sm">
+          <div class="flex items-center gap-2.5 text-[11px] text-charcoal/80">
+            <span class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span class="font-semibold uppercase tracking-[0.15em] text-[10px] text-brass">AI Photo Studio:</span>
+            <span id="ai-studio-status">Shooting visible pieces in photorealistic 18K gold...</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="ai-progress-badge" class="text-[10px] font-mono px-2.5 py-1 bg-ivory border border-linen rounded-sm text-charcoal">0 / 24 Studio Photos</span>
+            <button onclick="shootAll24CatalogPhotos()" id="shoot-all-btn" class="px-3.5 py-1.5 bg-charcoal hover:bg-brass text-gold hover:text-ivory text-[10px] tracking-[0.16em] uppercase rounded-sm transition-colors">
+              ✦ Shoot All 24 AI Photos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24-SKU Product Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically with all 24 SKUs -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BRAND STORY & ETYMOLOGY SECTION                                         -->
+  <!-- ======================================================================= -->
+  <section id="story-section" class="py-20 bg-charcoal text-ivory border-y border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Poetic Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="text-[10px] tracking-[0.3em] uppercase text-gold">The Alankar Story</div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory leading-tight">
+            You Are the Story.<br />
+            <span class="gold-gradient-text font-editorial italic font-normal">We Are the Alankar.</span>
+          </h2>
+          <div class="space-y-4 text-ivory/80 text-sm sm:text-base leading-relaxed font-light">
+            <p>
+              For centuries in classical Sanskrit poetics, an <strong class="text-gold font-medium">Alankar</strong> was never meant to overpower a verse—it was the subtle metaphor, the cadence, the quiet radiance that revealed the beauty already living inside the words.
+            </p>
+            <p>
+              We founded <strong class="text-ivory font-medium">Alankar Fashion Jewelry</strong> on that exact philosophy. Modern fashion jewelry shouldn’t feel disposable, loud, or impersonal. It should feel like an heirloom in spirit—light enough for an ordinary Tuesday, yet luminous enough for the evenings you remember for a lifetime.
+            </p>
+            <p>
+              Every curve of our signature intertwined <em class="text-goldLight font-editorial text-lg">‘A’</em> monogram traces two ribbons meeting around a suspended jewel: heritage meeting modernity, and craftsmanship meeting the grace of the woman wearing it.
+            </p>
+          </div>
+
+          <blockquote class="border-l-2 border-gold pl-5 py-1 my-6">
+            <p class="font-editorial italic text-2xl text-goldLight">
+              “Adorning the grace you already carry — crafted for the moments that stay.”
+            </p>
+            <footer class="text-[10px] tracking-[0.22em] uppercase text-ivory/60 mt-2">— The Alankar Atelier Manifesto</footer>
+          </blockquote>
+        </div>
+
+        <!-- Four Craftsmanship Pillars -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">✦</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">2.5 Micron 18K Vermeil</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Five times thicker than standard flash plating, sealed with an anti-tarnish e-coat for enduring champagne gold warmth.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">◈</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Skin-Safe Architecture</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              100% nickel-free, lead-free recycled brass &amp; 925 sterling silver posts designed for effortless all-day wear.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">❖</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Hand-Set Stones</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Lustrous freshwater baroque pearls, hand-faceted AAA cubic zirconia, and emerald-cut hydro-quartz set by master karigars.
+            </p>
+          </div>
+          <div class="p-6 bg-charcoalSoft border border-gold/25 rounded-sm">
+            <div class="text-gold text-xl mb-2">✧</div>
+            <h3 class="font-serif text-sm tracking-[0.16em] uppercase text-ivory">Keepsake Presentation</h3>
+            <p class="text-xs text-ivory/70 mt-2 leading-relaxed">
+              Every piece arrives nestled in our Deep Charcoal velvet box with a gold-foil stamped verse card of your choosing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BRAND VISUAL IDENTITY & STYLE GUIDE SHOWCASE                            -->
+  <!-- ======================================================================= -->
+  <section id="identity-section" class="py-20 bg-ivory border-b border-linen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-[10px] tracking-[0.3em] uppercase text-brass font-semibold">Brand Visual Identity &amp; Style Guide</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2">The Architecture of Alankar</h2>
+        <p class="text-xs sm:text-sm text-charcoal/70 mt-2">
+          Built directly from your brand style guide—harmonizing metallic champagne gold, deep charcoal contrast, and warm ivory serenity.
+        </p>
+      </div>
+
+      <!-- Logo Lockup Variations -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Reversed / Foil Stamp -->
+        <div class="bg-charcoal p-8 rounded-sm border border-gold/30 flex flex-col items-center justify-center text-center">
+          <svg viewBox="0 0 100 120" class="w-20 h-24 mb-3">
+            <defs>
+              <linearGradient id="idGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E4A1" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A7421" />
+              </linearGradient>
+            </defs>
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#idGold1)" stroke-width="2.5" />
+          </svg>
+          <div class="font-serif text-xl tracking-[0.26em] text-gold">ALANKAR</div>
+          <div class="text-[9px] tracking-[0.3em] uppercase text-gold/75 mt-1">✦ Fashion Jewelry ✦</div>
+          <div class="mt-4 pt-3 border-t border-gold/20 w-full text-[10px] tracking-[0.2em] uppercase text-ivory/60">Reversed / Foil Stamp</div>
+        </div>
+
+        <!-- Primary Logo -->
+        <div class="bg-linenLight p-8 rounded-sm border border-gold/50 flex flex-col items-center justify-center text-center shadow-sm">
+          <svg viewBox="0 0 100 120" class="w-20 h-24 mb-3">
+            <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+            <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+            <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+            <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+            <path d="M50 80 Q58 92 50 102 Q42 92 50 80 Z" fill="none" stroke="url(#idGold1)" stroke-width="2.5" />
+          </svg>
+          <div class="font-serif text-xl tracking-[0.26em] text-charcoal">ALANKAR</div>
+          <div class="text-[9px] tracking-[0.3em] uppercase text-brass mt-1">✦ Fashion Jewelry ✦</div>
+          <div class="mt-4 pt-3 border-t border-linen w-full text-[10px] tracking-[0.2em] uppercase text-charcoal/70 font-semibold">Primary Signature Lockup</div>
+        </div>
+
+        <!-- Icon / Packaging Stamp -->
+        <div class="bg-ivory p-8 rounded-sm border border-linen flex flex-col items-center justify-center text-center">
+          <div class="w-28 h-28 rounded-full border-2 border-gold flex items-center justify-center p-2 mb-3">
+            <div class="w-full h-full rounded-full border border-gold/50 flex items-center justify-center">
+              <svg viewBox="0 0 100 120" class="w-16 h-18">
+                <path d="M50 4 Q52 13 60 15 Q52 17 50 26 Q48 17 40 15 Q48 13 50 4 Z" fill="url(#idGold1)" />
+                <path d="M50 26 L20 104 Q14 108 10 108 L26 108 L50 44 L74 108 L90 108 Q86 108 80 104 L50 26 Z" fill="none" stroke="url(#idGold1)" stroke-width="4" stroke-linejoin="round" />
+                <path d="M22 92 C14 70 32 58 50 74 C68 58 86 70 78 92" fill="none" stroke="url(#idGold1)" stroke-width="2.8" />
+                <path d="M50 56 Q56 64 50 73 Q44 64 50 56 Z" fill="url(#idGold1)" />
+              </svg>
+            </div>
+          </div>
+          <div class="text-xs font-editorial italic text-brass">Poetry, worn.</div>
+          <div class="mt-3 pt-3 border-t border-linen w-full text-[10px] tracking-[0.2em] uppercase text-charcoal/60">Icon / Packaging Stamp</div>
+        </div>
+      </div>
+
+      <!-- Color Palette & Brand Typography Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 5 Brand Color Swatches -->
+        <div class="lg:col-span-7 bg-linenLight/60 border border-linen p-6 rounded-sm">
+          <div class="text-[10px] tracking-[0.24em] uppercase text-brass font-semibold mb-4">Official Color Palette</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm border border-charcoal/10" style="background: linear-gradient(135deg, #F4DE92, #D4AF37, #A88224);"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Champagne Gold</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#D4AF37</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-charcoal border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Deep Charcoal</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#1A1818</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-ivory border border-linen"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Warm Ivory</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#F9F7F2</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-brass border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Antique Brass</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#B38E46</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-16 rounded-sm bg-linen border border-charcoal/10"></div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider">Soft Linen</div>
+              <div class="text-[10px] text-charcoal/60 font-mono">#E8E2D5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Typography -->
+        <div class="lg:col-span-5 bg-linenLight/60 border border-linen p-6 rounded-sm space-y-4">
+          <div class="text-[10px] tracking-[0.24em] uppercase text-brass font-semibold">Brand Typography</div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-charcoal/60">Primary Serif / Logotype (Cinzel)</div>
+            <div class="font-serif text-xl tracking-[0.14em] text-charcoal mt-1">ABCDEFGHIJKLMNO</div>
+            <div class="font-serif text-xl tracking-[0.14em] text-charcoal">PQRSTUVWXYZ</div>
+          </div>
+          <div class="border-t border-linen pt-3">
+            <div class="text-[10px] uppercase tracking-widest text-charcoal/60">Secondary Sans-Serif (Montserrat)</div>
+            <div class="font-sans text-sm tracking-[0.18em] text-charcoal/85 mt-1">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- PACKAGING & FOIL-STAMPED POETRY CARD EXPERIENCE                         -->
+  <!-- ======================================================================= -->
+  <section id="packaging-section" class="py-16 bg-linenLight/70 border-b border-linen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-[10px] tracking-[0.28em] uppercase text-brass font-semibold">The Unboxing Ritual</div>
+          <h2 class="font-serif text-3xl text-charcoal">Every Order Arrives Like a Love Letter</h2>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Each Alankar creation is presented in our rigid Deep Charcoal matte box with champagne gold foil stamping, wrapped in seamless filigree tissue, accompanied by an anti-tarnish suede travel pouch and a complimentary foil-stamped poetry card.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 01</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Adorning the grace you already carry.”</div>
+            </div>
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 02</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Poetry, worn.”</div>
+            </div>
+            <div class="bg-ivory border border-linen p-4 rounded-sm">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Verse Card 03</div>
+              <div class="font-editorial italic text-base text-charcoal mt-1">“Crafted for the moments that stay.”</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div id="pkg-preview-1" class="square-box rounded-sm border border-gold/40 shadow-md"></div>
+          <div id="pkg-preview-2" class="square-box rounded-sm border border-gold/40 shadow-md"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- FOOTER                                                                  -->
+  <!-- ======================================================================= -->
+  <footer class="bg-charcoal text-ivory/80 pt-14 pb-10 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-gold/20">
+        <div class="md:col-span-2 space-y-3">
+          <div class="font-serif text-2xl tracking-[0.28em] text-gold">ALANKAR</div>
+          <div class="text-[10px] tracking-[0.28em] uppercase text-ivory/60">✦ Fashion Jewelry · Poetry, Worn. ✦</div>
+          <p class="text-xs text-ivory/65 max-w-md leading-relaxed">
+            Thoughtful, skin-safe 18K gold vermeil fashion jewelry designed in India for the modern muse. Every piece is crafted for the moments that stay.
+          </p>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-gold font-semibold mb-3">Collections</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#catalog" onclick="setCollectionFilter('Kavya')" class="hover:text-gold transition-colors">I. Kavya — Necklaces</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Chhand')" class="hover:text-gold transition-colors">II. Chhand — Earrings</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Mudra')" class="hover:text-gold transition-colors">III. Mudra — Wrists &amp; Rings</a></li>
+            <li><a href="#catalog" onclick="setCollectionFilter('Sutra')" class="hover:text-gold transition-colors">IV. Sutra — Curated Sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-gold font-semibold mb-3">Atelier Services</div>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="openConciergeModal()" class="hover:text-gold transition-colors">Personal Styling Concierge</button></li>
+            <li><button onclick="openLookbookModal()" class="hover:text-gold transition-colors">24-SKU Complete Lookbook</button></li>
+            <li><a href="#identity-section" class="hover:text-gold transition-colors">Brand Visual Style Guide</a></li>
+            <li><button onclick="openBagDrawer()" class="hover:text-gold transition-colors">Complimentary Gift Wrapping</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ivory/50">
+        <div>© 2026 ALANKAR Fashion Jewelry. All Rights Reserved.</div>
+        <div class="font-editorial italic text-gold/80 text-sm">“Adorning the grace you already carry.”</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- PRODUCT DETAIL STUDIO MODAL (4 SYNCHRONIZED SNAPS + FULL SPECS)         -->
+  <!-- ======================================================================= -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-5xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-charcoal text-ivory border-b border-gold/30 shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modal-chapter-badge" class="text-[10px] tracking-[0.22em] uppercase text-gold">Kavya Collection</span>
+          <span class="text-ivory/30">|</span>
+          <span id="modal-sku-badge" class="text-[10px] tracking-[0.2em] uppercase text-ivory/80 font-mono">ALK-NK-01</span>
+        </div>
+        <button onclick="closeProductModal()" class="w-8 h-8 flex items-center justify-center rounded-sm border border-gold/40 text-gold hover:bg-gold hover:text-charcoal transition-colors" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto">
+        <!-- Left: 4-Snap Synchronized Visual Studio -->
+        <div class="lg:col-span-6 p-5 sm:p-6 bg-linenLight/60 border-b lg:border-b-0 lg:border-r border-linen flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between mb-3 gap-2">
+              <span id="modal-snap-label" class="text-[10px] tracking-[0.18em] uppercase bg-charcoal text-gold px-2.5 py-1 rounded-sm">01 · Studio Hero</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="reshootCurrentModalSnap()" class="text-[10px] tracking-[0.14em] uppercase border border-linen bg-ivory text-charcoal hover:border-gold px-2.5 py-1 rounded-sm transition-colors" title="Generate a fresh AI photograph for this snap">
+                  ↻ Reshoot AI
+                </button>
+                <button onclick="downloadCurrentSnap()" class="text-[10px] tracking-[0.15em] uppercase border border-brass/60 text-charcoal hover:bg-charcoal hover:text-gold px-2.5 py-1 rounded-sm transition-colors" title="Download AI Photograph PNG">
+                  ↓ PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- Main High-Res Synchronized AI Image Stage -->
+            <div id="modal-main-stage" class="square-box bg-ivory border border-linen rounded-sm shadow-inner"></div>
+          </div>
+
+          <!-- 4 Synchronized Snap Thumbnails for THIS EXACT SKU -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="text-[9px] tracking-[0.2em] uppercase text-brass">4 Synchronized AI Snaps · Same Exact Design</div>
+              <button onclick="shootAll4SnapsForCurrentModal()" class="text-[9px] tracking-[0.16em] uppercase text-charcoal hover:text-brass font-semibold underline">
+                ✦ Generate All 4 AI Snaps
+              </button>
+            </div>
+            <div id="modal-snap-thumbs" class="grid grid-cols-4 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Right: Product Narrative, Specs, Pose Direction & Purchase -->
+        <div class="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <div id="modal-category" class="text-[10px] tracking-[0.22em] uppercase text-brass font-semibold">Necklace</div>
+              <h3 id="modal-name" class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Piece Name</h3>
+              <p id="modal-poetic-note" class="font-editorial italic text-lg text-charcoal/75 mt-1"></p>
+            </div>
+
+            <div class="flex items-baseline justify-between border-y border-linen py-3">
+              <div>
+                <span id="modal-price" class="font-serif text-2xl text-charcoal font-semibold">₹0</span>
+                <span class="text-[10px] uppercase tracking-wider text-charcoal/50 ml-2">Incl. of all taxes &amp; velvet box</span>
+              </div>
+              <span class="text-[10px] tracking-[0.18em] uppercase text-emeraldDeep font-semibold">● In Stock</span>
+            </div>
+
+            <!-- Detail Tabs -->
+            <div class="flex border-b border-linen gap-5">
+              <button onclick="setModalTab('details')" data-mtab="details" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-charcoal text-charcoal font-semibold">Design &amp; Specs</button>
+              <button onclick="setModalTab('pose')" data-mtab="pose" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-transparent text-charcoal/60 hover:text-charcoal">Pose &amp; Styling</button>
+              <button onclick="setModalTab('care')" data-mtab="care" class="mtab-btn pb-2 text-[10px] tracking-[0.18em] uppercase border-b-2 border-transparent text-charcoal/60 hover:text-charcoal">Care &amp; Box</button>
+            </div>
+
+            <!-- Dynamic Tab Panel -->
+            <div id="modal-tab-content" class="text-xs text-charcoal/80 leading-relaxed min-h-[155px]"></div>
+          </div>
+
+          <!-- Purchase Actions -->
+          <div class="pt-3 border-t border-linen space-y-2.5">
+            <div class="flex gap-3">
+              <button id="modal-add-bag-btn" onclick="addCurrentModalToBag()" class="flex-1 py-3.5 bg-charcoal hover:bg-charcoalSoft text-gold text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-colors">
+                Add to Shopping Bag
+              </button>
+              <button id="modal-wish-btn" onclick="toggleCurrentModalWish()" class="px-4 py-3.5 border border-linen hover:border-gold text-charcoal rounded-sm transition-colors text-base" title="Save to Wishlist">
+                ♡
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-charcoal/60 tracking-wider">
+              <span>✦ Free Express Shipping Above ₹3,500</span>
+              <span>✦ 1-Year Replating Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OUT SHOPPING BAG DRAWER (WITH FOIL POETRY CARD SELECTOR)          -->
+  <!-- ======================================================================= -->
+  <div id="bag-drawer" class="hidden fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-xs flex justify-end">
+    <div class="bg-ivory w-full max-w-md h-full flex flex-col shadow-2xl border-l border-gold/40">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div>
+          <div class="font-serif text-lg tracking-[0.18em] text-gold">YOUR BAG</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Complimentary Keepsake Box Included</div>
+        </div>
+        <button onclick="closeBagDrawer()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm transition-colors">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-2.5 bg-linenLight border-b border-linen text-[11px] text-charcoal/80">
+        <div id="shipping-msg">Add ₹3,500 for complimentary insured express shipping.</div>
+        <div class="w-full h-1.5 bg-linen rounded-full mt-1.5 overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-gold transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Complimentary Foil-Stamped Poetry Card Selector + Totals -->
+      <div class="p-5 bg-linenLight/80 border-t border-linen space-y-4">
+        <div>
+          <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">
+            Complimentary Foil-Stamped Verse Card
+          </label>
+          <select id="poetry-card-select" class="w-full px-3 py-2 text-xs bg-ivory border border-linen focus:border-gold focus:outline-none rounded-sm">
+            <option value="Adorning the grace you already carry.">“Adorning the grace you already carry.”</option>
+            <option value="Poetry, worn.">“Poetry, worn.”</option>
+            <option value="Crafted for the moments that stay.">“Crafted for the moments that stay.”</option>
+            <option value="You are the story. We are the Alankar.">“You are the story. We are the Alankar.”</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-charcoal/70">
+            <span>Subtotal</span>
+            <span id="bag-subtotal" class="font-medium text-charcoal">₹0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/70">
+            <span>Insured Express Delivery</span>
+            <span id="bag-shipping" class="text-emeraldDeep font-medium">Complimentary</span>
+          </div>
+          <div class="flex justify-between font-serif text-lg text-charcoal pt-2 border-t border-linen">
+            <span>Total</span>
+            <span id="bag-total">₹0</span>
+          </div>
+        </div>
+
+        <button onclick="completeMockCheckout()" class="w-full py-3.5 bg-charcoal hover:bg-charcoalSoft text-gold text-xs font-semibold tracking-[0.22em] uppercase rounded-sm transition-colors">
+          Proceed to Luxury Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- WISHLIST MODAL                                                          -->
+  <!-- ======================================================================= -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-lg rounded-sm border border-gold/50 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div class="font-serif text-lg tracking-[0.18em] text-gold">SAVED TREASURES</div>
+        <button onclick="closeWishlistModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+      </div>
+      <div id="wishlist-body" class="p-5 max-h-[65vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- STYLING CONCIERGE MODAL                                                 -->
+  <!-- ======================================================================= -->
+  <div id="concierge-modal" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-2xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30">
+        <div>
+          <div class="font-serif text-lg tracking-[0.18em] text-gold">ALANKAR STYLING CONCIERGE</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Curated recommendations matched to your occasion</div>
+        </div>
+        <button onclick="closeConciergeModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">Occasion</label>
+            <select id="concierge-occasion" onchange="runConcierge()" class="w-full px-3 py-2.5 text-xs bg-linenLight border border-linen rounded-sm">
+              <option value="everyday">Everyday Office &amp; Quiet Luxury</option>
+              <option value="cocktail">Evening Cocktail &amp; Black Tie</option>
+              <option value="festive">Festive Sangeet &amp; Celebration</option>
+              <option value="bridal">Bridal Trousseau &amp; Heritage</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] tracking-[0.2em] uppercase text-brass font-semibold mb-1.5">Preferred Stone / Mood</label>
+            <select id="concierge-stone" onchange="runConcierge()" class="w-full px-3 py-2.5 text-xs bg-linenLight border border-linen rounded-sm">
+              <option value="all">Curator’s Choice (All Finishes)</option>
+              <option value="pearl">Lustrous Freshwater Pearls</option>
+              <option value="emerald">Deep Emerald &amp; Gold</option>
+              <option value="zircon">Diamond-Cut Polki &amp; Zirconia</option>
+              <option value="sculpted">Pure Sculpted 18K Gold</option>
+            </select>
+          </div>
+        </div>
+        <div id="concierge-results" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 24-SKU COMPLETE LOOKBOOK / LINE SHEET MODAL                             -->
+  <!-- ======================================================================= -->
+  <div id="lookbook-modal" class="hidden fixed inset-0 z-50 bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory w-full max-w-6xl rounded-sm border border-gold/50 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-charcoal text-ivory flex items-center justify-between border-b border-gold/30 shrink-0">
+        <div>
+          <div class="font-serif text-lg tracking-[0.2em] text-gold">ALANKAR 24-SKU COMPLETE LINE SHEET</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase text-ivory/60">Synchronized Studio &amp; Pose Archive — Ready for Print or Review</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3.5 py-1.5 border border-gold/60 text-gold hover:bg-gold hover:text-charcoal text-[10px] tracking-[0.18em] uppercase rounded-sm transition-colors">Print Sheet</button>
+          <button onclick="closeLookbookModal()" class="w-8 h-8 border border-gold/40 text-gold hover:bg-gold hover:text-charcoal rounded-sm">✕</button>
+        </div>
+      </div>
+      <div id="lookbook-body" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ORDER CONFIRMATION MODAL (REPLACES ANY BROWSER ALERT)                   -->
+  <!-- ======================================================================= -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-sm border border-gold p-7 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-charcoal text-gold flex items-center justify-center mx-auto text-xl">✦</div>
+      <h3 class="font-serif text-2xl text-charcoal">Your Alankar Order Is Reserved</h3>
+      <p id="order-summary-text" class="text-xs text-charcoal/75 leading-relaxed"></p>
+      <div class="p-3 bg-linenLight border border-linen rounded-sm">
+        <div class="text-[9px] tracking-[0.2em] uppercase text-brass">Selected Foil-Stamped Verse Card</div>
+        <div id="order-verse-text" class="font-editorial italic text-lg text-charcoal mt-1"></div>
+      </div>
+      <button onclick="closeOrderModal()" class="w-full py-3 bg-charcoal text-gold text-xs tracking-[0.2em] uppercase rounded-sm hover:bg-charcoalSoft transition-colors">
+        Continue Exploring Alankar
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING TOAST NOTIFICATION                                             -->
+  <!-- ======================================================================= -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-gold border border-gold/50 px-5 py-3 rounded-sm shadow-xl text-xs tracking-[0.14em] uppercase animate-fade-up">
+    <span class="mr-2">✦</span><span id="toast-msg">Added to bag</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION SCRIPT: 24 SKUs + 600x600 CANVAS STUDIO + FULL E-COMMERCE   -->
+  <!-- ======================================================================= -->
+  <!-- APPLICATION SCRIPT: 24 SKUs + AI PHOTO STUDIO + FULL E-COMMERCE         -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 24-SKU MASTER CATALOG (4 POETIC CHAPTERS × 6 PIECES EACH)
+    // =========================================================================
+    const PRODUCTS = [
+      // -----------------------------------------------------------------------
+      // CHAPTER I: KAVYA — NECKLACES (6 SKUs)
+      // -----------------------------------------------------------------------
+      {
+        sku: 'ALK-NK-01',
+        name: 'Chandrika Crescent Necklace',
+        collection: 'Kavya',
+        category: 'Pendant Necklace',
+        price: 3850,
+        poeticNote: 'A hand-hammered 18K champagne gold crescent cradling a single suspended freshwater pearl like moonlight over calm water.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Nickel-Free Brass',
+        stones: 'Lustrous Freshwater Pearl Drop & Pave AAA Cubic Zirconia',
+        dimensions: '42 cm cable chain + 5 cm extender; 3.4 cm crescent motif',
+        weight: '14.2 grams',
+        closure: 'Signature Alankar Lobster Clasp with Filigree Charm',
+        poseDirection: 'Three-quarter collarbone portrait framed from chin to mid-chest; warm ivory raw silk sweetheart neckline with soft golden-hour key light.',
+        stylingNote: 'Wear solo over an open-collar ivory kurta or layered with a fine 16-inch gold snake chain for evening dinners.',
+        occasions: ['everyday', 'cocktail', 'festive'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-NK-02',
+        name: 'Aaradhya Emerald Polki Choker',
+        collection: 'Kavya',
+        category: 'Heritage Choker',
+        price: 6450,
+        poeticNote: 'Architectural emerald-cut hydro-quartz framed by luminous uncut polki-style zirconia in an articulated filigree collar.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with Antique Brush Finish',
+        stones: 'Emerald-Cut Deep Green Hydro-Quartz & Polki-Cut AAA Zirconia',
+        dimensions: '32 cm articulated collar with adjustable silk-tassel & chain back',
+        weight: '42.0 grams (balanced collar drape)',
+        closure: 'Artisanal Adjustable Hook & Gold-Tipped Extender',
+        poseDirection: 'Regal straight-on neck and shoulder editorial shot; hair swept into a sleek low chignon, deep charcoal velvet blouse.',
+        stylingNote: 'Anchor a solid ivory, charcoal, or emerald saree with this choker—let it command the neckline without competing layers.',
+        occasions: ['festive', 'bridal', 'cocktail'],
+        stoneTag: 'emerald'
+      },
+      {
+        sku: 'ALK-NK-03',
+        name: 'Niharika Dewdrop Lariat',
+        collection: 'Kavya',
+        category: 'Y-Lariat Necklace',
+        price: 3450,
+        poeticNote: 'A fluid golden thread tracing the collarbone and descending into twin pear-cut zirconia droplets that catch every turn of light.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: 'Hand-Faceted Pear-Cut & Marquise AAA Cubic Zirconia',
+        dimensions: '44 cm chain with 8.5 cm vertical lariat drop',
+        weight: '11.6 grams',
+        closure: 'Spring-Ring Clasp with 4 cm Extender',
+        poseDirection: 'Close-up editorial framing tracing the collarbone and plunging V-neckline of a tailored champagne satin slip dress.',
+        stylingNote: 'Designed specifically to elongate V-neck blazers, cocktail gowns, and contemporary draped sarees.',
+        occasions: ['cocktail', 'everyday'],
+        stoneTag: 'zircon'
+      },
+      {
+        sku: 'ALK-NK-04',
+        name: 'Saanjh Sculpted Collar',
+        collection: 'Kavya',
+        category: 'Sculpted Torque Necklace',
+        price: 4950,
+        poeticNote: 'Molten, mirror-polished gold ribbons inspired by dusk light—minimalist, architectural, and unmistakably modern.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, High-Mirror Polish',
+        stones: 'Pure Sculpted Metal (Zero-Stone Architectural Finish)',
+        dimensions: '13.5 cm inner diameter; tapered 1.4 cm center profile',
+        weight: '36.5 grams',
+        closure: 'Hinged Rear Snap-Lock for Effortless Slip-On Fit',
+        poseDirection: 'High-fashion side-turned profile showing the liquid gold curve hugging bare collarbones above a crisp black off-shoulder top.',
+        stylingNote: 'Pair with crisp linen tailoring by day or a monochrome black evening gown for effortless quiet-luxury impact.',
+        occasions: ['everyday', 'cocktail'],
+        stoneTag: 'sculpted'
+      },
+      {
+        sku: 'ALK-NK-05',
+        name: 'Kaveri Baroque Pearl Strand',
+        collection: 'Kavya',
+        category: 'Statement Pearl Necklace',
+        price: 4650,
+        poeticNote: 'Organically shaped freshwater baroque pearls hand-knotted on silk and punctuated by sculpted gold filigree spacers.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil Toggle & Spacers',
+        stones: 'Natural-Luster Freshwater Baroque Pearls (9–11 mm)',
+        dimensions: '43 cm princess length with sculptural T-bar front toggle',
+        weight: '34.8 grams',
+        closure: 'Front-Facing Sculpted Alankar T-Bar Toggle',
+        poseDirection: 'Soft sunlit editorial portrait from lips to décolletage, model gently resting fingertips near the sculpted gold front toggle.',
+        stylingNote: 'Wear the gold toggle centered at the front as a pendant or rotated to the nape for a classic continuous pearl strand.',
+        occasions: ['everyday', 'festive', 'bridal'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-NK-06',
+        name: 'Tara Layered Filigree Haar',
+        collection: 'Kavya',
+        category: 'Layered Rani Haar',
+        price: 5850,
+        poeticNote: 'Two graceful tiers of openwork gold filigree medallions echoing the Alankar monogram, accented with twinkling star-set zircon.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: 'Star-Set Brilliant AAA Cubic Zirconia & Micro Gold Granules',
+        dimensions: '46 cm inner tier & 56 cm outer tier + 6 cm extender',
+        weight: '44.2 grams',
+        closure: 'Reinforced S-Hook with Dual Length Rings',
+        poseDirection: 'Mid-torso editorial frame over an ivory tissue-silk saree with soft warm rim lighting illuminating both cascading tiers.',
+        stylingNote: 'Worn solo for daytime celebrations or layered beneath the Aaradhya Choker for full bridal majesty.',
+        occasions: ['festive', 'bridal'],
+        stoneTag: 'zircon'
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER II: CHHAND — EARRINGS (6 SKUs)
+      // -----------------------------------------------------------------------
+      {
+        sku: 'ALK-ER-07',
+        name: 'Meera Filigree Jhumka',
+        collection: 'Chhand',
+        category: 'Heritage Jhumka',
+        price: 2950,
+        poeticNote: 'Featherlight hand-carved bell domes suspended from floral studs, finished with a whispering fringe of seed pearls.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with 925 Silver Posts',
+        stones: 'Hand-Strung Freshwater Seed Pearls & Solitaire CZ Top',
+        dimensions: '4.6 cm drop length × 2.1 cm dome width',
+        weight: '11.4 grams per earring',
+        closure: 'Hypoallergenic 925 Sterling Silver Post with Support Disc',
+        poseDirection: 'Intimate side-profile portrait with hair tucked softly behind the ear, highlighting the swaying pearl fringe against warm skin.',
+        stylingNote: 'An effortless festive staple—pairs beautifully with handloom sarees, chikankari kurtas, and sleek buns.',
+        occasions: ['festive', 'bridal'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-ER-08',
+        name: 'Vaani Emerald Chandbali',
+        collection: 'Chhand',
+        category: 'Crescent Chandbali',
+        price: 3650,
+        poeticNote: 'A poetic crescent silhouette paved in radiant zirconia with a regal pear-cut emerald teardrop dancing at its heart.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with 925 Silver Posts',
+        stones: 'Faceted Emerald Hydro-Quartz Teardrop & Pave AAA Zirconia',
+        dimensions: '5.4 cm drop length × 3.0 cm width',
+        weight: '13.8 grams per earring',
+        closure: '925 Sterling Silver Post with Cushioned Butterfly Back',
+        poseDirection: 'Three-quarter editorial beauty portrait, head tilted slightly to catch the sparkle of the emerald drop against soft ivory silk.',
+        stylingNote: 'Rich enough to skip a necklace entirely—pair with a dewy complexion and soft waves for sangeet nights.',
+        occasions: ['festive', 'bridal', 'cocktail'],
+        stoneTag: 'emerald'
+      },
+      {
+        sku: 'ALK-ER-09',
+        name: 'Ananya Sculpted Ribbon Hoops',
+        collection: 'Chhand',
+        category: 'Everyday Statement Hoops',
+        price: 2150,
+        poeticNote: 'Twisted ribbons of satin-brushed champagne gold that echo the sweeping arches of the Alankar monogram.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, Hollow-Form Lightweight',
+        stones: 'Pure Sculpted 18K Gold Vermeil (No Stones)',
+        dimensions: '2.8 cm outer diameter × 0.8 cm sculpted width',
+        weight: '5.8 grams per earring',
+        closure: 'Seamless Hinged Click-Top Snap Closure',
+        poseDirection: 'Sunlit modern editorial close-up of the jawline and ear; crisp linen blazer collar visible at the lower edge.',
+        stylingNote: 'Your signature Monday-to-Sunday hoop—effortlessly elevates white shirts, knitwear, and weekend denim.',
+        occasions: ['everyday', 'cocktail'],
+        stoneTag: 'sculpted'
+      },
+      {
+        sku: 'ALK-ER-10',
+        name: 'Zoya Starlight Ear Cuffs',
+        collection: 'Chhand',
+        category: 'Climber & Ear Cuff Duo',
+        price: 2450,
+        poeticNote: 'Delicate four-point celestial stars curving up the helix, mirroring the crowned star atop the Alankar emblem.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: 'Marquise & Star-Cut Brilliant AAA Cubic Zirconia',
+        dimensions: '3.2 cm ear-hugging arc with adjustable upper helix cuff',
+        weight: '4.4 grams per earring',
+        closure: '925 Silver Stud Post + Gentle Non-Pierced Upper Cuff Grip',
+        poseDirection: 'Macro side-angle beauty shot with sleek pulled-back hair showcasing the celestial star arc hugging the outer ear.',
+        stylingNote: 'Style with an asymmetrical slick bun for cocktail evenings and contemporary fusion silhouettes.',
+        occasions: ['cocktail', 'everyday'],
+        stoneTag: 'zircon'
+      },
+      {
+        sku: 'ALK-ER-11',
+        name: 'Ira Baroque Pearl Drops',
+        collection: 'Chhand',
+        category: 'Minimalist Pearl Drops',
+        price: 2550,
+        poeticNote: 'No two freshwater baroque pearls are alike—each suspended beneath a sleek hammered gold bar for quiet, organic elegance.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with 925 Silver Posts',
+        stones: 'Matched Pair of Natural Freshwater Baroque Pearls',
+        dimensions: '3.8 cm total drop length',
+        weight: '6.9 grams per earring',
+        closure: '925 Sterling Silver Post with Locking Back',
+        poseDirection: 'Warm natural-light portrait from cheekbone to collarbone, capturing the iridescent nacre glow of the pearl drop.',
+        stylingNote: 'A timeless companion to silk blouses, summer linens, and minimalist bridal reception gowns.',
+        occasions: ['everyday', 'cocktail', 'bridal'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-ER-12',
+        name: 'Devika Cascade Chandeliers',
+        collection: 'Chhand',
+        category: 'Evening Chandelier Earrings',
+        price: 3950,
+        poeticNote: 'Three articulated tiers of diamond-cut marquise stones that shimmer like rain caught in candlelight.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with Rhodium Prong Tips',
+        stones: 'Graduated Marquise & Teardrop AAA Cubic Zirconia',
+        dimensions: '6.5 cm articulated drop × 2.4 cm max width',
+        weight: '12.6 grams per earring',
+        closure: '925 Silver Post with Wide Comfort Support Disc',
+        poseDirection: 'Dramatic evening editorial portrait with warm spotlighting accentuating the cascading crystal movement near the jawline.',
+        stylingNote: 'Pair with bare shoulders, a velvet sari blouse, or a black-tie evening gown for unforgettable radiance.',
+        occasions: ['cocktail', 'bridal', 'festive'],
+        stoneTag: 'zircon'
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER III: MUDRA — WRISTS & RINGS (6 SKUs)
+      // -----------------------------------------------------------------------
+      {
+        sku: 'ALK-BR-13',
+        name: 'Raga Intertwined Filigree Cuff',
+        collection: 'Mudra',
+        category: 'Sculpted Open Cuff',
+        price: 3450,
+        poeticNote: 'Inspired directly by the Alankar monogram—twin golden arcs interlacing around a luminous marquise centerpiece.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Sculpted Brass',
+        stones: 'Bezel-Set Marquise AAA Cubic Zirconia Centerpiece',
+        dimensions: '5.8 cm inner oval width (gently adjustable open cuff)',
+        weight: '26.4 grams',
+        closure: 'Ergonomic Open-Back Slip-On Cuff',
+        poseDirection: 'Graceful wrist-and-hand editorial pose resting lightly against an ivory linen lapel, showcasing the open filigree weave.',
+        stylingNote: 'Wear solo on the bare wrist or paired next to a slim leather-strap dress watch.',
+        occasions: ['everyday', 'cocktail', 'festive'],
+        stoneTag: 'zircon'
+      },
+      {
+        sku: 'ALK-BR-14',
+        name: 'Panna Heritage Kada',
+        collection: 'Mudra',
+        category: 'Hinged Bridal Kada',
+        price: 4250,
+        poeticNote: 'An heirloom-inspired hinged bangle studded with alternating emerald-cut green stones and polki-style halos.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, Hand-Chiseled Edge',
+        stones: 'Octagon-Cut Emerald Hydro-Quartz & Polki-Cut AAA Zirconia',
+        dimensions: '6.0 cm inner diameter (fits 2-4 to 2-6 wrist sizes)',
+        weight: '32.0 grams',
+        closure: 'Concealed Push-Button Hinge with Safety Latch',
+        poseDirection: 'Close-up wrist portrait holding a folded silk saree pallu, warm light glinting across the emerald and gold facets.',
+        stylingNote: 'Wear as a singular statement kada or stack two symmetrically for festive and bridal ensembles.',
+        occasions: ['festive', 'bridal'],
+        stoneTag: 'emerald'
+      },
+      {
+        sku: 'ALK-BR-15',
+        name: 'Svara Pearl Chain Bracelet',
+        collection: 'Mudra',
+        category: 'Delicate Chain Bracelet',
+        price: 1950,
+        poeticNote: 'A whisper-fine golden chain punctuated by five floating freshwater pearls and a miniature star charm.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: '5 Hand-Selected 5 mm Freshwater Pearls',
+        dimensions: '16.5 cm + 3.5 cm adjustable extender chain',
+        weight: '5.2 grams',
+        closure: 'Lobster Clasp with Miniature Alankar Star Tag',
+        poseDirection: 'Soft editorial hand pose resting beside a ceramic teacup on warm travertine, highlighting the delicate pearl stations.',
+        stylingNote: 'Effortless daily luxury—designed to stack seamlessly with the Raga Cuff or wear alone.',
+        occasions: ['everyday'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-RG-16',
+        name: 'Alankar Signature Signet Ring',
+        collection: 'Mudra',
+        category: 'Engraved Signet Ring',
+        price: 2250,
+        poeticNote: 'A sleek oval gold signet delicately engraved with our four-point star motif and crowned with a flush-set solitaire.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, Satin Face & Polished Band',
+        stones: 'Flush-Set Brilliant AAA Cubic Zirconia Solitaire',
+        dimensions: '1.3 cm oval face; softly tapered comfort-fit band (Adjustable US 6–8)',
+        weight: '7.4 grams',
+        closure: 'Hidden Underside Micro-Adjustable Band',
+        poseDirection: 'Editorial hand-on-cheek beauty pose showing the sculptural satin-gold signet catching natural window light.',
+        stylingNote: 'Wear on the index or ring finger as a personal talisman of modern heritage.',
+        occasions: ['everyday', 'cocktail'],
+        stoneTag: 'sculpted'
+      },
+      {
+        sku: 'ALK-RG-17',
+        name: 'Noor Solitaire Halo Ring',
+        collection: 'Mudra',
+        category: 'Cocktail Statement Ring',
+        price: 2750,
+        poeticNote: 'A luminous cushion-cut polki-style centerpiece encircled by a delicate scalloped petal halo in champagne gold.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil over Recycled Brass',
+        stones: '8 mm Cushion-Cut Polki Zirconia & 16 Micro-Pave Halo Stones',
+        dimensions: '1.6 cm floral crown diameter (Adjustable US 6–8.5)',
+        weight: '8.9 grams',
+        closure: 'Comfort-Fit Adjustable Split Shank',
+        poseDirection: 'Close-up editorial hand pose framing the ring against a deep charcoal silk clutch.',
+        stylingNote: 'An instant conversation piece for cocktail receptions, festive dinners, and candlelit evenings.',
+        occasions: ['cocktail', 'festive', 'bridal'],
+        stoneTag: 'zircon'
+      },
+      {
+        sku: 'ALK-RG-18',
+        name: 'Kala Twin-Band Sculpted Ring',
+        collection: 'Mudra',
+        category: 'Architectural Wrap Ring',
+        price: 1850,
+        poeticNote: 'Two liquid-gold bands gently crossing over the finger, celebrating the effortless fluidity of modern minimalism.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, High-Gloss Polish',
+        stones: 'Pure Sculpted 18K Gold Vermeil (No Stones)',
+        dimensions: '1.1 cm crossover height; open comfort fit (US 6–8.5)',
+        weight: '6.1 grams',
+        closure: 'Open Sculpted Wrap Fit',
+        poseDirection: 'Minimalist editorial close-up of fingers resting gently on warm ivory linen fabric.',
+        stylingNote: 'Pair with the Ananya Ribbon Hoops and Saanjh Collar for a cohesive, stone-free sculptural look.',
+        occasions: ['everyday', 'cocktail'],
+        stoneTag: 'sculpted'
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER IV: SUTRA — CURATED BRIDAL & FESTIVE SETS (6 SKUs)
+      // -----------------------------------------------------------------------
+      {
+        sku: 'ALK-ST-19',
+        name: 'Maharani Heritage Bridal Suite',
+        collection: 'Sutra',
+        category: '3-Piece Bridal Necklace & Earring Set',
+        price: 9450,
+        poeticNote: 'Our magnum opus—an articulated polki-and-emerald collar paired with matching crescent chandbalis and a delicate maang tikka.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with Antique Heirloom Finish',
+        stones: 'Emerald Hydro-Quartz Drops, Polki-Cut AAA Zirconia & Seed Pearls',
+        dimensions: '34 cm collar + 5.2 cm chandbalis + 11 cm maang tikka',
+        weight: '82.0 grams complete 3-piece suite',
+        closure: 'Silk-Tassel Adjustable Collar + 925 Silver Earring Posts',
+        poseDirection: 'Regal bridal editorial portrait in soft golden light; ivory and gold zardozi dupatta draped over one shoulder.',
+        stylingNote: 'Curated for bridal pheras, reception entrances, and heirloom family celebrations.',
+        occasions: ['bridal', 'festive'],
+        stoneTag: 'emerald'
+      },
+      {
+        sku: 'ALK-ST-20',
+        name: 'Apsara Pearl Trousseau Set',
+        collection: 'Sutra',
+        category: '2-Piece Pearl Choker & Jhumka Set',
+        price: 6850,
+        poeticNote: 'Multi-strand luminous freshwater pearls woven into a filigree choker, paired seamlessly with matching pearl-fringe jhumkas.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with 925 Silver Posts',
+        stones: 'Multi-Row Freshwater Pearls & Marquise CZ Filigree Clasp',
+        dimensions: '33 cm choker + 4.4 cm matched jhumka drops',
+        weight: '58.5 grams complete set',
+        closure: 'Adjustable Gold Extender Chain + 925 Silver Posts',
+        poseDirection: 'Dreamy daytime bridal editorial portrait framed against sunlit sandstone arches and blush organza.',
+        stylingNote: 'Ideal for daytime weddings, pastel lehengas, and classic ivory Kanjeevaram sarees.',
+        occasions: ['bridal', 'festive'],
+        stoneTag: 'pearl'
+      },
+      {
+        sku: 'ALK-ST-21',
+        name: 'Sitara Evening Cocktail Duo',
+        collection: 'Sutra',
+        category: '2-Piece Lariat & Chandelier Set',
+        price: 6250,
+        poeticNote: 'A diamond-bright celestial pairing of our starlight Y-lariat necklace and cascading marquise chandelier earrings.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil with Prong-Set Stones',
+        stones: 'Graduated Marquise, Pear & Brilliant AAA Cubic Zirconia',
+        dimensions: '44 cm lariat necklace + 6.0 cm chandelier earrings',
+        weight: '36.8 grams complete duo',
+        closure: 'Lobster Clasp + 925 Silver Posts',
+        poseDirection: 'Glamorous evening cocktail editorial portrait under warm architectural backlighting, wearing a deep charcoal satin gown.',
+        stylingNote: 'Wear together for black-tie receptions or split the pieces across cocktail evenings.',
+        occasions: ['cocktail', 'bridal'],
+        stoneTag: 'zircon'
+      },
+      {
+        sku: 'ALK-ST-22',
+        name: 'Kavya Everyday Layering Trio',
+        collection: 'Sutra',
+        category: '3-Piece Layered Necklace & Hoop Set',
+        price: 5450,
+        poeticNote: 'Three effortlessly harmonized essentials: a fine herringbone snake chain, our Chandrika crescent pendant, and sculpted ribbon hoops.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, Anti-Tarnish E-Coat',
+        stones: 'Single Freshwater Pearl Drop & Pure Mirror-Polished Gold',
+        dimensions: '38 cm snake chain + 44 cm crescent necklace + 2.6 cm hoops',
+        weight: '29.4 grams complete trio',
+        closure: 'Dual Lobster Clasps + Hinged Click-Top Hoops',
+        poseDirection: 'Relaxed luxury editorial portrait in crisp ivory linen shirt with unbuttoned collar showing both layered gold chains.',
+        stylingNote: 'Designed as the ultimate capsule wardrobe foundation—wear stacked together or individually every day.',
+        occasions: ['everyday', 'cocktail'],
+        stoneTag: 'sculpted'
+      },
+      {
+        sku: 'ALK-ST-23',
+        name: 'Vasundhara Festive Temple Set',
+        collection: 'Sutra',
+        category: '2-Piece Sculpted Medallion Haar & Studs',
+        price: 7650,
+        poeticNote: 'Inspired by classical Indian temple geometry—hand-textured antique gold medallions paired with bold lotus-petal studs.',
+        metal: '2.5-Micron 18K Antique-Brushed Gold Vermeil over Brass',
+        stones: 'Deep Crimson Hydro-Ruby Cabochons & Micro Seed Pearls',
+        dimensions: '48 cm medallion necklace + 2.4 cm lotus studs',
+        weight: '64.0 grams complete set',
+        closure: 'Artisanal S-Hook with Extender + 925 Silver Posts',
+        poseDirection: 'Warm heritage editorial portrait framed from chin to waist against a handloom silk saree with zari borders.',
+        stylingNote: 'Brings soulful heirloom gravitas to Diwali evenings, pujas, and traditional silk drapes.',
+        occasions: ['festive', 'bridal'],
+        stoneTag: 'sculpted'
+      },
+      {
+        sku: 'ALK-ST-24',
+        name: 'Alankar Signature Monogram Gift Set',
+        collection: 'Sutra',
+        category: '2-Piece Filigree Pendant & Cuff Box Set',
+        price: 5950,
+        poeticNote: 'Our signature keepsake gift box uniting the intertwined Alankar filigree pendant and matching Raga open cuff.',
+        metal: '2.5-Micron 18K Champagne Gold Vermeil, Hand-Polished',
+        stones: 'Matched Marquise & Teardrop AAA Cubic Zirconia',
+        dimensions: '44 cm filigree pendant necklace + 5.8 cm open cuff',
+        weight: '41.0 grams complete gift suite',
+        closure: 'Signature Lobster Clasp + Slip-On Open Cuff',
+        poseDirection: 'Elevated gifting editorial shot showing the model wearing both the pendant and cuff, softly resting her hand near her collarbone.',
+        stylingNote: 'Our most-gifted signature ensemble—arrives double-boxed with a personalized gold-foil poetry card.',
+        occasions: ['everyday', 'cocktail', 'festive'],
+        stoneTag: 'zircon'
+      }
+    ];
+
+    // =========================================================================
+    // 2. REAL AI PHOTOGRAPHY ENGINE (GEMINI 3.1 FLASH IMAGE)
+// ... existing code ... -->
